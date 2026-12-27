@@ -1,0 +1,21 @@
+{
+  "case": 2,
+  "case_label": "WEAKER: the interval clears 1.0 but the read narrowed the gap",
+  "tiles": [
+    {
+      "name": "messages",
+      "value": "282,229,684",
+      "label": "real Nasdaq messages rebuilt, one order at a time"
+    },
+    {
+      "name": "speed",
+      "value": "2.2x",
+      "label": "faster than the std::map baseline, top-of-book read included"
+    },
+    {
+      "name": "references",
+      "value": "0",
+      "label": "unknown order references over the whole day: every cancel, trade and delete named an order the book was already holding"
+    }
+  ]
+}

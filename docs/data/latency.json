@@ -1,0 +1,293 @@
+{
+  "buckets_per_octave": 4,
+  "workload": "with the top of the book read after every book message",
+  "configs": [
+    {
+      "config": "base",
+      "config_label": "C-base: std::map levels + std::unordered_map index",
+      "short": "C-base",
+      "workload": "with the top of the book read after every book message",
+      "rounds": 3,
+      "samples": 552330,
+      "stride": 256,
+      "histogram": {
+        "lo_ns": [76.109255, 90.509668, 107.634741, 128.0, 152.218511, 181.019336, 215.269482, 256.0, 304.437021, 362.038672, 430.538965, 512.0, 608.874043, 724.077344, 861.077929, 1024.0, 1217.748086, 1448.154688, 1722.155858, 2048.0, 2435.496172, 2896.309376, 3444.311717, 4096.0, 4870.992343, 5792.618751, 6888.623434, 8192.0, 9741.984686, 11585.237503, 13777.246868, 16384.0, 19483.969372, 23170.475006, 27554.493735, 32768.0, 38967.938744, 46340.950012, 55108.98747, 65536.0, 77935.877489, 110217.97494, 131072.0, 185363.800047, 311743.509955],
+        "count": [7, 75, 2135, 7269, 19858, 30011, 31479, 32194, 28644, 29001, 37914, 46778, 51638, 52613, 49454, 42899, 35473, 27811, 17145, 6695, 1433, 221, 122, 338, 229, 55, 9, 25, 130, 230, 153, 156, 51, 24, 11, 15, 7, 14, 4, 4, 1, 2, 1, 1, 1]
+      },
+      "p50_ns": 632.016150305,
+      "p50_lo": 624.286909879,
+      "p50_hi": 636.772606257,
+      "p90_ns": 1444.9090203033331,
+      "p999_ns": 12567.714771033332,
+      "p99_ns": 2230.1691698600002,
+      "p99_lo": 2218.53731002,
+      "p99_hi": 2236.69856118,
+      "throughput_ns_per_msg": 764.838395095,
+      "throughput_lo": 722.3737482801998,
+      "throughput_hi": 798.9779128566976,
+      "update_only_ns_per_msg": 751.5459866685,
+      "update_only_lo": 714.1180625021575,
+      "update_only_hi": 784.8954179879125
+    },
+    {
+      "config": "fast",
+      "config_label": "C-fast: flat window + overflow map, open-addressing index",
+      "short": "C-fast",
+      "workload": "with the top of the book read after every book message",
+      "rounds": 3,
+      "samples": 552330,
+      "stride": 256,
+      "histogram": {
+        "lo_ns": [64.0, 76.109255, 90.509668, 107.634741, 128.0, 152.218511, 181.019336, 215.269482, 256.0, 304.437021, 362.038672, 430.538965, 512.0, 608.874043, 724.077344, 861.077929, 1024.0, 1217.748086, 1448.154688, 1722.155858, 2048.0, 2435.496172, 2896.309376, 3444.311717, 4096.0, 4870.992343, 5792.618751, 6888.623434, 8192.0, 9741.984686, 11585.237503, 13777.246868, 16384.0, 19483.969372, 23170.475006, 27554.493735, 32768.0, 38967.938744, 46340.950012, 55108.98747, 65536.0, 77935.877489, 311743.509955, 440871.899761],
+        "count": [2, 24, 569, 3407, 10656, 19255, 21921, 49038, 97872, 89543, 75079, 74038, 51744, 29300, 15502, 7514, 3132, 1160, 539, 503, 217, 74, 21, 173, 174, 52, 4, 9, 50, 283, 150, 119, 97, 39, 23, 15, 6, 7, 8, 4, 3, 2, 1, 1]
+      },
+      "p50_ns": 350.0763672926667,
+      "p50_lo": 334.261138942,
+      "p50_hi": 358.16230441199997,
+      "p90_ns": 619.173789934,
+      "p999_ns": 8643.181307353332,
+      "p99_ns": 1089.2214715036666,
+      "p99_lo": 953.521815251,
+      "p99_hi": 1198.63111928,
+      "throughput_ns_per_msg": 343.72287287970005,
+      "throughput_lo": 333.21479784430755,
+      "throughput_hi": 353.9740295849275,
+      "update_only_ns_per_msg": 271.3925899898,
+      "update_only_lo": 255.68667047099748,
+      "update_only_hi": 286.88550625495753
+    },
+    {
+      "config": "swap",
+      "config_label": "C-swap: C-base with only the order index replaced",
+      "short": "C-swap",
+      "workload": "with the top of the book read after every book message",
+      "rounds": 3,
+      "samples": 552330,
+      "stride": 256,
+      "histogram": {
+        "lo_ns": [64.0, 76.109255, 90.509668, 107.634741, 128.0, 152.218511, 181.019336, 215.269482, 256.0, 304.437021, 362.038672, 430.538965, 512.0, 608.874043, 724.077344, 861.077929, 1024.0, 1217.748086, 1448.154688, 1722.155858, 2048.0, 2435.496172, 2896.309376, 3444.311717, 4096.0, 4870.992343, 5792.618751, 6888.623434, 8192.0, 9741.984686, 11585.237503, 13777.246868, 16384.0, 19483.969372, 23170.475006, 27554.493735, 32768.0, 38967.938744, 46340.950012, 55108.98747, 65536.0, 77935.877489, 92681.900024, 110217.97494, 155871.754978, 262144.0, 311743.509955],
+        "count": [22, 30, 265, 1564, 2499, 8758, 18139, 39182, 56774, 65634, 52215, 48130, 46580, 44755, 43089, 39962, 34005, 25686, 15253, 5882, 1632, 486, 216, 196, 243, 126, 18, 8, 39, 272, 233, 196, 136, 42, 18, 13, 3, 3, 6, 4, 7, 1, 1, 3, 1, 2, 1]
+      },
+      "p50_ns": 481.59264743066666,
+      "p50_lo": 475.171276138,
+      "p50_hi": 486.943741436,
+      "p90_ns": 1187.3339715599998,
+      "p999_ns": 12634.9602498,
+      "p99_ns": 1905.7881454466667,
+      "p99_lo": 1875.0009560400001,
+      "p99_hi": 1929.93739032,
+      "throughput_ns_per_msg": 627.0547719445,
+      "throughput_lo": 597.2858472866725,
+      "throughput_hi": 651.173811301705,
+      "update_only_ns_per_msg": null,
+      "update_only_lo": null,
+      "update_only_hi": null
+    }
+  ],
+  "with_read": {
+    "rounds": 10,
+    "rounds_reused": 8,
+    "sessions": 2,
+    "case": 2,
+    "case_label": "WEAKER: the interval clears 1.0 but the read narrowed the gap",
+    "layouts_agree": true,
+    "reproduced": false,
+    "ratio": {
+      "mean": 2.2241363817293127,
+      "lo": 2.138631806162293,
+      "hi": 2.3059375321529427
+    },
+    "ratio_update_only": {
+      "mean": 2.780606347161332,
+      "lo": 2.655657644157663,
+      "hi": 2.9162125525021367
+    },
+    "ratio_change": {
+      "mean": 0.8033616886229206,
+      "lo": 0.7637379765906095,
+      "hi": 0.8455640427394696
+    },
+    "read_cost_ns": {
+      "base": {
+        "mean": 13.292408426500014,
+        "lo": -12.99194889729996,
+        "hi": 38.659013315912496
+      },
+      "fast": {
+        "mean": 72.3302828899,
+        "lo": 61.1999209496525,
+        "hi": 82.44443732490998
+      }
+    },
+    "winstd_ns_per_msg": {
+      "mean": 478.8432120745,
+      "lo": 456.19931702579254,
+      "hi": 497.75272374997
+    },
+    "split": {
+      "index_share_swap_order": {
+        "mean": 0.32639793459227107,
+        "lo": 0.300308181947263,
+        "hi": 0.35146769595401595
+      },
+      "index_share_window_order": {
+        "mean": 0.31909588766375857,
+        "lo": 0.29580685782209026,
+        "hi": 0.3454581001634957
+      },
+      "interaction_share": {
+        "mean": 0.0073020469285124635,
+        "lo": -0.03941723043309179,
+        "hi": 0.05183436102146107
+      },
+      "difference_pp": 0.7302046928512496,
+      "branch": "order-robust",
+      "container_claim_allowed": true
+    }
+  },
+  "timing_source": "wsl2",
+  "histogram_source": "wsl2",
+  "machine_label": "WSL2 laptop, shared with other jobs: development numbers, not the headline",
+  "timer": {
+    "overhead_cycles_median_min": 69.0,
+    "overhead_cycles_median_max": 146.0,
+    "overhead_subtracted": false,
+    "tsc_hz_min": 2803195031.59,
+    "tsc_hz_max": 2803199875.61
+  },
+  "decode_share": {
+    "base": 0.0376941635962,
+    "fast": 0.0971099650782,
+    "swap": 0.0465657043854
+  },
+  "predictions": [
+    {
+      "name": "E-P1",
+      "text": "C-fast throughput is higher than C-base's",
+      "outcome": "held"
+    },
+    {
+      "name": "E-P2",
+      "text": "swapping only the order index recovers >= 50 % of the gap; the level container accounts for < 15 %",
+      "outcome": "failed"
+    },
+    {
+      "name": "E-P3",
+      "text": "the sampled per-message latency ranking agrees with the throughput ranking",
+      "outcome": "held"
+    },
+    {
+      "name": "E-P4",
+      "text": "window overflow is < 1 % of level operations for the thick names",
+      "outcome": "held"
+    }
+  ],
+  "ep1_ratio": 2.598042736993958,
+  "ep1_lo": 2.472834958780211,
+  "ep1_hi": 2.713026428892179,
+  "ep2_index_share": 0.3208470193226207,
+  "ep2_lo": 0.2959460010579509,
+  "ep2_hi": 0.3454851531092678,
+  "ep2_container_share": 0.6791529806773793,
+  "ep2_index_floor": 0.5,
+  "ep2_container_ceiling": 0.15,
+  "ep3_agree": true,
+  "ep4_threshold": 0.01,
+  "ep4_names_checked": 15,
+  "ep4_names_under_threshold": 15,
+  "ep4_worst_share": 0.0007774375657831786,
+  "ep4_worst_symbol": "AMD",
+  "ep4_rows": [
+    {
+      "symbol": "SPY",
+      "ops": 426296,
+      "overflow_ops": 3,
+      "overflow_share": 7.037363709722822e-06
+    },
+    {
+      "symbol": "QQQ",
+      "ops": 351213,
+      "overflow_ops": 7,
+      "overflow_share": 1.9930925108125268e-05
+    },
+    {
+      "symbol": "IWM",
+      "ops": 321147,
+      "overflow_ops": 0,
+      "overflow_share": 0.0
+    },
+    {
+      "symbol": "URTY",
+      "ops": 294738,
+      "overflow_ops": 6,
+      "overflow_share": 2.0357062882967244e-05
+    },
+    {
+      "symbol": "TQQQ",
+      "ops": 274430,
+      "overflow_ops": 17,
+      "overflow_share": 6.194658018438218e-05
+    },
+    {
+      "symbol": "AAPL",
+      "ops": 248610,
+      "overflow_ops": 188,
+      "overflow_share": 0.0007562044970033386
+    },
+    {
+      "symbol": "MSFT",
+      "ops": 236536,
+      "overflow_ops": 91,
+      "overflow_share": 0.00038471945073899956
+    },
+    {
+      "symbol": "MU",
+      "ops": 226115,
+      "overflow_ops": 44,
+      "overflow_share": 0.0001945912478163766
+    },
+    {
+      "symbol": "QLD",
+      "ops": 120981,
+      "overflow_ops": 0,
+      "overflow_share": 0.0
+    },
+    {
+      "symbol": "AMD",
+      "ops": 167216,
+      "overflow_ops": 130,
+      "overflow_share": 0.0007774375657831786
+    },
+    {
+      "symbol": "EWZ",
+      "ops": 177981,
+      "overflow_ops": 0,
+      "overflow_share": 0.0
+    },
+    {
+      "symbol": "TZA",
+      "ops": 180024,
+      "overflow_ops": 50,
+      "overflow_share": 0.000277740745678354
+    },
+    {
+      "symbol": "DIA",
+      "ops": 180197,
+      "overflow_ops": 0,
+      "overflow_share": 0.0
+    },
+    {
+      "symbol": "PFE",
+      "ops": 193924,
+      "overflow_ops": 11,
+      "overflow_share": 5.6723252408159897e-05
+    },
+    {
+      "symbol": "SQQQ",
+      "ops": 162346,
+      "overflow_ops": 42,
+      "overflow_share": 0.0002587067128232294
+    }
+  ],
+  "reading": "With the best bid and offer read after every book message, C-fast replays the interleaved all-symbol hour at 344 ns per message, against 765 ns for the std::map baseline. That is a paired ratio of 2.22x, with a bootstrap interval of [2.14, 2.31] that excludes 1.0. Reading the top of the book narrowed the gap. The same session's update-only arms (update path only (registered workload)) give 2.78x, so with the read the ratio is 80 % of that [76 %, 85 %]. That read costs the hand-built layout 72 ns per message and the std::map baseline 13 ns: the array descends a two-level bitmap for the best price on both sides, while std::map keeps its first element cached. The split is order-robust on this laptop: swapping only the order index recovers about 32.6 % of the C-base -> C-fast gap, and 31.9 % in the other order, a spread of 0.7 percentage points. On this laptop the level container (layout, pointer chasing and allocator churn together), not the order index, explains most of the gap: the index recovers under half of it in both orders. So the pre-registered mechanism prediction failed in both directions: the order index was predicted to recover at least 50 % of the gap, and the flat price-window array of levels to account for under 15 % of it. This is reported as measured, and the registered verdict stays as registered. The update-only arms did not reproduce the registered run's interval on this machine, so every figure in this section comes from one session. The registered verdicts below it stay exactly as they were measured. All four layouts folded the same value for the top of the book in every one of 10 rounds, so the arms were reading the same book while they were being timed."
+}

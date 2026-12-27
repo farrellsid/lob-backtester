@@ -1,0 +1,25 @@
+# An acceptance test is built only when every header it needs
+# exists, so the suite stays green between tasks; tools/accept.sh fails when the binary is
+# missing, so a component cannot pass its own check by leaving a header out.
+function(acceptance name)
+  set(ok TRUE)
+  foreach(h ${ARGN})
+    if(NOT EXISTS ${CMAKE_SOURCE_DIR}/include/lob/${h})
+      set(ok FALSE)
+    endif()
+  endforeach()
+  if(ok)
+    add_executable(test_${name} ${CMAKE_CURRENT_SOURCE_DIR}/test_${name}.cpp)
+    target_include_directories(test_${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(test_${name} PRIVATE lob GTest::gtest GTest::gtest_main)
+    add_test(NAME acceptance_${name} COMMAND test_${name})
+    set_tests_properties(acceptance_${name} PROPERTIES LABELS acceptance)
+  endif()
+endfunction()
+
+acceptance(itch itch.hpp)
+acceptance(reader itch.hpp reader.hpp)
+acceptance(index open_index.hpp)
+acceptance(book_base itch.hpp base_book.hpp)
+acceptance(book_fast itch.hpp base_book.hpp fast_book.hpp swap_book.hpp open_index.hpp)
+acceptance(oracle itch.hpp base_book.hpp oracle.hpp)

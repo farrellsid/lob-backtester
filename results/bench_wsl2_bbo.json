@@ -1,0 +1,1510 @@
+{
+  "app": "analysis.bench",
+  "rounds": 10,
+  "limit": null,
+  "seed": 20260723,
+  "bootstrap_reps": 10000,
+  "configs": [
+    "base",
+    "fast",
+    "swap"
+  ],
+  "modes": [
+    "throughput",
+    "latency"
+  ],
+  "arms": [
+    "throughput:bbo:base",
+    "throughput:bbo:fast",
+    "throughput:bbo:swap",
+    "throughput:bbo:winstd",
+    "throughput:upd:base",
+    "throughput:upd:fast"
+  ],
+  "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+  "resume": true,
+  "binary_sha256": "ab3f12e28a62023c9efaeaa8e9b2c3fd72940a4dacf39a8f4be8ed795fc24c30",
+  "inputs": {
+    "prefix": "data/processed/split/prefix.itch",
+    "slice": "data/processed/split/slice.itch",
+    "seeds": "data/processed/split/window_seeds.csv",
+    "profile": "data/raw/profile_07302019.json"
+  },
+  "thick_names": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "URTY",
+    "TQQQ",
+    "AAPL",
+    "MSFT",
+    "MU",
+    "QLD",
+    "AMD",
+    "EWZ",
+    "TZA",
+    "DIA",
+    "PFE",
+    "SQQQ"
+  ],
+  "context": {
+    "timer": {
+      "name": "rdtscp",
+      "tsc_hz": {
+        "min": 2803197851.83,
+        "max": 2803200212.74
+      },
+      "overhead_cycles_median": {
+        "min": 69.0,
+        "max": 73.0,
+        "per_run": [
+          69.0,
+          71.0,
+          71.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          71.0,
+          71.0,
+          69.0,
+          69.0,
+          73.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0
+        ]
+      },
+      "overhead_ns_median": {
+        "min": 24.614724159340607,
+        "max": 26.041686623134257
+      },
+      "overhead_subtracted": false
+    },
+    "peak_rss_bytes": {
+      "fast": 4282994688,
+      "base": 4283052032
+    },
+    "window_bytes": {
+      "fast": 364389296,
+      "base": 0
+    },
+    "overflow_slice_share": {
+      "fast": 0.00815766250475
+    },
+    "decode_only_share_of_timed_slice": {
+      "fast": 0.107399162347,
+      "base": 0.0437994001311
+    },
+    "messages": {
+      "prefix": 44012462,
+      "slice": 47132338
+    }
+  },
+  "summary": {
+    "rounds": 10,
+    "throughput_ns_per_msg": {
+      "fast": {
+        "n": 10,
+        "mean": 271.3925899898,
+        "lo": 255.68667047099748,
+        "hi": 286.88550625495753,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "base": {
+        "n": 10,
+        "mean": 751.5459866685,
+        "lo": 714.1180625021575,
+        "hi": 784.8954179879125,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "latency_p50_ns": {},
+    "latency_p99_ns": {},
+    "paired_ratio_per_round": {
+      "base_over_fast": {
+        "per_round": [
+          2.9380519494480546,
+          2.713210601366376,
+          2.9309216494711388,
+          2.722392226689185,
+          2.4544005202994446,
+          2.640409436802384,
+          3.231079759091975,
+          2.6517850384233554,
+          2.9068489145968086,
+          2.616963375424597
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 2.780606347161332,
+          "lo": 2.655657644157663,
+          "hi": 2.9162125525021367,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "base_over_swap": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      }
+    },
+    "ep2": {
+      "share_definition": "(base - swap) / (base - fast), ns per message, per round",
+      "per_round": [],
+      "rounds_usable": 0,
+      "rounds_total": 10,
+      "index_share": {
+        "n": 0,
+        "mean": null,
+        "lo": null,
+        "hi": null,
+        "reps": 0,
+        "note": "no runs"
+      },
+      "level_container_share": null,
+      "index_floor": 0.5,
+      "level_ceiling": 0.15
+    },
+    "ep3": {
+      "configs": [],
+      "throughput_ranking": [],
+      "latency_ranking": [],
+      "agree": true,
+      "kendall_tau": null
+    },
+    "ep4": {
+      "threshold": 0.01,
+      "names": [
+        {
+          "symbol": "SPY",
+          "level_ops": 426296,
+          "overflow_ops": 3,
+          "overflow_share": 7.037363709722822e-06,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "QQQ",
+          "level_ops": 351213,
+          "overflow_ops": 7,
+          "overflow_share": 1.9930925108125268e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "IWM",
+          "level_ops": 321147,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "URTY",
+          "level_ops": 294738,
+          "overflow_ops": 6,
+          "overflow_share": 2.0357062882967244e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "TQQQ",
+          "level_ops": 274430,
+          "overflow_ops": 17,
+          "overflow_share": 6.194658018438218e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "AAPL",
+          "level_ops": 248610,
+          "overflow_ops": 188,
+          "overflow_share": 0.0007562044970033386,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "MSFT",
+          "level_ops": 236536,
+          "overflow_ops": 91,
+          "overflow_share": 0.00038471945073899956,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "MU",
+          "level_ops": 226115,
+          "overflow_ops": 44,
+          "overflow_share": 0.0001945912478163766,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "QLD",
+          "level_ops": 120981,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "AMD",
+          "level_ops": 167216,
+          "overflow_ops": 130,
+          "overflow_share": 0.0007774375657831786,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "EWZ",
+          "level_ops": 177981,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "TZA",
+          "level_ops": 180024,
+          "overflow_ops": 50,
+          "overflow_share": 0.000277740745678354,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "DIA",
+          "level_ops": 180197,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "PFE",
+          "level_ops": 193924,
+          "overflow_ops": 11,
+          "overflow_share": 5.6723252408159897e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "SQQQ",
+          "level_ops": 162346,
+          "overflow_ops": 42,
+          "overflow_share": 0.0002587067128232294,
+          "seeded": true,
+          "under_threshold": true
+        }
+      ],
+      "missing": [],
+      "names_checked": 15,
+      "names_under_threshold": 15,
+      "worst_overflow_share": 0.0007774375657831786,
+      "per_symbol_rows_agree_across_runs": true
+    },
+    "predictions": {
+      "E-P1": {
+        "outcome": "held",
+        "note": "C-fast is faster than C-base on the mean; the paired-ratio interval excludes 1.0"
+      },
+      "E-P2": {
+        "outcome": "undetermined",
+        "note": "index share >= 50% and level-container share < 15%; the level share is the residual 1 - index share, so it carries any interaction between the two changes"
+      },
+      "E-P3": {
+        "outcome": "undetermined",
+        "note": "both rankings are reported whatever the outcome (PREREG.md E-P3)"
+      },
+      "E-P4": {
+        "outcome": "held",
+        "note": "overflow share is over the timed slice only, not the prefix that built the book"
+      }
+    }
+  },
+  "fixpass": {
+    "note": "POST-HOC (follow-up pass)",
+    "rounds": 10,
+    "rounds_reused": 8,
+    "sessions": 2,
+    "arms": [
+      "throughput:bbo:base",
+      "throughput:bbo:fast",
+      "throughput:bbo:swap",
+      "throughput:bbo:winstd",
+      "throughput:upd:base",
+      "throughput:upd:fast"
+    ],
+    "ns_per_msg": {
+      "throughput:bbo:fast": {
+        "n": 10,
+        "mean": 343.72287287970005,
+        "lo": 333.21479784430755,
+        "hi": 353.9740295849275,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "throughput:bbo:base": {
+        "n": 10,
+        "mean": 764.838395095,
+        "lo": 722.3737482801998,
+        "hi": 798.9779128566976,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "throughput:bbo:winstd": {
+        "n": 10,
+        "mean": 478.8432120745,
+        "lo": 456.19931702579254,
+        "hi": 497.75272374997,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "throughput:upd:fast": {
+        "n": 10,
+        "mean": 271.3925899898,
+        "lo": 255.68667047099748,
+        "hi": 286.88550625495753,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "throughput:bbo:swap": {
+        "n": 10,
+        "mean": 627.0547719445,
+        "lo": 597.2858472866725,
+        "hi": 651.173811301705,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "throughput:upd:base": {
+        "n": 10,
+        "mean": 751.5459866685,
+        "lo": 714.1180625021575,
+        "hi": 784.8954179879125,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "latency_ns": {},
+    "ratios": {
+      "r_bbo": {
+        "per_round": [
+          2.4237059463452004,
+          2.2673645086472938,
+          2.170131727266958,
+          2.2807998272748,
+          2.307627154010644,
+          2.2860692889900958,
+          2.378331854201934,
+          2.0497988958129167,
+          2.0573546898687844,
+          2.0201799248745
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 2.2241363817293127,
+          "lo": 2.138631806162293,
+          "hi": 2.3059375321529427,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "r_upd": {
+        "per_round": [
+          2.9380519494480546,
+          2.713210601366376,
+          2.9309216494711388,
+          2.722392226689185,
+          2.4544005202994446,
+          2.640409436802384,
+          3.231079759091975,
+          2.6517850384233554,
+          2.9068489145968086,
+          2.616963375424597
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 2.780606347161332,
+          "lo": 2.655657644157663,
+          "hi": 2.9162125525021367,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "d": {
+        "per_round": [
+          0.8249363823537975,
+          0.8356758253507658,
+          0.7404263869211722,
+          0.837792513846756,
+          0.9401999123309778,
+          0.8658010599138727,
+          0.7360795868655104,
+          0.7729883328068118,
+          0.7077611359633211,
+          0.7719557498762205
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 0.8033616886229206,
+          "lo": 0.7637379765906095,
+          "hi": 0.8455640427394696,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "definition": "r_bbo = base_bbo / fast_bbo, r_upd = base_upd / fast_upd, D = r_bbo / r_upd, all per round then bootstrapped"
+    },
+    "bbo_cost_ns": {
+      "base": {
+        "per_round": [
+          56.44452740700001,
+          23.011151982,
+          10.499518144000035,
+          80.71089779099998,
+          39.638473991999945,
+          31.603046277999965,
+          -23.090354524999952,
+          -73.09924854600001,
+          -15.71242739999991,
+          2.918499142000087
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 13.292408426500014,
+          "lo": -12.99194889729996,
+          "hi": 38.659013315912496,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "fast": {
+        "per_round": [
+          79.50816660100003,
+          65.21328589699999,
+          96.97461572999998,
+          87.95667208399999,
+          36.53385728500001,
+          58.28612573800001,
+          81.43306207299997,
+          56.89227867300002,
+          85.98538818499998,
+          74.51937663300001
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 72.3302828899,
+          "lo": 61.1999209496525,
+          "hi": 82.44443732490998,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      }
+    },
+    "twobytwo": {
+      "definition": {
+        "index_share_swap_order": "(base - swap) / (base - fast), BBO arms",
+        "index_share_window_order": "(winstd - fast) / (base - fast), BBO arms",
+        "interaction_share": "(base - swap - winstd + fast) / (base - fast), BBO arms"
+      },
+      "rounds_usable": 10,
+      "rounds_total": 10,
+      "level_container_means": "layout, pointer chasing and allocator churn together (M4)",
+      "index_share_swap_order": {
+        "per_round": [
+          0.37596392849329446,
+          0.3143579718242056,
+          0.3757433304974376,
+          0.3425951194796646,
+          0.2710352411790084,
+          0.3328593329368559,
+          0.2785307160186037,
+          0.3622213980727318,
+          0.25977830265414004,
+          0.35089400476676863
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 0.32639793459227107,
+          "lo": 0.300308181947263,
+          "hi": 0.35146769595401595,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "index_share_window_order": {
+        "per_round": [
+          0.31302174009043293,
+          0.3640379579135391,
+          0.282925984602025,
+          0.286929426319125,
+          0.3609945066487601,
+          0.2979357413654089,
+          0.40533089540628936,
+          0.272643134514335,
+          0.3001689256298108,
+          0.30697056414785984
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 0.31909588766375857,
+          "lo": 0.29580685782209026,
+          "hi": 0.3454581001634957,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "interaction_share": {
+        "per_round": [
+          0.06294218840286155,
+          -0.04967998608933346,
+          0.09281734589541256,
+          0.05566569316053957,
+          -0.08995926546975168,
+          0.03492359157144697,
+          -0.1268001793876857,
+          0.08957826355839682,
+          -0.04039062297567078,
+          0.04392344061890879
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 0.0073020469285124635,
+          "lo": -0.03941723043309179,
+          "hi": 0.05183436102146107,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "index_share_spread": 0.007302046928512496
+    },
+    "headline_case": 2,
+    "headline_case_label": "WEAKER: the interval clears 1.0 but the read narrowed the gap",
+    "reproduced": false,
+    "reproduced_against": [
+      2.473,
+      2.713
+    ],
+    "sink": {
+      "per_round": {
+        "0": {
+          "bbo_arms": [
+            "throughput:bbo:fast",
+            "throughput:bbo:base",
+            "throughput:bbo:winstd",
+            "throughput:bbo:swap"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "1": {
+          "bbo_arms": [
+            "throughput:bbo:fast",
+            "throughput:bbo:swap",
+            "throughput:bbo:winstd",
+            "throughput:bbo:base"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "2": {
+          "bbo_arms": [
+            "throughput:bbo:swap",
+            "throughput:bbo:fast",
+            "throughput:bbo:base",
+            "throughput:bbo:winstd"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "3": {
+          "bbo_arms": [
+            "throughput:bbo:base",
+            "throughput:bbo:fast",
+            "throughput:bbo:winstd",
+            "throughput:bbo:swap"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "4": {
+          "bbo_arms": [
+            "throughput:bbo:base",
+            "throughput:bbo:winstd",
+            "throughput:bbo:fast",
+            "throughput:bbo:swap"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "5": {
+          "bbo_arms": [
+            "throughput:bbo:base",
+            "throughput:bbo:winstd",
+            "throughput:bbo:swap",
+            "throughput:bbo:fast"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "6": {
+          "bbo_arms": [
+            "throughput:bbo:winstd",
+            "throughput:bbo:fast",
+            "throughput:bbo:swap",
+            "throughput:bbo:base"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "7": {
+          "bbo_arms": [
+            "throughput:bbo:winstd",
+            "throughput:bbo:fast",
+            "throughput:bbo:base",
+            "throughput:bbo:swap"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "8": {
+          "bbo_arms": [
+            "throughput:bbo:winstd",
+            "throughput:bbo:base",
+            "throughput:bbo:fast",
+            "throughput:bbo:swap"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "9": {
+          "bbo_arms": [
+            "throughput:bbo:swap",
+            "throughput:bbo:winstd",
+            "throughput:bbo:fast",
+            "throughput:bbo:base"
+          ],
+          "arms_compared": 4,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        }
+      },
+      "rounds_compared": 10,
+      "agree": true
+    },
+    "rehash_in_slice": {
+      "throughput:bbo:fast": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      },
+      "throughput:bbo:base": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      },
+      "throughput:bbo:winstd": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      },
+      "throughput:upd:fast": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      },
+      "throughput:bbo:swap": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      },
+      "throughput:upd:base": {
+        "rounds": 10,
+        "rehashed": 0,
+        "any": false
+      }
+    },
+    "memory": {
+      "throughput:bbo:fast": {
+        "peak_rss_bytes": 4283064320,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 4194304,
+        "index_capacity_after_slice": 4194304,
+        "index_slot_bytes": 16,
+        "index_capacity_bytes": 67108864,
+        "rehash_in_slice": false,
+        "map_nodes": 368502,
+        "map_node_bytes_estimate": 23584128,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "overflow levels outside the price window",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_slots": 15095146,
+        "window_bytes": 364389296
+      },
+      "throughput:bbo:base": {
+        "peak_rss_bytes": 4283199488,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 2938679,
+        "index_capacity_after_slice": 2938679,
+        "index_slot_bytes": 8,
+        "index_capacity_bytes": 23509432,
+        "rehash_in_slice": false,
+        "map_nodes": 764882,
+        "map_node_bytes_estimate": 48952448,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "every price level (std::map, both sides, all symbols)",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_bytes": 0
+      },
+      "throughput:bbo:winstd": {
+        "peak_rss_bytes": 4283150336,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 2938679,
+        "index_capacity_after_slice": 2938679,
+        "index_slot_bytes": 8,
+        "index_capacity_bytes": 23509432,
+        "rehash_in_slice": false,
+        "map_nodes": 368502,
+        "map_node_bytes_estimate": 23584128,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "overflow levels outside the price window",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_slots": 15095146,
+        "window_bytes": 364389296
+      },
+      "throughput:upd:fast": {
+        "peak_rss_bytes": 4282994688,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 4194304,
+        "index_capacity_after_slice": 4194304,
+        "index_slot_bytes": 16,
+        "index_capacity_bytes": 67108864,
+        "rehash_in_slice": false,
+        "map_nodes": 368502,
+        "map_node_bytes_estimate": 23584128,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "overflow levels outside the price window",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_slots": 15095146,
+        "window_bytes": 364389296
+      },
+      "throughput:bbo:swap": {
+        "peak_rss_bytes": 4282978304,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 4194304,
+        "index_capacity_after_slice": 4194304,
+        "index_slot_bytes": 16,
+        "index_capacity_bytes": 67108864,
+        "rehash_in_slice": false,
+        "map_nodes": 764882,
+        "map_node_bytes_estimate": 48952448,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "every price level (std::map, both sides, all symbols)",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_bytes": 0
+      },
+      "throughput:upd:base": {
+        "peak_rss_bytes": 4283052032,
+        "order_slots": 1814541,
+        "orders_live_at_end": 1814071,
+        "index_capacity_before_slice": 2938679,
+        "index_capacity_after_slice": 2938679,
+        "index_slot_bytes": 8,
+        "index_capacity_bytes": 23509432,
+        "rehash_in_slice": false,
+        "map_nodes": 764882,
+        "map_node_bytes_estimate": 48952448,
+        "map_node_bytes_each_estimate": 64,
+        "map_nodes_are": "every price level (std::map, both sides, all symbols)",
+        "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+        "window_bytes": 0
+      }
+    },
+    "thresholds": {
+      "d_lo": 0.9,
+      "d_hi": 1.1,
+      "t12_upd_ratio_ci": [
+        2.473,
+        2.713
+      ]
+    }
+  },
+  "runs": [
+    {
+      "round": 0,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 344.426894354,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_bbo_fast.json"
+    },
+    {
+      "round": 0,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 834.789511927,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_bbo_base.json"
+    },
+    {
+      "round": 0,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 497.921054182,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 0,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 264.918727753,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_upd_fast.json"
+    },
+    {
+      "round": 0,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 650.430855838,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_bbo_swap.json"
+    },
+    {
+      "round": 0,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 778.34498452,
+      "json": "results/bench_wsl2_bbo_runs/r00_throughput_upd_base.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 345.245207208,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_bbo_fast.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 645.248920455,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_bbo_swap.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 280.031921311,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_upd_fast.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 504.530569903,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 782.796729604,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_bbo_base.json"
+    },
+    {
+      "round": 1,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 759.785577622,
+      "json": "results/bench_wsl2_bbo_runs/r01_throughput_upd_base.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 622.605108959,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_bbo_swap.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 359.791152011,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_bbo_fast.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 262.816536281,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_upd_fast.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 780.794194169,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_bbo_base.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 770.294676025,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_upd_base.json"
+    },
+    {
+      "round": 2,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 478.903852234,
+      "json": "results/bench_wsl2_bbo_runs/r02_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 819.89173062,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_bbo_base.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 359.475531704,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_bbo_fast.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 739.180832829,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_upd_base.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 491.582487527,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 662.155387942,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_bbo_swap.json"
+    },
+    {
+      "round": 3,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 271.51885962,
+      "json": "results/bench_wsl2_bbo_runs/r03_throughput_upd_fast.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 786.594688619,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_bbo_base.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 746.956214627,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_upd_base.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 501.772452939,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 340.867322198,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_bbo_fast.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 665.786864361,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_bbo_swap.json"
+    },
+    {
+      "round": 4,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 304.333464913,
+      "json": "results/bench_wsl2_bbo_runs/r04_throughput_upd_fast.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 789.008996583,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_bbo_base.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 477.382915993,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 641.262336594,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_bbo_swap.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 286.851705553,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_upd_fast.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 757.405950305,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_upd_base.json"
+    },
+    {
+      "round": 5,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 345.137831291,
+      "json": "results/bench_wsl2_bbo_runs/r05_throughput_bbo_fast.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 523.138640226,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 335.629171844,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_bbo_fast.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 821.327905121,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_upd_base.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 669.386907626,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_bbo_swap.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 798.237550596,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_bbo_base.json"
+    },
+    {
+      "round": 6,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 254.196109771,
+      "json": "results/bench_wsl2_bbo_runs/r06_throughput_upd_fast.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 835.714661259,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_upd_base.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 478.530625682,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 372.044015767,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_bbo_fast.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 762.615412713,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_bbo_base.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 621.142095264,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_bbo_swap.json"
+    },
+    {
+      "round": 7,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+      "ns_per_msg": 315.151737094,
+      "json": "results/bench_wsl2_bbo_runs/r07_throughput_upd_fast.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 411.980592815,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 643.38837248,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_bbo_base.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 659.10079988,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_upd_base.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 312.726033896,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_bbo_fast.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 557.489471411,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_bbo_swap.json"
+    },
+    {
+      "round": 8,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 226.740645711,
+      "json": "results/bench_wsl2_bbo_runs/r08_throughput_upd_fast.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:upd:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 647.348264497,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_upd_base.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:bbo:swap",
+      "config": "swap",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 535.039770995,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_bbo_swap.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:bbo:winstd",
+      "config": "winstd",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 422.688929244,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_bbo_winstd.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:bbo:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 321.885568524,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_bbo_fast.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:bbo:base",
+      "config": "base",
+      "mode": "throughput",
+      "bbo_read": true,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 650.266763639,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_bbo_base.json"
+    },
+    {
+      "round": 9,
+      "arm": "throughput:upd:fast",
+      "config": "fast",
+      "mode": "throughput",
+      "bbo_read": false,
+      "session_id": "ab25555e-7491-4141-b2f6-b32725c27c6c",
+      "ns_per_msg": 247.366191891,
+      "json": "results/bench_wsl2_bbo_runs/r09_throughput_upd_fast.json"
+    }
+  ],
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline",
+    "Nasdaq TotalView-ITCH 5.0 sample data",
+    "POST-HOC (follow-up pass): the arms marked bbo also read best(locate,'B') and best(locate,'S') of the message's own symbol after every A F E C X D U, INSIDE the timed region. The update-only arms in this same session are the registered workload and are what the read's cost is measured against; `summary` (E-P1..E-P4) is computed from those alone, and `fixpass` carries rule 5.3's quantities. The registered verdicts r114-r120 stand as registered.",
+    "The fourth arm winstd (window levels + std::unordered_map index) completes E-P2's 2x2 post-hoc, so the index share is reported in both orders with the interaction beside it instead of the level share being a residual. 'Level container' means layout, pointer chasing and allocator churn together (M4).",
+    "One configuration per process; configurations interleaved in a seeded random order per round (PREREG.md timing hygiene).",
+    "The timed slice covers itch::decode plus book.apply per message from an in-RAM copy of the 10:00-11:00 ET slice, after an untimed replay of the prefix in the same process. Decode is a constant shared by every arm and cancels out of E-P2's ratio of differences; its measured share is in context.decode_only_share_of_timed_slice.",
+    "Latency percentiles are raw: the measured rdtscp overhead is published beside them and never subtracted.",
+    "perf stat cycles/msg is not available in WSL2; the headline run is Narval's.",
+    "--resume: 8 of 10 rounds were reused from an earlier invocation; fixpass.sessions counts how many sessions contributed (rule 5.4)."
+  ]
+}

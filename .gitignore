@@ -1,0 +1,9 @@
+data
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+
+# Never track raw ITCH bytes, or folders a WSL tool makes from a Windows path
+*.itch
+/C*/Users/

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<!--
+  The results page for the C++17 market-by-order book engine. One static offline page: no CDN, no build step, no server. Open this file.
+
+  Every number on this page comes from docs/data/*.json, written by `python3 -m analysis.page build`
+  from results/ only. Nothing here is hardcoded, so a figure can only change by re-running the
+  build over new results. `python3 -m analysis.page check` is the publishing gate: it fails if this
+  page ever carries a price field, a book level, anything from the private replay, or loses the
+  attribution, the machine label or the Nasdaq permission line.
+
+  The first screen and the speed figures were rewritten in the follow-up pass: a plain-language
+  opening before any technical term,
+  three hero tiles with no internal code in them, a three-line glossary, and a benchmark section
+  whose headline is the run that reads the top of the book inside the timed loop -- with the
+  registered update-only figures beside it, labelled. `python3 -m analysis.report check` is the
+  second gate: it fails on any of the fourteen phrases the reviews struck out.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A C++ order book, checked against the SEC</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plane: #f9f9f7;
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --grid: #e1e0d9;
+    --axis: #c3c2b7;
+    --rule: rgba(11, 11, 11, 0.10);
+    --s1: #2a78d6;   /* categorical slot 1 -- C-base, AAPL */
+    --s2: #eb6834;   /* slot 2 -- C-fast, AMD */
+    --s3: #1baf7a;   /* slot 3 -- C-swap */
+    --s8: #e34948;   /* slot 8 -- the simulated book's sell side */
+    --good: #0ca30c;
+    --critical: #d03b3b;
+    --fill: rgba(42, 120, 214, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --plane: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #ffffff;
+      --ink-2: #c3c2b7;
+      --muted: #898781;
+      --grid: #2c2c2a;
+      --axis: #383835;
+      --rule: rgba(255, 255, 255, 0.10);
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s8: #e66767;
+      --good: #0ca30c;
+      --critical: #d03b3b;
+      --fill: rgba(57, 135, 229, 0.16);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--plane); }
+  body {
+    margin: 0 auto; max-width: 68rem; padding: 2rem 1.25rem 4rem;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink); background: var(--plane);
+  }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 0 0 .25rem; letter-spacing: -0.01em; }
+  h3 { font-size: .95rem; margin: 1.75rem 0 .5rem; color: var(--ink-2); font-weight: 600; }
+  p { margin: .6rem 0; }
+  a { color: var(--s1); }
+  .sub { color: var(--ink-2); }
+  .small { font-size: .82rem; color: var(--ink-2); }
+  .tiny { font-size: .76rem; color: var(--muted); }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem; margin-bottom: 1rem; }
+  section {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 1.25rem 1.25rem 1.5rem; margin: 1.25rem 0;
+  }
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; margin-bottom: .35rem;
+  }
+  .tiles { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 .25rem; }
+  .tile { min-width: 11rem; }
+  .tile .v { font-size: 2.1rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+  .tile .k { font-size: .8rem; color: var(--ink-2); margin-top: .15rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .5rem 0; }
+  th, td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--axis); }
+  tbody td { font-variant-numeric: tabular-nums; }
+  tr.is-best td { font-weight: 600; }
+  .swatch {
+    display: inline-block; width: .6rem; height: .6rem; border-radius: 2px;
+    margin-right: .4rem; vertical-align: baseline;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0 .25rem; }
+  .controls .lbl { font-size: .8rem; color: var(--ink-2); margin-right: .3rem; }
+  button.toggle {
+    font: inherit; font-size: .82rem; padding: .3rem .7rem; border-radius: 999px;
+    border: 1px solid var(--axis); background: transparent; color: var(--ink-2); cursor: pointer;
+  }
+  button.toggle[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .chart { position: relative; margin-top: .5rem; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .8rem; color: var(--ink-2); margin-top: .4rem; }
+  .tip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity .1s;
+    background: var(--surface); border: 1px solid var(--axis); border-radius: 6px;
+    padding: .35rem .5rem; font-size: .78rem; color: var(--ink);
+    box-shadow: 0 2px 10px rgba(0,0,0,.12); white-space: nowrap; z-index: 2;
+    font-variant-numeric: tabular-nums;
+  }
+  .bars { display: grid; grid-template-columns: 7rem 1fr 4.5rem; gap: .3rem .6rem; align-items: center;
+          font-size: .85rem; margin: .5rem 0; }
+  .bars .track { background: var(--grid); border-radius: 0 3px 3px 0; height: .65rem; }
+  .bars .fillbar { background: var(--s1); height: 100%; border-radius: 0 3px 3px 0; }
+  .bars .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .badge { font-size: .72rem; font-weight: 600; padding: .1rem .45rem; border-radius: 4px;
+           border: 1px solid currentColor; }
+  .badge.held { color: var(--good); }
+  .badge.failed { color: var(--critical); }
+  details { margin-top: .75rem; }
+  summary { cursor: pointer; font-size: .85rem; color: var(--ink-2); }
+  .note { border-left: 2px solid var(--axis); padding-left: .8rem; margin: 1rem 0; }
+  .gloss { margin: 1.25rem 0 .5rem; border-left: 2px solid var(--axis); padding-left: .8rem; }
+  .gloss dt { font-weight: 600; }
+  .gloss dd { margin: 0 0 .45rem; color: var(--ink-2); }
+  footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.25rem; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .85em; }
+  .sim-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: 34rem;
+              font-variant-numeric: tabular-nums; font-size: .8rem; }
+  .sim-row { display: grid; align-items: center; gap: .4rem; height: 1.1rem; }
+  .sim-bar { height: .5rem; border-radius: 2px; }
+  .sim-wrap .buy .sim-row { grid-template-columns: 1fr 4.5rem; }
+  .sim-wrap .sell .sim-row { grid-template-columns: 4.5rem 1fr; }
+  .sim-wrap .buy .sim-bar { background: var(--s1); justify-self: end; }
+  .sim-wrap .sell .sim-bar { background: var(--s8); }
+  .sim-wrap .buy span { text-align: left; }
+  .sim-wrap .sell span { text-align: right; }
+  .sim-tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+             text-transform: uppercase; color: var(--critical); border: 1px solid currentColor;
+             border-radius: 4px; padding: .1rem .45rem; }
+  @media (max-width: 40rem) {
+    .sim-wrap { grid-template-columns: 1fr; }
+    .tile .v { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>A C++ order book, checked against the SEC</h1>
+  <p class="sub" id="lede">
+    Every order sent to a stock exchange is announced to the market as a message when it arrives,
+    again when it changes, and again when it trades or is withdrawn. To know what is actually for
+    sale, you have to rebuild the list of waiting orders from that stream, in order, and fast
+    enough for the answer to still be useful. This project rebuilds a full day of one exchange's order flow (<span id="lede-messages">n/a</span> messages on <span id="lede-day">n/a</span>, every
+    order followed individually) and then checks the result against an independent count the
+    SEC publishes for the same day. It matches the SEC's trade counts and share volume exactly on
+    <span id="lede-agree">n/a</span> of <span id="lede-tickers">n/a</span> stocks.
+  </p>
+
+  <div class="tiles" id="hero-tiles"></div>
+
+  <dl class="small gloss" id="glossary">
+    <dt>Order book</dt>
+    <dd>the orders an exchange is holding but has not yet matched, grouped by the price each one
+      names and ordered by when it arrived. The oldest order at the best price trades first, which
+      is why rebuilding it means tracking every order individually rather than a running total.</dd>
+    <dt>Nasdaq ITCH</dt>
+    <dd>the feed Nasdaq publishes of those order events, with one compact binary message per event, for
+      every stock it lists, in the order the matching engine processed them. This page uses one
+      full day of it, released by Nasdaq as sample data.</dd>
+    <dt>SEC MIDAS</dt>
+    <dd>a dataset in which the U.S. Securities and Exchange Commission counts the same events, per
+      stock and per day, and publishes the totals. No reference order book exists for the day, so
+      this is what makes an outside check possible.</dd>
+  </dl>
+
+  <p class="small" id="nasdaq-line">
+    A replay of individual orders is built but kept private until Nasdaq approves publishing it
+    (asked 2026-07-03; reply pending). Everything here is counts only.
+  </p>
+  <p class="tiny">
+    Source: Nasdaq TotalView-ITCH 5.0 sample data, 30 July 2019; a C++17 engine with no dependency
+    outside the standard library. Counts and aggregates only: no prices and no book states
+    are published anywhere on this page.
+  </p>
+  <p class="tiny" id="no-data" hidden>
+    The numbers on this page have not been generated yet. Run
+    <code>python3 -m analysis.page build</code> from the repository root.
+  </p>
+</header>
+
+<!-- ======================================================= 1. checked against the SEC -->
+<section id="sec">
+  <p class="eyebrow">1 &middot; An outside count of the same day</p>
+  <h2>Checked against the SEC</h2>
+  <p class="sub" id="sec-lead"></p>
+  <p class="small">
+    There are no reference order books for this day, so a rebuilt book can't be diffed against a
+    truth file. The SEC's MIDAS programme does count the same messages from the same feed, and it
+    publishes per-ticker totals. Every candidate mapping between its columns and our message sets
+    was written down <em>before</em> the counts were compared (<code>PREREG.md</code>), so nobody
+    could pick a reading after seeing which one matched.
+  </p>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="v" id="sec-unexplained">n/a</div>
+      <div class="k">of the stocks in both files differ from the SEC's count on at least one of the
+        five count fields. Nearly all of that is one field, cancellations, where the two
+        definitions disagree</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="sec-joined">n/a</div>
+      <div class="k">tickers joined, of <span id="sec-itch">n/a</span> in the ITCH day</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="sec-agree">n/a</div>
+      <div class="k">tickers where the trade <em>count</em> and the trade <em>volume</em> both
+        match exactly, under one reading</div>
+    </div>
+  </div>
+  <p class="small">
+    The headline is the unflattering number on purpose, and one field accounts for nearly all of
+    it. Read it together with the breakdown below, not on its own:
+  </p>
+
+  <h3>Best pre-registered mapping per field</h3>
+  <div class="bars" id="sec-bars" aria-hidden="true"></div>
+  <table id="sec-best">
+    <caption class="tiny" style="text-align:left;caption-side:bottom;padding-top:.4rem">
+      Exact match = the share of joined tickers whose count equals MIDAS's exactly. Total difference
+      is signed: positive means our count is the larger.
+    </caption>
+    <thead><tr>
+      <th>MIDAS field</th><th>our message set</th><th>exact match</th>
+      <th>total difference</th><th>tickers unexplained</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <p class="sub" id="sec-reading"></p>
+
+  <details>
+    <summary>All 17 mappings, as pre-registered</summary>
+    <table id="sec-all">
+      <thead><tr>
+        <th>field</th><th>our message set</th><th>kind</th><th>exact</th><th>within 1 %</th>
+        <th>total difference</th><th>ours</th><th>MIDAS</th><th>tickers we exceed</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="tiny">
+      Bold rows are the best reading for each field, ranked by exact-match share, with the absolute
+      total difference as the tie-break. Every row is published, including the ones the data
+      rejects, since publishing only the winner would defeat the point of pre-registering. One OddLots row is
+      marked post-hoc because it is not in <code>PREREG.md</code>'s list.
+    </p>
+  </details>
+</section>
+
+<!-- ======================================================= 2. the earnings strip -->
+<section id="strip">
+  <p class="eyebrow">2 &middot; One evening, message by message</p>
+  <h2>One evening around the close</h2>
+  <p class="sub">
+    A throughput headline is a number per second, so this section shows what a second of real
+    traffic looks like. It covers two symbols and every message they sent between 15:50 and 17:30
+    ET, bucketed per second and counted by type. Counts only: no prices, no book states. Nothing in
+    this repository records <em>why</em> either name was busy that evening, so the section makes no
+    claim about what was announced or when.
+  </p>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="v" id="strip-replay">n/a</div>
+      <div class="k">for the engine to replay this whole evening
+        (<span id="strip-msgs">n/a</span> messages)</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="strip-peak">n/a</div>
+      <div class="k">messages in the busiest single second
+        (<span id="strip-peak-sym">n/a</span>, <span id="strip-peak-at">n/a</span>)</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="strip-headroom">n/a</div>
+      <div class="k">faster than the feed delivered that second
+        (<span id="strip-peak-ms">n/a</span> of work): a per-second average; bursts
+        inside a second are not measured</div>
+    </div>
+  </div>
+
+  <div class="controls" role="group" aria-label="symbols shown">
+    <span class="lbl">Show</span>
+    <button class="toggle" type="button" data-strip="both" aria-pressed="true">Both</button>
+    <button class="toggle" type="button" data-strip="AAPL" aria-pressed="false">AAPL only</button>
+    <button class="toggle" type="button" data-strip="AMD" aria-pressed="false">AMD only</button>
+  </div>
+  <div class="chart" id="strip-chart">
+    <div class="tip" id="strip-tip"></div>
+  </div>
+  <div class="legend" id="strip-legend"></div>
+  <p class="tiny">
+    Messages per second, on a log scale. The busiest second is more than 500x a typical evening
+    second, so on a linear axis everything except that spike would flatten out. Empty seconds sit
+    on the axis floor.
+  </p>
+
+  <table id="strip-table">
+    <thead><tr>
+      <th>symbol</th><th>messages in window</th><th>peak msg/s</th><th>peak at (ET)</th>
+      <th>busiest second is</th><th>after 16:00</th><th>restart at (ET)</th><th>step</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="sub" id="strip-reading"></p>
+  <p class="tiny" id="strip-label"></p>
+</section>
+
+<!-- ======================================================= 3. the oracle -->
+<section id="oracle">
+  <p class="eyebrow">3 &middot; Correctness without a truth file</p>
+  <h2>What the matching engine's own rules say</h2>
+  <p class="sub">
+    Since there are no reference snapshots, the rebuilt book is checked against properties that
+    Nasdaq's matching engine itself has to obey: an execution hits the best displayed level on its side (O1) and the
+    oldest order there (O2); a displayed book is never crossed or locked (O3); cross prints agree
+    with their components (O4); and every reference, share count and level cache stays consistent
+    (O5). Four exception classes (cases where the feed legitimately looks like a violation) were frozen in <code>oracle/exceptions.md</code> before the first real run. Anything
+    outside them counts as an engine bug or a misreading of the spec until shown otherwise.
+  </p>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="v" id="or-hashes">n/a</div>
+      <div class="k">per-message state hashes compared across the three layouts, with
+        <span id="or-disagree">n/a</span> disagreements</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="or-unclassified">n/a</div>
+      <div class="k">violations outside the four frozen classes, of
+        <span id="or-violations">n/a</span> found</div>
+    </div>
+    <div class="tile">
+      <div class="v" id="or-ref">n/a</div>
+      <div class="k">referential failures: unknown references, reference reuse, over-cancels and
+        cache drift, over the whole day</div>
+    </div>
+  </div>
+
+  <h3>Checks against exception classes</h3>
+  <table id="or-classes">
+    <thead><tr>
+      <th>check</th><th>checked</th><th>violations</th>
+      <th>e1</th><th>e2</th><th>e3</th><th>e4</th><th>outside the classes</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <dl class="tiny" id="or-legend" style="margin:.25rem 0 0"></dl>
+
+  <h3>Referential checks (always on, not gated to continuous trading)</h3>
+  <table id="or-ref-table">
+    <thead><tr><th>check</th><th>violations</th><th>over</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <p class="sub" id="or-reading"></p>
+  <p class="small note" id="or-o4"></p>
+</section>
+
+<!-- ======================================================= 4. latency and throughput -->
+<section id="bench">
+  <p class="eyebrow">4 &middot; Does the hand-built layout actually win?</p>
+  <h2>Per-message cost, with the top of the book read after every message</h2>
+  <p class="sub">
+    The layouts replay the same interleaved all-symbol hour (10:00-11:00 ET) after an untimed
+    prefix, so every book holds real state before the clock starts. After each order message,
+    inside the timed region, the arm reads the best bid and best offer of that message's own
+    symbol. A consumer of the feed does exactly this, and the originally registered run left it
+    out. In the same session the same two layouts also re-run the registered workload (applying
+    messages and reading nothing), so the cost of the read can be attributed. Those figures are
+    labelled <em>update path only</em> wherever they appear. Latency samples come from a
+    precomputed, seeded 1-in-256 index list timed with <code>rdtscp</code>. The measured timer
+    overhead is published beside the percentiles and never subtracted.
+  </p>
+
+  <div class="controls" role="group" aria-label="configuration shown">
+    <span class="lbl">Configuration</span>
+    <button class="toggle" type="button" data-cfg="all" aria-pressed="true">All three</button>
+    <button class="toggle" type="button" data-cfg="base" aria-pressed="false">C-base</button>
+    <button class="toggle" type="button" data-cfg="fast" aria-pressed="false">C-fast</button>
+    <button class="toggle" type="button" data-cfg="swap" aria-pressed="false">C-swap</button>
+  </div>
+  <div class="chart" id="lat-chart">
+    <div class="tip" id="lat-tip"></div>
+  </div>
+  <div class="legend" id="lat-legend"></div>
+  <p class="tiny" id="lat-note"></p>
+
+  <h3>Percentiles and throughput, with the read</h3>
+  <table id="lat-table">
+    <thead><tr>
+      <th>configuration</th><th>throughput (ns/msg)</th><th>same arm, update path only (ns/msg)</th>
+      <th>p50 (ns)</th><th>p90 (ns)</th><th>p99 (ns)</th><th>p99.9 (ns)</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="tiny">
+    Throughput and p50/p99 carry a 95 % bootstrap confidence interval over rounds; p90 and p99.9
+    are the mean of the per-round percentiles. The update-path column is the registered workload,
+    re-run in the same session. Only the two layouts that the registered run paired have a value
+    in it.
+  </p>
+
+  <p class="sub" id="lat-reading"></p>
+
+  <h3>Pre-registered predictions (registered workload: the update path, no read)</h3>
+  <table id="lat-preds">
+    <thead><tr><th>prediction</th><th>what it says</th><th>outcome</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="tiny">
+    These four were registered in <code>PREREG.md</code> and measured on the registered workload,
+    which reads nothing. They stay exactly as measured. The read-inclusive numbers above are shown
+    alongside them and replace none of them.
+  </p>
+
+  <details>
+    <summary>What the order index recovers, measured in both orders</summary>
+    <table id="lat-2x2">
+      <thead><tr>
+        <th>what differs from the baseline</th><th>ns/msg with the read</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="tiny" id="lat-2x2-note"></p>
+  </details>
+
+  <details>
+    <summary>Window overflow for the 15 thickest names (E-P4)</summary>
+    <table id="lat-ep4">
+      <thead><tr><th>symbol</th><th>operations</th><th>overflowed</th><th>share</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="tiny" id="lat-ep4-note"></p>
+  </details>
+
+  <p class="tiny" id="lat-label"></p>
+</section>
+
+<!-- =======================================================================================
+     SIMULATED-BOOK-START
+     Everything between these markers is a synthetic toy: a random walk with invented sizes,
+     simulated, not market data. It reads nothing from docs/data and nothing from the ITCH feed.
+     `analysis.page check` exempts this region from the price/book field scan and fails if the
+     label below ever disappears, so the exemption cannot be quietly widened.
+     ======================================================================================= -->
+<section id="sim">
+  <p class="eyebrow">5 &middot; What the engine maintains</p>
+  <h2>An order book, moving <span class="sim-tag">simulated, not market data</span></h2>
+  <p class="sub">
+    All of the engine's structures exist to answer one question quickly: for each symbol and side,
+    which orders are resting at which price, in arrival order. This ladder is a toy, a random walk
+    with invented sizes (<strong>simulated, not market data</strong>), drawn only to show the
+    shape of what the engine rebuilds 282 million times a day. Real book states from the
+    Nasdaq sample stay unpublished until Nasdaq answers in writing.
+  </p>
+  <div class="controls">
+    <button class="toggle" type="button" id="sim-play" aria-pressed="true">Pause</button>
+    <span class="tiny" id="sim-stats"></span>
+  </div>
+  <div class="sim-wrap" aria-hidden="true">
+    <div class="buy" id="sim-buy"></div>
+    <div class="sell" id="sim-sell"></div>
+  </div>
+  <p class="tiny">
+    Left: resting buy interest, best at the top. Right: resting sell interest. Bar length is the
+    simulated resting quantity at that rung. Values are generated in your browser and have no
+    relationship to any real instrument.
+  </p>
+</section>
+<!-- SIMULATED-BOOK-END -->
+
+<!-- ======================================================= 6/7. provenance -->
+<footer>
+  <h2 style="font-size:1.05rem">Sources, attribution and method</h2>
+  <p class="small" id="foot-attr">
+    Market data: <strong>Nasdaq TotalView-ITCH 5.0 sample data</strong>, 30 July 2019. Used for a
+    non-commercial engineering study; counts and aggregates only.
+  </p>
+  <p class="small" id="foot-sec">
+    Independent reference: U.S. Securities and Exchange Commission, Market Structure: Metrics by
+    Individual Security and Exchange, 2019 Q3
+    (<code>individual_security_exchange_2019_q3.zip</code>, <code>jul19.csv</code>),
+    <a href="https://www.sec.gov/data-research/sec-markets-data/market-structure-data-security-exchange">sec.gov</a>.
+  </p>
+  <p class="small" id="foot-machine">
+    WSL2 laptop, shared with other jobs: development numbers, not the headline
+  </p>
+  <p class="small">
+    A replay of individual orders is built but kept private until Nasdaq approves publishing it
+    (asked 2026-07-03; reply pending). Everything here is counts only. Until a written reply
+    arrives, this site publishes no price, no book state and no fixture derived from real data. The
+    single-symbol replay built for that purpose is kept off this site and out of the repository.
+  </p>
+  <p class="tiny">
+    Pre-registration: <code>PREREG.md</code> (predictions, mappings and checks) and
+    <code>oracle/exceptions.md</code> (the four exception classes), both committed before any
+    oracle, benchmark or MIDAS-join run and not editable by whoever reports against them. A
+    message-type profile of the day and a MIDAS file-format check did precede them, and neither
+    exposed an outcome a prediction turns on (<code>RESULTS.md</code> section 5). Everything the
+    follow-up pass added afterwards is marked post-hoc, with its decision rules fixed before its runs.
+    Full readouts: <code>results/midas_reconcile.md</code>, <code>results/oracle_report.md</code>,
+    <code>results/bench_wsl2.md</code> (registered) and
+    <code>results/bench_wsl2_bbo.md</code> (with the read),
+    <code>results/strip/strip_readout.md</code>.
+  </p>
+  <p class="tiny" id="foot-sources"></p>
+</footer>
+
+<script src="data/page-data.js"></script>
+<script>
+"use strict";
+(function () {
+  const D = window.LOB_PAGE;
+  const $ = (id) => document.getElementById(id);
+  if (!D) { $("no-data").hidden = false; return; }
+
+  /* ---------------------------------------------------------------- formatting */
+  const int = (n) => (n === null || n === undefined) ? "n/a" : Math.round(n).toLocaleString("en-US");
+  const num = (n, d) => (n === null || n === undefined) ? "n/a"
+    : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pc = (x, d) => (x === null || x === undefined) ? "n/a" : num(100 * x, d === undefined ? 2 : d) + " %";
+  const spc = (x, d) => (x === null || x === undefined) ? "n/a"
+    : (x >= 0 ? "+" : "−") + num(Math.abs(100 * x), d === undefined ? 2 : d) + " %";
+  const td = (v, cls) => `<td${cls ? ` class="${cls}"` : ""}>${v}</td>`;
+  const CSS = getComputedStyle(document.documentElement);
+  const colour = (name) => CSS.getPropertyValue(name).trim();
+  const CFG_COLOUR = { base: "--s1", fast: "--s2", swap: "--s3" };
+  const SYM_COLOUR = { AAPL: "--s1", AMD: "--s2" };
+  const dot = (v) => `<span class="swatch" style="background:${colour(v)}"></span>`;
+
+  /* ---------------------------------------------------------------- chart plumbing */
+  const VBW = 960, VBH = 340, PAD = { l: 62, r: 16, t: 14, b: 34 };
+  const PLOT = { w: VBW - PAD.l - PAD.r, h: VBH - PAD.t - PAD.b };
+
+  function frame(xTicks, yTicks, xLabel, yLabel) {
+    // Hairline grid and solid axes, one shade off the surface (never dashed).
+    let s = "";
+    for (const t of yTicks) {
+      s += `<line x1="${PAD.l}" y1="${t.y}" x2="${PAD.l + PLOT.w}" y2="${t.y}" `
+         + `stroke="${colour("--grid")}" stroke-width="1"/>`
+         + `<text x="${PAD.l - 8}" y="${t.y + 4}" text-anchor="end" font-size="11" `
+         + `fill="${colour("--muted")}">${t.label}</text>`;
+    }
+    for (const t of xTicks) {
+      s += `<text x="${t.x}" y="${VBH - 12}" text-anchor="middle" font-size="11" `
+         + `fill="${colour("--muted")}">${t.label}</text>`;
+    }
+    s += `<line x1="${PAD.l}" y1="${PAD.t + PLOT.h}" x2="${PAD.l + PLOT.w}" y2="${PAD.t + PLOT.h}" `
+       + `stroke="${colour("--axis")}" stroke-width="1"/>`;
+    // The axis unit sits above the plot, not at the right-hand end of the tick row, where it would
+    // collide with the last tick label.
+    s += `<text x="${PAD.l}" y="${PAD.t - 3}" font-size="11" fill="${colour("--muted")}">`
+       + `${yLabel} by ${xLabel}</text>`;
+    return s;
+  }
+  const svg = (inner, label) =>
+    `<svg viewBox="0 0 ${VBW} ${VBH}" role="img" aria-label="${label}">`
+    + `<title>${label}</title>${inner}</svg>`;
+
+  function hover(host, tip, toLogicalX, render) {
+    const move = (ev) => {
+      const r = host.getBoundingClientRect();
+      const lx = (ev.clientX - r.left) / r.width * VBW;
+      if (lx < PAD.l || lx > PAD.l + PLOT.w) { tip.style.opacity = 0; return; }
+      const html = render(toLogicalX(lx));
+      if (!html) { tip.style.opacity = 0; return; }
+      tip.innerHTML = html;
+      tip.style.opacity = 1;
+      const px = (ev.clientX - r.left);
+      tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), r.width - tip.offsetWidth) + "px";
+      tip.style.top = "0px";
+    };
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerleave", () => { tip.style.opacity = 0; });
+  }
+
+  function wireToggle(selector, onPick) {
+    const btns = Array.from(document.querySelectorAll(selector));
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      onPick(b.dataset.cfg || b.dataset.strip);
+    }));
+  }
+
+  /* ================================================================ 0. the first screen */
+  (function hero() {
+    // Three tiles, in a fixed order, with their text generated from the numbers:
+    // messages rebuilt, the speed ratio for whichever case rule 5.3 put the benchmark in, and the
+    // day's unknown order references. No internal code, no run id, no per-second headroom figure.
+    $("hero-tiles").innerHTML = D.hero.tiles.map((t) =>
+      `<div class="tile"><div class="v">${t.value}</div><div class="k">${t.label}</div></div>`)
+      .join("");
+  })();
+
+  /* ================================================================ 1. SEC */
+  (function sec() {
+    const m = D.midas, u = m.unexplained;
+    $("sec-lead").textContent = m.lead;
+    $("sec-unexplained").textContent = pc(u.headline_share);
+    $("sec-joined").textContent = int(m.coverage.joined_tickers);
+    $("sec-itch").textContent = int(m.coverage.itch_tickers);
+    $("sec-agree").textContent = int(m.trades_vs_tradevol.both);
+    $("sec-reading").textContent = m.reading;
+    $("lede-agree").textContent = int(m.trades_vs_tradevol.both);
+    $("lede-tickers").textContent = int(u.n_tickers);
+
+    const order = ["cancels", "trades", "littrades", "hidden", "oddlots", "ordervol", "tradevol"];
+    const best = order.map((f) => m.best_rows.find((r) => r.field === f)).filter(Boolean);
+    const colName = {};
+    m.rows.forEach((r) => { colName[r.field] = r.midas_column; });
+    const named = (f) => colName[f] || f;
+    $("sec-bars").innerHTML = best.map((r) => `
+      <div>${named(r.field)}</div>
+      <div class="track"><div class="fillbar" style="width:${(100 * r.exact_share).toFixed(1)}%"></div></div>
+      <div class="num">${pc(r.exact_share, 1)}</div>`).join("");
+    $("sec-best").querySelector("tbody").innerHTML = best.map((r) => "<tr>"
+      + td(named(r.field)) + td(r.ours) + td(pc(r.exact_share)) + td(spc(r.rel_diff))
+      + td(r.unexplained_tickers === undefined || r.unexplained_tickers === null
+          ? "n/a" : int(r.unexplained_tickers) + " of " + int(u.n_tickers))
+      + "</tr>").join("");
+
+    $("sec-all").querySelector("tbody").innerHTML = m.rows.map((r) => `<tr${r.best ? ' class="is-best"' : ""}>`
+      + td(r.midas_column) + td(r.ours + (r.pre_registered ? "" : " (post-hoc)")) + td(r.kind)
+      + td(pc(r.exact_share)) + td(pc(r.within_1pct_share)) + td(spc(r.rel_diff))
+      + td(int(r.sum_ours)) + td(int(r.sum_midas)) + td(int(r.ours_over_midas_tickers))
+      + "</tr>").join("");
+  })();
+
+  /* ================================================================ 2. the strip */
+  (function strip() {
+    const s = D.strip, tp = s.throughput;
+    $("strip-replay").textContent = num(tp.replay_seconds, 4) + " s";
+    $("strip-msgs").textContent = int(tp.strip_messages);
+    $("strip-peak").textContent = int(tp.peak_msgs_per_s);
+    $("strip-peak-sym").textContent = tp.peak_symbol;
+    $("strip-peak-at").textContent = tp.peak_at;
+    $("strip-headroom").textContent = num(tp.peak_headroom_x, 0) + "x";
+    $("strip-peak-ms").textContent = num(tp.peak_replay_ms, 1) + " ms";
+    $("strip-reading").textContent = s.reading;
+    $("strip-label").textContent = "The replay figures above use "
+      + tp.config_label + " " + tp.workload + ", at " + num(tp.ns_per_msg, 0)
+      + " ns per message [95 % CI " + num(tp.ci_lo, 0) + "-" + num(tp.ci_hi, 0)
+      + "]; the std::map baseline would take " + num(tp.baseline_replay_seconds, 4) + " s. "
+      + s.earnings_note;
+
+    $("strip-table").querySelector("tbody").innerHTML = s.symbols.map((r) => "<tr>"
+      + td(dot(SYM_COLOUR[r.symbol] || "--s1") + r.symbol) + td(int(r.messages_total))
+      + td(int(r.peak_msgs_per_s)) + td(r.peak_at)
+      + td(int(r.peak_second_by_type[r.peak_dominant_type]) + " × '" + r.peak_dominant_type + "'")
+      + td(pc(r.messages_after_close / r.messages_total, 0))
+      + td(r.restart_at) + td(num(r.restart_ratio, 0) + "x")
+      + "</tr>").join("");
+    $("strip-legend").innerHTML = s.symbols.map((r) =>
+      `<span>${dot(SYM_COLOUR[r.symbol] || "--s1")}${r.symbol}</span>`).join("")
+      + `<span class="tiny">dashed guide = the 16:00 close</span>`;
+
+    const n = Math.max.apply(null, s.symbols.map((r) => r.msgs_per_s.length));
+    const start = s.symbols[0].window_start_second;
+    const FLOOR = 0.8;
+    const ymax = Math.max.apply(null, s.symbols.map((r) => Math.max.apply(null, r.msgs_per_s)));
+    const ly = (v) => Math.log10(Math.max(v, FLOOR));
+    const yTop = Math.ceil(ly(ymax)), yBot = ly(FLOOR);
+    const X = (i) => PAD.l + PLOT.w * i / (n - 1);
+    const Y = (v) => PAD.t + PLOT.h * (1 - (ly(v) - yBot) / (yTop - yBot));
+    const clock = (sec) => {
+      const t = start + sec;
+      return String(Math.floor(t / 3600)).padStart(2, "0") + ":"
+           + String(Math.floor((t % 3600) / 60)).padStart(2, "0");
+    };
+    const yTicks = [];
+    for (let e = 0; e <= yTop; e++) yTicks.push({ y: Y(Math.pow(10, e)), label: int(Math.pow(10, e)) });
+    const xTicks = [];
+    for (let i = 0; i < n; i += 600) xTicks.push({ x: X(i), label: clock(i) });
+
+    const host = $("strip-chart"), tip = $("strip-tip");
+    function draw(which) {
+      const shown = s.symbols.filter((r) => which === "both" || r.symbol === which);
+      let inner = frame(xTicks, yTicks, "ET clock", "messages per second");
+      const closeAt = 16 * 3600 - start;
+      if (closeAt > 0 && closeAt < n) {
+        inner += `<line x1="${X(closeAt)}" y1="${PAD.t}" x2="${X(closeAt)}" y2="${PAD.t + PLOT.h}" `
+               + `stroke="${colour("--axis")}" stroke-width="1" stroke-dasharray="3 3"/>`;
+      }
+      for (const r of shown) {
+        let d = "";
+        for (let i = 0; i < r.msgs_per_s.length; i++) {
+          d += (i ? "L" : "M") + X(i).toFixed(2) + " " + Y(r.msgs_per_s[i]).toFixed(2);
+        }
+        inner += `<path d="${d}" fill="none" stroke="${colour(SYM_COLOUR[r.symbol] || "--s1")}" `
+               + `stroke-width="1.1" stroke-linejoin="round" opacity="${shown.length > 1 ? 0.85 : 1}"/>`;
+      }
+      const peak = shown.reduce((a, b) => (a && a.peak_msgs_per_s > b.peak_msgs_per_s) ? a : b, null);
+      if (peak) {
+        const i = peak.msgs_per_s.indexOf(peak.peak_msgs_per_s);
+        inner += `<circle cx="${X(i)}" cy="${Y(peak.peak_msgs_per_s)}" r="3.5" `
+               + `fill="${colour(SYM_COLOUR[peak.symbol] || "--s1")}" stroke="${colour("--surface")}" `
+               + `stroke-width="2"/>`
+               + `<text x="${X(i) + 8}" y="${Y(peak.peak_msgs_per_s) + 4}" font-size="11" `
+               + `fill="${colour("--ink-2")}">${int(peak.peak_msgs_per_s)} msg/s at ${peak.peak_at}</text>`;
+      }
+      host.innerHTML = svg(inner, "Messages per second, 15:50 to 17:30 ET, log scale. "
+        + shown.map((r) => r.symbol + " peaks at " + int(r.peak_msgs_per_s) + " msg/s at "
+          + r.peak_at).join("; ") + ". The same numbers are in the table below.");
+      host.appendChild(tip);
+      hover(host, tip, (lx) => Math.round((lx - PAD.l) / PLOT.w * (n - 1)), (i) => {
+        if (i < 0 || i >= n) return "";
+        return `<strong>${clock(i)}:${String((start + i) % 60).padStart(2, "0")}</strong><br>`
+          + shown.map((r) => dot(SYM_COLOUR[r.symbol] || "--s1") + r.symbol + " "
+              + int(r.msgs_per_s[i] || 0) + " msg/s").join("<br>");
+      });
+    }
+    draw("both");
+    wireToggle("[data-strip]", draw);
+  })();
+
+  /* ================================================================ 3. the oracle */
+  (function oracle() {
+    const o = D.oracle;
+    $("or-hashes").textContent = int(o.o6.comparisons);
+    $("or-disagree").textContent = int(o.o6.fast_disagreements + o.o6.swap_disagreements);
+    $("or-unclassified").textContent = int(o.unexplained.unclassified);
+    $("or-violations").textContent = int(o.unexplained.violations);
+    $("or-ref").textContent = int(o.referential_rows.reduce((a, r) => a + r.count, 0));
+    $("or-reading").textContent = o.reading;
+
+    $("or-classes").querySelector("tbody").innerHTML = o.class_rows.map((r) => "<tr>"
+      + td(r.label) + td(int(r.denominator)) + td(int(r.violations))
+      + td(int(r.e1)) + td(int(r.e2)) + td(int(r.e3)) + td(int(r.e4))
+      + td(int(r.unclassified)) + "</tr>").join("");
+    $("or-legend").innerHTML = o.class_text.map((c) =>
+      `<dt style="float:left;font-weight:600;margin-right:.4rem">${c.name}</dt><dd style="margin:0 0 .2rem">${c.text}</dd>`).join("");
+    $("or-ref-table").querySelector("tbody").innerHTML = o.referential_rows.map((r) => "<tr>"
+      + td(r.name) + td(int(r.count)) + td(r.note) + "</tr>").join("");
+    $("or-o4").textContent = "O4, the cross-print check, never fired. Of "
+      + int(o.o4.q_messages) + " cross messages, " + int(o.o4.match_checked)
+      + " could be joined to their component prints by match number, which is the link the spec "
+      + "offers. A weaker (symbol, timestamp) join does fire on " + int(o.o4.ts_checked)
+      + " crosses and finds " + int(o.o4.mismatches) + " disagreements and "
+      + int(o.o4.shares_exceed) + " share exceedances. That result is published next to the "
+      + "pre-registered number and never merged into it. A check that returns 0 of 0 counts as a "
+      + "finding, not a pass.";
+  })();
+
+  /* ================================================================ 4. latency */
+  (function bench() {
+    const L = D.latency, cfgs = L.configs;
+    $("lat-reading").textContent = L.reading;
+    $("lat-label").textContent = L.machine_label
+      + (L.histogram_source === "wsl2" && L.timing_source !== "wsl2"
+        ? " The histograms are the laptop's; the per-round samples are not copied back from the cluster."
+        : "");
+    $("lat-note").textContent = "Sampled per-message cost " + L.workload + ", "
+      + int(cfgs[0].samples) + " samples per configuration over " + cfgs[0].rounds
+      + " rounds (one in every " + cfgs[0].stride
+      + " messages, stratified by a seeded draw per block). Buckets are "
+      + L.buckets_per_octave + " per octave. Timer overhead measured at "
+      + int(L.timer.overhead_cycles_median_min) + "-" + int(L.timer.overhead_cycles_median_max)
+      + " cycles and never subtracted. The throughput column of the table below is the separate "
+      + L.with_read.rounds + "-round run of the same arms, which is also where the ratio comes "
+      + "from; the percentiles are these sampled rounds.";
+
+    const band = (v, lo, hi, d) => (v === null || v === undefined) ? "n/a"
+      : num(v, d) + ((lo === null || lo === undefined) ? ""
+        : " [" + num(lo, 0) + "-" + num(hi, 0) + "]");
+    $("lat-table").querySelector("tbody").innerHTML = cfgs.map((c) => "<tr>"
+      + td(dot(CFG_COLOUR[c.config]) + c.short)
+      + td(band(c.throughput_ns_per_msg, c.throughput_lo, c.throughput_hi, 1))
+      + td(band(c.update_only_ns_per_msg, c.update_only_lo, c.update_only_hi, 1))
+      + td(band(c.p50_ns, c.p50_lo, c.p50_hi, 1))
+      + td(num(c.p90_ns, 0))
+      + td(band(c.p99_ns, c.p99_lo, c.p99_hi, 0))
+      + td(int(c.p999_ns)) + "</tr>").join("");
+
+    const W = L.with_read, sp = W.split;
+    $("lat-2x2").querySelector("tbody").innerHTML = [
+      ["neither change (the std::map baseline)", cfgs.find((c) => c.config === "base").throughput_ns_per_msg],
+      ["the order index only", cfgs.find((c) => c.config === "swap").throughput_ns_per_msg],
+      ["the level container only", W.winstd_ns_per_msg.mean],
+      ["both changes (the hand-built layout)", cfgs.find((c) => c.config === "fast").throughput_ns_per_msg],
+    ].map((r) => "<tr>" + td(r[0]) + td(num(r[1], 1)) + "</tr>").join("");
+    $("lat-2x2-note").textContent = "Of the gap between the baseline and the hand-built layout, "
+      + "swapping only the order index recovers " + pc(sp.index_share_swap_order.mean, 1)
+      + " [" + pc(sp.index_share_swap_order.lo, 1) + ", " + pc(sp.index_share_swap_order.hi, 1)
+      + "], and " + pc(sp.index_share_window_order.mean, 1) + " measured in the other order; the "
+      + "interaction between the two changes is " + pc(sp.interaction_share.mean, 1) + " ["
+      + pc(sp.interaction_share.lo, 1) + ", " + pc(sp.interaction_share.hi, 1) + "]. "
+      + "With the fourth arm, the level container's share is measured directly instead of being "
+      + "the residual the registered run had to report. Post-hoc; " + W.rounds + " rounds over "
+      + W.sessions + " session(s), " + L.machine_label + ".";
+
+    $("lat-preds").querySelector("tbody").innerHTML = L.predictions.map((p) => "<tr>"
+      + td(p.name) + td(p.text)
+      + td(`<span class="badge ${p.outcome === "held" ? "held" : "failed"}">${p.outcome.toUpperCase()}</span>`)
+      + "</tr>").join("");
+    $("lat-ep4").querySelector("tbody").innerHTML = L.ep4_rows.map((r) => "<tr>"
+      + td(r.symbol) + td(int(r.ops)) + td(int(r.overflow_ops)) + td(pc(r.overflow_share, 4))
+      + "</tr>").join("");
+    $("lat-ep4-note").textContent = L.ep4_names_under_threshold + " of " + L.ep4_names_checked
+      + " thick names are under the " + pc(L.ep4_threshold, 0)
+      + " threshold over the timed slice; the worst is " + L.ep4_worst_symbol + " at "
+      + pc(L.ep4_worst_share, 4) + ".";
+
+    // One fixed domain for every toggle state, so switching never rescales the picture.
+    let xmin = Infinity, xmax = -Infinity, ymax = 0;
+    for (const c of cfgs) {
+      const h = c.histogram;
+      for (let i = 0; i < h.lo_ns.length; i++) {
+        xmin = Math.min(xmin, h.lo_ns[i]);
+        xmax = Math.max(xmax, h.lo_ns[i]);
+        ymax = Math.max(ymax, h.count[i]);
+      }
+    }
+    const step = Math.pow(2, 1 / L.buckets_per_octave);
+    const lx0 = Math.log10(xmin), lx1 = Math.log10(xmax * step);
+    const X = (ns) => PAD.l + PLOT.w * (Math.log10(ns) - lx0) / (lx1 - lx0);
+    const yTop = Math.ceil(ymax / 50000) * 50000;
+    const Y = (v) => PAD.t + PLOT.h * (1 - v / yTop);
+    const yTicks = [];
+    for (let v = 0; v <= yTop; v += 50000) yTicks.push({ y: Y(v), label: v ? int(v / 1000) + "k" : "0" });
+    const xTicks = [];
+    for (let e = Math.ceil(lx0); e <= lx1; e++) {
+      const ns = Math.pow(10, e);
+      xTicks.push({ x: X(ns), label: ns >= 1e6 ? int(ns / 1e6) + " ms"
+        : ns >= 1000 ? int(ns / 1000) + " µs" : int(ns) + " ns" });
+    }
+
+    const host = $("lat-chart"), tip = $("lat-tip");
+    function stepPath(h, close) {
+      let d = "";
+      for (let i = 0; i < h.lo_ns.length; i++) {
+        const x0 = X(h.lo_ns[i]), x1 = X(h.lo_ns[i] * step), y = Y(h.count[i]);
+        d += (i ? "L" : "M") + x0.toFixed(2) + " " + y.toFixed(2) + "L" + x1.toFixed(2) + " " + y.toFixed(2);
+      }
+      if (close && h.lo_ns.length) {
+        const base = Y(0).toFixed(2);
+        d += "L" + X(h.lo_ns[h.lo_ns.length - 1] * step).toFixed(2) + " " + base
+          + "L" + X(h.lo_ns[0]).toFixed(2) + " " + base + "Z";
+      }
+      return d;
+    }
+    function draw(which) {
+      const shown = cfgs.filter((c) => which === "all" || c.config === which);
+      let inner = frame(xTicks, yTicks, "per-message cost", "samples");
+      for (const c of shown) {
+        const col = colour(CFG_COLOUR[c.config]);
+        if (shown.length === 1) {
+          inner += `<path d="${stepPath(c.histogram, true)}" fill="${col}" fill-opacity="0.14" stroke="none"/>`;
+        }
+        inner += `<path d="${stepPath(c.histogram, false)}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+      }
+      if (shown.length === 1) {
+        const c = shown[0];
+        for (const p of [["p50", c.p50_ns], ["p99", c.p99_ns]]) {
+          inner += `<line x1="${X(p[1])}" y1="${PAD.t}" x2="${X(p[1])}" y2="${PAD.t + PLOT.h}" `
+                 + `stroke="${colour("--ink-2")}" stroke-width="1"/>`
+                 + `<text x="${X(p[1]) + 5}" y="${PAD.t + 12}" font-size="11" fill="${colour("--ink-2")}">`
+                 + `${p[0]} ${int(p[1])} ns</text>`;
+        }
+      }
+      host.innerHTML = svg(inner, "Distribution of per-message cost, log buckets. "
+        + shown.map((c) => c.short + " p50 " + int(c.p50_ns) + " ns, p99 " + int(c.p99_ns)
+          + " ns").join("; ") + ". The same percentiles are in the table below.");
+      host.appendChild(tip);
+      hover(host, tip, (lx) => lx, (lx) => {
+        const ns = Math.pow(10, lx0 + (lx - PAD.l) / PLOT.w * (lx1 - lx0));
+        let lo = null;
+        const rows = shown.map((c) => {
+          const h = c.histogram;
+          let k = -1;
+          for (let i = 0; i < h.lo_ns.length; i++) if (h.lo_ns[i] <= ns) k = i;
+          if (k < 0) return null;
+          if (lo === null || h.lo_ns[k] > lo) lo = h.lo_ns[k];
+          return dot(CFG_COLOUR[c.config]) + c.short + " " + int(h.count[k]) + " samples ("
+            + pc(h.count[k] / c.samples, 1) + ")";
+        }).filter(Boolean);
+        if (!rows.length) return "";
+        return `<strong>${int(lo)}-${int(lo * step)} ns</strong><br>` + rows.join("<br>");
+      });
+    }
+    $("lat-legend").innerHTML = cfgs.map((c) =>
+      `<span>${dot(CFG_COLOUR[c.config])}${c.config_label}</span>`).join("");
+    draw("all");
+    wireToggle("[data-cfg]", draw);
+  })();
+
+  /* ================================================================ provenance */
+  (function foot() {
+    const m = D.meta;
+    $("lede-messages").textContent = int(m.messages);
+    $("lede-day").textContent = m.day;
+    $("nasdaq-line").textContent = m.nasdaq_line;
+    $("foot-machine").textContent = m.machine_label;
+    $("foot-sources").textContent = "Generated by python3 -m analysis.page build from "
+      + m.sources.map((s) => s.path).join(", ")
+      + ". Every number on this page comes from those files. "
+      + "python3 -m analysis.page check is the gate that keeps prices and book states off it.";
+  })();
+})();
+</script>
+
+<!-- SIMULATED-BOOK-START: the synthetic ladder below is simulated, not market data -->
+<script>
+"use strict";
+(function () {
+  // A toy order book: a random walk with invented quantities. Simulated, not market data. It reads
+  // nothing from docs/data, nothing from the ITCH feed, and no number here means anything.
+  const RUNGS = 12, TICK = 0.01;
+  const buy = document.getElementById("sim-buy"), sell = document.getElementById("sim-sell");
+  const stats = document.getElementById("sim-stats"), playBtn = document.getElementById("sim-play");
+  if (!buy || !sell) return;
+  let centre = 100.00, events = 0, timer = null;
+  const qty = () => 100 * (1 + Math.floor(Math.pow(Math.random(), 2.2) * 28));
+  let bidQ = Array.from({ length: RUNGS }, qty), askQ = Array.from({ length: RUNGS }, qty);
+
+  function row(side, rung, size, max) {
+    const w = Math.max(2, Math.round(100 * size / max));
+    const bar = `<div class="sim-bar" style="width:${w}%"></div>`;
+    const tag = `<span>${rung.toFixed(2)}</span>`;
+    return side === "buy" ? `<div class="sim-row">${bar}${tag}</div>`
+                          : `<div class="sim-row">${tag}${bar}</div>`;
+  }
+  function render() {
+    const max = Math.max.apply(null, bidQ.concat(askQ));
+    buy.innerHTML = bidQ.map((q, i) => row("buy", centre - TICK * (i + 1), q, max)).join("");
+    sell.innerHTML = askQ.map((q, i) => row("sell", centre + TICK * (i + 1), q, max)).join("");
+    stats.textContent = events.toLocaleString("en-US")
+      + " simulated events · " + (RUNGS * 2) + " rungs · simulated, not market data";
+  }
+  function tick() {
+    for (let k = 0; k < 6; k++) {
+      const i = Math.floor(Math.random() * RUNGS);
+      const q = Math.random() < 0.5 ? bidQ : askQ;
+      q[i] = Math.max(100, q[i] + (Math.random() < 0.5 ? -1 : 1) * qty() / 2);
+      events++;
+    }
+    if (Math.random() < 0.28) {
+      const up = Math.random() < 0.5;
+      centre = Math.max(50, centre + (up ? TICK : -TICK));
+      if (up) { askQ.shift(); askQ.push(qty()); bidQ.pop(); bidQ.unshift(qty()); }
+      else { bidQ.shift(); bidQ.push(qty()); askQ.pop(); askQ.unshift(qty()); }
+      events++;
+    }
+    render();
+  }
+  function setRunning(on) {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (on) timer = setInterval(tick, 700);
+    playBtn.textContent = on ? "Pause" : "Play";
+    playBtn.setAttribute("aria-pressed", String(on));
+  }
+  playBtn.addEventListener("click", () => setRunning(playBtn.getAttribute("aria-pressed") !== "true"));
+  render();
+  setRunning(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+})();
+</script>
+<!-- SIMULATED-BOOK-END -->
+
+</body>
+</html>

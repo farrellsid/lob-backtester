@@ -1,0 +1,121 @@
+{
+  "messages": 282229684,
+  "coverage": {
+    "continuous_messages": 268386585,
+    "checked_exec": 7633563,
+    "checked_cross": 264290135,
+    "audits": 563815,
+    "o4_q_messages": 17700,
+    "o4_checked": 0,
+    "o4_ts_checked": 1829
+  },
+  "class_rows": [
+    {
+      "check": "o1",
+      "label": "O1 execution-at-touch",
+      "denominator": 7633563,
+      "denominator_label": "E/C messages checked inside the gate",
+      "violations": 18,
+      "e1": 17,
+      "e2": 0,
+      "e3": 0,
+      "e4": 1,
+      "unclassified": 0
+    },
+    {
+      "check": "o2",
+      "label": "O2 time priority",
+      "denominator": 7633563,
+      "denominator_label": "E/C messages checked inside the gate",
+      "violations": 115371,
+      "e1": 110163,
+      "e2": 0,
+      "e3": 3416,
+      "e4": 0,
+      "unclassified": 1792
+    },
+    {
+      "check": "o3",
+      "label": "O3 crossed or locked",
+      "denominator": 264290135,
+      "denominator_label": "post-apply book states of a touched symbol",
+      "violations": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 0,
+      "e4": 0,
+      "unclassified": 0
+    }
+  ],
+  "class_text": [
+    {
+      "name": "e1",
+      "text": "price-to-comply or post-only orders displayed at one price but ranked at another"
+    },
+    {
+      "name": "e2",
+      "text": "reserve-order replenishment, where a slice re-enters as a new add at the back"
+    },
+    {
+      "name": "e3",
+      "text": "multi-message match events sharing one timestamp, where the book is transiently inconsistent mid-event"
+    },
+    {
+      "name": "e4",
+      "text": "messages within the first second after a halt resumes"
+    }
+  ],
+  "referential_rows": [
+    {
+      "name": "O5 unknown reference",
+      "count": 0,
+      "note": "every D/X/E/C/U names a live order reference"
+    },
+    {
+      "name": "O5 live reference reused",
+      "count": 0,
+      "note": "no A/F reuses a reference that is still live"
+    },
+    {
+      "name": "O5 cancel beyond remaining shares",
+      "count": 0,
+      "note": "an X never exceeds the shares the order has left"
+    },
+    {
+      "name": "O5 cache differs from the sum of its orders",
+      "count": 0,
+      "note": "563,815 sampled audits, every 1,000th message"
+    },
+    {
+      "name": "O5 per-type counts differ from the day profile",
+      "count": 0,
+      "note": "all 17 message types present on this day"
+    }
+  ],
+  "o6": {
+    "comparisons": 553579578,
+    "fast_disagreements": 0,
+    "swap_disagreements": 0,
+    "hash_every": 1
+  },
+  "o4": {
+    "q_messages": 17700,
+    "match_checked": 0,
+    "match_coverage": 0.0,
+    "ts_checked": 1829,
+    "ts_coverage": 0.10333333333333333,
+    "mismatches": 0,
+    "shares_exceed": 0
+  },
+  "unexplained": {
+    "unclassified": 1792,
+    "violations": 115390,
+    "share_of_violations": 0.015529941936042985,
+    "same_ns": 947,
+    "residue": 845
+  },
+  "profile_compared": true,
+  "mismatched_types": [],
+  "verdict": "1,792 of 115,390 O1/O2/O3 violations fell outside the four pre-registered exception classes. Most of them (947, 52.85 %) sit inside a multi-message match event, which is class e3's own mechanism seen from the first message of the event -- the one message the detector cannot classify, by design. The remaining 845 are reported as found.",
+  "reading": "The three book layouts agreed on every one of 553,579,578 per-message state hashes, so a layout bug cannot be hiding inside the speedup the benchmark reports. The checks found 115,390 violations in 7,633,563 execution verdicts, and 95.5 % of them carry the signature of one frozen exception class: e1, an order Nasdaq displayed at one price and ranked at another. 1,792 of 115,390 O1/O2/O3 violations fell outside the four pre-registered exception classes. Most of them (947, 52.85 %) sit inside a multi-message match event, which is class e3's own mechanism seen from the first message of the event -- the one message the detector cannot classify, by design. The remaining 845 are reported as found. O4 never fired. The pre-registered match-number join between cross prints and their components is empty on this feed (0 of 17,700 crosses), and that counts as a finding, not a pass. The weaker (symbol, timestamp) join is published next to it and never merged into it. The 845-violation residue is reported as found rather than given a new class: 1,791 of the 1,792 unclassified violations are an 'E', the one execution message that carries no price field, so the feed itself cannot say where the skipped order was ranked."
+}

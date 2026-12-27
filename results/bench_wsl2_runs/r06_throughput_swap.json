@@ -1,0 +1,56 @@
+{
+  "app": "lob_bench",
+  "config": "swap",
+  "mode": "throughput",
+  "files": {"prefix": "data/processed/split/prefix.itch", "slice": "data/processed/split/slice.itch", "seeds": "data/processed/split/window_seeds.csv"},
+  "limit": null,
+  "messages": {"prefix": 44012462, "slice": 47132338},
+  "bytes_in_ram": {"prefix": 1376791109, "slice": 1434456947},
+  "load_seconds": 43.116036217,
+  "prefix_replay_seconds": 21.359277708,
+  "seeds_loaded": 0,
+  "slice_timing": {
+    "total_ns": 27188149915,
+    "ns_per_msg": 576.847045334,
+    "msg_per_s": 1733561.79613,
+    "instrumented": false
+  },
+  "decode_only": {
+    "total_ns": 1284434470,
+    "ns_per_msg": 27.2516604205,
+    "share_of_timed_slice": 0.047242437386,
+    "checksum_nonzero": true,
+    "note": "separate pass AFTER the timed slice; the timed slice itself carries no instrumentation"
+  },
+  "timer": {
+    "name": "rdtscp",
+    "tsc_hz": 2803199325.93,
+    "calibration_ms": 200,
+    "overhead_cycles_median": 69,
+    "overhead_ns_median": 24.6147319464,
+    "overhead_subtracted": false
+  },
+  "overflow": {
+    "applicable": false,
+    "note": "C-base and C-swap have no price window: every level is a std::map entry, so there is no overflow to report"
+  },
+  "per_symbol_overflow": {
+    "applicable": false,
+    "scope": "timed slice only",
+    "top_symbols": 1000,
+    "rows_written": 0,
+    "rows": []
+  },
+  "memory": {
+    "peak_rss_bytes": 4282540032,
+    "order_slots": 1814541,
+    "orders_live_at_end": 1814071,
+    "window_bytes": 0
+  },
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline.",
+    "Nasdaq TotalView-ITCH 5.0 sample data.",
+    "The timed slice covers itch::decode plus book.apply per message, from an in-RAM copy of the slice: no file or gzip work is inside it. The prefix is replayed untimed first, in this same process.",
+    "One configuration per process (PREREG.md timing hygiene). analysis/bench.py runs the rounds and interleaves the configurations."
+  ]
+}

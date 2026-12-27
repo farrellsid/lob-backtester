@@ -1,0 +1,7107 @@
+{
+  "app": "lob_bench",
+  "complete": true,
+  "config": "fast",
+  "mode": "throughput",
+  "bbo_read": true,
+  "bbo_reads": 46900194,
+  "bbo_sink_path": "data/processed/bench_bbo_sink/r06_throughput_bbo_fast.txt",
+  "bbo_sink_nonzero": true,
+  "perf_ctl": false,
+  "rehash_in_slice": false,
+  "files": {
+    "prefix": "data/processed/split/prefix.itch",
+    "slice": "data/processed/split/slice.itch",
+    "seeds": "data/processed/split/window_seeds.csv"
+  },
+  "limit": null,
+  "messages": {
+    "prefix": 44012462,
+    "slice": 47132338
+  },
+  "bytes_in_ram": {
+    "prefix": 1376791109,
+    "slice": 1434456947
+  },
+  "load_seconds": 96.893798963,
+  "prefix_replay_seconds": 11.375947031,
+  "seeds_loaded": 8831,
+  "slice_timing": {
+    "total_ns": 15818987570,
+    "ns_per_msg": 335.629171844,
+    "msg_per_s": 2979478.79353,
+    "instrumented": false
+  },
+  "decode_only": {
+    "total_ns": 1452576728,
+    "ns_per_msg": 30.8191103951,
+    "share_of_timed_slice": 0.0918248858577,
+    "checksum_nonzero": true,
+    "note": "separate pass AFTER the timed slice; the timed slice itself carries no instrumentation"
+  },
+  "timer": {
+    "name": "rdtscp",
+    "tsc_hz": 2803199728.64,
+    "calibration_ms": 200,
+    "overhead_cycles_median": 69,
+    "overhead_ns_median": 24.6147284102,
+    "overhead_subtracted": false
+  },
+  "overflow": {
+    "applicable": true,
+    "seeded_symbols": 8831,
+    "run": {
+      "level_ops": 97287444,
+      "overflow_ops": 2783095,
+      "unseeded_ops": 18
+    },
+    "slice": {
+      "level_ops": 50844099,
+      "overflow_ops": 414769,
+      "unseeded_ops": 0
+    },
+    "slice_share": 0.00815766250475,
+    "slice_share_seeded_only": 0.00815766250475,
+    "overflow_levels_at_end": 368502
+  },
+  "per_symbol_overflow": {
+    "applicable": true,
+    "scope": "timed slice only",
+    "top_symbols": 1000,
+    "rows_written": 1000,
+    "rows": [
+      {
+        "symbol": "SPY",
+        "locate": 7397,
+        "level_ops": 426296,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "QQQ",
+        "locate": 6527,
+        "level_ops": 351213,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "IWM",
+        "locate": 4323,
+        "level_ops": 321147,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "URTY",
+        "locate": 8137,
+        "level_ops": 294738,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "TQQQ",
+        "locate": 7866,
+        "level_ops": 274430,
+        "overflow_ops": 17,
+        "seeded": true
+      },
+      {
+        "symbol": "AAPL",
+        "locate": 14,
+        "level_ops": 248610,
+        "overflow_ops": 188,
+        "seeded": true
+      },
+      {
+        "symbol": "MSFT",
+        "locate": 5289,
+        "level_ops": 236536,
+        "overflow_ops": 91,
+        "seeded": true
+      },
+      {
+        "symbol": "MU",
+        "locate": 5334,
+        "level_ops": 226115,
+        "overflow_ops": 44,
+        "seeded": true
+      },
+      {
+        "symbol": "PFE",
+        "locate": 6104,
+        "level_ops": 193924,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "DIA",
+        "locate": 2034,
+        "level_ops": 180197,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TZA",
+        "locate": 8005,
+        "level_ops": 180024,
+        "overflow_ops": 50,
+        "seeded": true
+      },
+      {
+        "symbol": "EWZ",
+        "locate": 2684,
+        "level_ops": 177981,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "INTC",
+        "locate": 4184,
+        "level_ops": 177707,
+        "overflow_ops": 47,
+        "seeded": true
+      },
+      {
+        "symbol": "XLV",
+        "locate": 8697,
+        "level_ops": 175683,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XLK",
+        "locate": 8687,
+        "level_ops": 171243,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMD",
+        "locate": 337,
+        "level_ops": 167216,
+        "overflow_ops": 130,
+        "seeded": true
+      },
+      {
+        "symbol": "VXX",
+        "locate": 8449,
+        "level_ops": 162642,
+        "overflow_ops": 48,
+        "seeded": true
+      },
+      {
+        "symbol": "SQQQ",
+        "locate": 7408,
+        "level_ops": 162346,
+        "overflow_ops": 42,
+        "seeded": true
+      },
+      {
+        "symbol": "UVXY",
+        "locate": 8209,
+        "level_ops": 156278,
+        "overflow_ops": 80,
+        "seeded": true
+      },
+      {
+        "symbol": "TNA",
+        "locate": 7812,
+        "level_ops": 151120,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "TVIX",
+        "locate": 7968,
+        "level_ops": 145333,
+        "overflow_ops": 296,
+        "seeded": true
+      },
+      {
+        "symbol": "GOOG",
+        "locate": 3459,
+        "level_ops": 142912,
+        "overflow_ops": 3623,
+        "seeded": true
+      },
+      {
+        "symbol": "XLE",
+        "locate": 8682,
+        "level_ops": 141620,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MYL",
+        "locate": 5381,
+        "level_ops": 137434,
+        "overflow_ops": 1374,
+        "seeded": true
+      },
+      {
+        "symbol": "FB",
+        "locate": 2741,
+        "level_ops": 136688,
+        "overflow_ops": 132,
+        "seeded": true
+      },
+      {
+        "symbol": "XLI",
+        "locate": 8686,
+        "level_ops": 130117,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XLB",
+        "locate": 8680,
+        "level_ops": 129037,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SMH",
+        "locate": 7236,
+        "level_ops": 124568,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "QLD",
+        "locate": 6516,
+        "level_ops": 120981,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GDXJ",
+        "locate": 3270,
+        "level_ops": 120679,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NUGT",
+        "locate": 5682,
+        "level_ops": 120560,
+        "overflow_ops": 77,
+        "seeded": true
+      },
+      {
+        "symbol": "GOOGL",
+        "locate": 3460,
+        "level_ops": 119083,
+        "overflow_ops": 838,
+        "seeded": true
+      },
+      {
+        "symbol": "TLT",
+        "locate": 7789,
+        "level_ops": 118817,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XBI",
+        "locate": 8656,
+        "level_ops": 112306,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "GLD",
+        "locate": 3365,
+        "level_ops": 111931,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "VOO",
+        "locate": 8366,
+        "level_ops": 111134,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "CSCO",
+        "locate": 1740,
+        "level_ops": 108066,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "TWTR",
+        "locate": 7988,
+        "level_ops": 107465,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "GDX",
+        "locate": 3269,
+        "level_ops": 107407,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "XLY",
+        "locate": 8698,
+        "level_ops": 107365,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IVV",
+        "locate": 4315,
+        "level_ops": 106000,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "WFC",
+        "locate": 8515,
+        "level_ops": 105863,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "BP",
+        "locate": 993,
+        "level_ops": 105507,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "C",
+        "locate": 1148,
+        "level_ops": 103532,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XOP",
+        "locate": 8714,
+        "level_ops": 102352,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UWM",
+        "locate": 8210,
+        "level_ops": 102100,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "UWT",
+        "locate": 8211,
+        "level_ops": 99611,
+        "overflow_ops": 19,
+        "seeded": true
+      },
+      {
+        "symbol": "HAL",
+        "locate": 3611,
+        "level_ops": 97281,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "BABA",
+        "locate": 689,
+        "level_ops": 97280,
+        "overflow_ops": 23,
+        "seeded": true
+      },
+      {
+        "symbol": "PYPL",
+        "locate": 6474,
+        "level_ops": 96351,
+        "overflow_ops": 27,
+        "seeded": true
+      },
+      {
+        "symbol": "IYR",
+        "locate": 4349,
+        "level_ops": 96322,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JPM",
+        "locate": 4491,
+        "level_ops": 96143,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "SVXY",
+        "locate": 7549,
+        "level_ops": 95953,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "AZN",
+        "locate": 679,
+        "level_ops": 95234,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BTI",
+        "locate": 1094,
+        "level_ops": 94326,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "BAC",
+        "locate": 690,
+        "level_ops": 94269,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "XLU",
+        "locate": 8695,
+        "level_ops": 94066,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "QCOM",
+        "locate": 6494,
+        "level_ops": 93621,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "XLP",
+        "locate": 8689,
+        "level_ops": 92976,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MT",
+        "locate": 5300,
+        "level_ops": 90288,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SLB",
+        "locate": 7194,
+        "level_ops": 90159,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "VZ",
+        "locate": 8454,
+        "level_ops": 88735,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UDOW",
+        "locate": 8049,
+        "level_ops": 88667,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "AMAT",
+        "locate": 325,
+        "level_ops": 87886,
+        "overflow_ops": 18,
+        "seeded": true
+      },
+      {
+        "symbol": "COF",
+        "locate": 1613,
+        "level_ops": 87784,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "VNQ",
+        "locate": 8355,
+        "level_ops": 84594,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CMCSA",
+        "locate": 1534,
+        "level_ops": 84114,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "DUST",
+        "locate": 2206,
+        "level_ops": 82821,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "BRZU",
+        "locate": 1045,
+        "level_ops": 82553,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "BBL",
+        "locate": 738,
+        "level_ops": 82288,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BMY",
+        "locate": 954,
+        "level_ops": 81962,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "MS",
+        "locate": 5274,
+        "level_ops": 81159,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TSLA",
+        "locate": 7928,
+        "level_ops": 81074,
+        "overflow_ops": 292,
+        "seeded": true
+      },
+      {
+        "symbol": "NVDA",
+        "locate": 5702,
+        "level_ops": 80596,
+        "overflow_ops": 79,
+        "seeded": true
+      },
+      {
+        "symbol": "JD",
+        "locate": 4384,
+        "level_ops": 80186,
+        "overflow_ops": 62,
+        "seeded": true
+      },
+      {
+        "symbol": "GSK",
+        "locate": 3539,
+        "level_ops": 78640,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPXU",
+        "locate": 7394,
+        "level_ops": 78421,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "T",
+        "locate": 7590,
+        "level_ops": 78210,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "BBT",
+        "locate": 744,
+        "level_ops": 78178,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SH",
+        "locate": 7111,
+        "level_ops": 77997,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SBUX",
+        "locate": 6964,
+        "level_ops": 77921,
+        "overflow_ops": 251,
+        "seeded": true
+      },
+      {
+        "symbol": "FIS",
+        "locate": 2880,
+        "level_ops": 77431,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UCO",
+        "locate": 8044,
+        "level_ops": 77246,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "RDS.A",
+        "locate": 6611,
+        "level_ops": 76970,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IWO",
+        "locate": 4325,
+        "level_ops": 76969,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RDS.B",
+        "locate": 6612,
+        "level_ops": 76765,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MRK",
+        "locate": 5262,
+        "level_ops": 76687,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "ORCL",
+        "locate": 5889,
+        "level_ops": 76047,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ATVI",
+        "locate": 604,
+        "level_ops": 75222,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "IJH",
+        "locate": 4097,
+        "level_ops": 74896,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BYND",
+        "locate": 1142,
+        "level_ops": 74171,
+        "overflow_ops": 6679,
+        "seeded": true
+      },
+      {
+        "symbol": "SNAP",
+        "locate": 7266,
+        "level_ops": 74136,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "IJR",
+        "locate": 4100,
+        "level_ops": 74054,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EEM",
+        "locate": 2338,
+        "level_ops": 73504,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MRVL",
+        "locate": 5273,
+        "level_ops": 73290,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "PEP",
+        "locate": 6089,
+        "level_ops": 73091,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "GOLD",
+        "locate": 3453,
+        "level_ops": 72017,
+        "overflow_ops": 14,
+        "seeded": true
+      },
+      {
+        "symbol": "FISV",
+        "locate": 2884,
+        "level_ops": 71876,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "RIO",
+        "locate": 6711,
+        "level_ops": 71622,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UGLD",
+        "locate": 8071,
+        "level_ops": 71024,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "PG",
+        "locate": 6130,
+        "level_ops": 70741,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "TS",
+        "locate": 7918,
+        "level_ops": 70380,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TOT",
+        "locate": 7835,
+        "level_ops": 70347,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MOS",
+        "locate": 5229,
+        "level_ops": 70095,
+        "overflow_ops": 22,
+        "seeded": true
+      },
+      {
+        "symbol": "FTI",
+        "locate": 3126,
+        "level_ops": 69951,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SOXL",
+        "locate": 7322,
+        "level_ops": 69216,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "TXN",
+        "locate": 7991,
+        "level_ops": 68659,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "FAS",
+        "locate": 2734,
+        "level_ops": 68442,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "JNUG",
+        "locate": 4472,
+        "level_ops": 68249,
+        "overflow_ops": 51,
+        "seeded": true
+      },
+      {
+        "symbol": "WP",
+        "locate": 8581,
+        "level_ops": 67318,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "ON",
+        "locate": 5845,
+        "level_ops": 67000,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "EBAY",
+        "locate": 2277,
+        "level_ops": 66985,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ACWI",
+        "locate": 86,
+        "level_ops": 66299,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DVN",
+        "locate": 2214,
+        "level_ops": 66208,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "USB",
+        "locate": 8147,
+        "level_ops": 65671,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OIH",
+        "locate": 5814,
+        "level_ops": 65334,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ROKU",
+        "locate": 6779,
+        "level_ops": 65290,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "KRE",
+        "locate": 4654,
+        "level_ops": 64634,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "MDY",
+        "locate": 5029,
+        "level_ops": 64024,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ABBV",
+        "locate": 22,
+        "level_ops": 63122,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "EFA",
+        "locate": 2349,
+        "level_ops": 62999,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "ITB",
+        "locate": 4275,
+        "level_ops": 62916,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "UAA",
+        "locate": 8011,
+        "level_ops": 62743,
+        "overflow_ops": 41,
+        "seeded": true
+      },
+      {
+        "symbol": "YNDX",
+        "locate": 8767,
+        "level_ops": 62742,
+        "overflow_ops": 22,
+        "seeded": true
+      },
+      {
+        "symbol": "AMZN",
+        "locate": 386,
+        "level_ops": 61902,
+        "overflow_ops": 10637,
+        "seeded": true
+      },
+      {
+        "symbol": "NEM",
+        "locate": 5463,
+        "level_ops": 61825,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IWD",
+        "locate": 4320,
+        "level_ops": 61782,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PTEN",
+        "locate": 6413,
+        "level_ops": 61571,
+        "overflow_ops": 510,
+        "seeded": true
+      },
+      {
+        "symbol": "XOM",
+        "locate": 8710,
+        "level_ops": 61108,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "XEL",
+        "locate": 8665,
+        "level_ops": 59827,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "IBB",
+        "locate": 3919,
+        "level_ops": 59713,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IWF",
+        "locate": 4321,
+        "level_ops": 59589,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VALE",
+        "locate": 8221,
+        "level_ops": 59586,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JDST",
+        "locate": 4387,
+        "level_ops": 59555,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "DATA",
+        "locate": 1907,
+        "level_ops": 59536,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KO",
+        "locate": 4635,
+        "level_ops": 59141,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "UN",
+        "locate": 8102,
+        "level_ops": 58799,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "XLNX",
+        "locate": 8688,
+        "level_ops": 58744,
+        "overflow_ops": 14,
+        "seeded": true
+      },
+      {
+        "symbol": "SSO",
+        "locate": 7452,
+        "level_ops": 58296,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RF",
+        "locate": 6660,
+        "level_ops": 58123,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LABD",
+        "locate": 4693,
+        "level_ops": 57653,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "FITB",
+        "locate": 2886,
+        "level_ops": 57540,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BK",
+        "locate": 893,
+        "level_ops": 57397,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DRIP",
+        "locate": 2145,
+        "level_ops": 57369,
+        "overflow_ops": 37,
+        "seeded": true
+      },
+      {
+        "symbol": "LABU",
+        "locate": 4694,
+        "level_ops": 57268,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "PBR",
+        "locate": 6010,
+        "level_ops": 56592,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "VIXY",
+        "locate": 8321,
+        "level_ops": 56313,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "AAL",
+        "locate": 7,
+        "level_ops": 56107,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "PBR.A",
+        "locate": 6011,
+        "level_ops": 55844,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "M",
+        "locate": 4937,
+        "level_ops": 55833,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "NBL",
+        "locate": 5418,
+        "level_ops": 55748,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MO",
+        "locate": 5210,
+        "level_ops": 55618,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "GLW",
+        "locate": 3401,
+        "level_ops": 55562,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CSX",
+        "locate": 1767,
+        "level_ops": 55556,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ADI",
+        "locate": 94,
+        "level_ops": 54968,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UA",
+        "locate": 8010,
+        "level_ops": 54765,
+        "overflow_ops": 39,
+        "seeded": true
+      },
+      {
+        "symbol": "MDLZ",
+        "locate": 5020,
+        "level_ops": 54495,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "XLF",
+        "locate": 8684,
+        "level_ops": 54435,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DIS",
+        "locate": 2042,
+        "level_ops": 54134,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "UL",
+        "locate": 8085,
+        "level_ops": 53995,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SAP",
+        "locate": 6929,
+        "level_ops": 53970,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VTI",
+        "locate": 8421,
+        "level_ops": 53636,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "SSNC",
+        "locate": 7450,
+        "level_ops": 53591,
+        "overflow_ops": 197,
+        "seeded": true
+      },
+      {
+        "symbol": "NVO",
+        "locate": 5711,
+        "level_ops": 53501,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JNJ",
+        "locate": 4469,
+        "level_ops": 53303,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "GILD",
+        "locate": 3339,
+        "level_ops": 53114,
+        "overflow_ops": 15,
+        "seeded": true
+      },
+      {
+        "symbol": "ZION",
+        "locate": 8813,
+        "level_ops": 53015,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IWN",
+        "locate": 4324,
+        "level_ops": 52699,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EQT",
+        "locate": 2526,
+        "level_ops": 52540,
+        "overflow_ops": 32,
+        "seeded": true
+      },
+      {
+        "symbol": "CL",
+        "locate": 1476,
+        "level_ops": 52487,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HSBC",
+        "locate": 3813,
+        "level_ops": 52457,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "WDC",
+        "locate": 8497,
+        "level_ops": 52426,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "ESV",
+        "locate": 2580,
+        "level_ops": 52173,
+        "overflow_ops": 84,
+        "seeded": true
+      },
+      {
+        "symbol": "NWL",
+        "locate": 5723,
+        "level_ops": 51141,
+        "overflow_ops": 42,
+        "seeded": true
+      },
+      {
+        "symbol": "MET",
+        "locate": 5046,
+        "level_ops": 51132,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GM",
+        "locate": 3403,
+        "level_ops": 50657,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPXL",
+        "locate": 7390,
+        "level_ops": 50485,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "LOW",
+        "locate": 4860,
+        "level_ops": 50477,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "WPX",
+        "locate": 8590,
+        "level_ops": 50397,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SDS",
+        "locate": 7042,
+        "level_ops": 50347,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IWB",
+        "locate": 4318,
+        "level_ops": 50232,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FXI",
+        "locate": 3185,
+        "level_ops": 50231,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ADBE",
+        "locate": 91,
+        "level_ops": 50204,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "TMUS",
+        "locate": 7810,
+        "level_ops": 49886,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "AABA",
+        "locate": 4,
+        "level_ops": 49690,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CRM",
+        "locate": 1711,
+        "level_ops": 49436,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VWO",
+        "locate": 8444,
+        "level_ops": 49319,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "NFLX",
+        "locate": 5498,
+        "level_ops": 49173,
+        "overflow_ops": 55,
+        "seeded": true
+      },
+      {
+        "symbol": "IEFA",
+        "locate": 4016,
+        "level_ops": 49027,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "X",
+        "locate": 8651,
+        "level_ops": 48470,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "OILD",
+        "locate": 5818,
+        "level_ops": 48461,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "MGM",
+        "locate": 5083,
+        "level_ops": 48417,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WBA",
+        "locate": 8470,
+        "level_ops": 48363,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "ERX",
+        "locate": 2541,
+        "level_ops": 48207,
+        "overflow_ops": 15,
+        "seeded": true
+      },
+      {
+        "symbol": "KR",
+        "locate": 4651,
+        "level_ops": 48196,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHW",
+        "locate": 6997,
+        "level_ops": 48182,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "VGT",
+        "locate": 8290,
+        "level_ops": 48066,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "BUD",
+        "locate": 1101,
+        "level_ops": 48031,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TECL",
+        "locate": 7689,
+        "level_ops": 48009,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GRUB",
+        "locate": 3510,
+        "level_ops": 47847,
+        "overflow_ops": 20,
+        "seeded": true
+      },
+      {
+        "symbol": "IEMG",
+        "locate": 4023,
+        "level_ops": 47640,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CNX",
+        "locate": 1599,
+        "level_ops": 47556,
+        "overflow_ops": 33950,
+        "seeded": true
+      },
+      {
+        "symbol": "KBE",
+        "locate": 4546,
+        "level_ops": 47525,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NKE",
+        "locate": 5544,
+        "level_ops": 47460,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "USO",
+        "locate": 8177,
+        "level_ops": 47435,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SNY",
+        "locate": 7297,
+        "level_ops": 47407,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "KHC",
+        "locate": 4592,
+        "level_ops": 47378,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "XRT",
+        "locate": 8724,
+        "level_ops": 47227,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MRO",
+        "locate": 5267,
+        "level_ops": 47162,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "CFG",
+        "locate": 1348,
+        "level_ops": 46886,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DLTR",
+        "locate": 2084,
+        "level_ops": 46516,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VGK",
+        "locate": 8285,
+        "level_ops": 45953,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TTWO",
+        "locate": 7955,
+        "level_ops": 45759,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "AOS",
+        "locate": 421,
+        "level_ops": 45757,
+        "overflow_ops": 676,
+        "seeded": true
+      },
+      {
+        "symbol": "V",
+        "locate": 8219,
+        "level_ops": 45757,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TSM",
+        "locate": 7931,
+        "level_ops": 45389,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "WLL",
+        "locate": 8563,
+        "level_ops": 44940,
+        "overflow_ops": 44,
+        "seeded": true
+      },
+      {
+        "symbol": "XHB",
+        "locate": 8674,
+        "level_ops": 44871,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FIEE",
+        "locate": 2871,
+        "level_ops": 44808,
+        "overflow_ops": 1268,
+        "seeded": true
+      },
+      {
+        "symbol": "EWJ",
+        "locate": 2663,
+        "level_ops": 44477,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FBGX",
+        "locate": 2743,
+        "level_ops": 44467,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CVS",
+        "locate": 1847,
+        "level_ops": 44293,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "BWA",
+        "locate": 1116,
+        "level_ops": 44195,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PHG",
+        "locate": 6150,
+        "level_ops": 44060,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FOX",
+        "locate": 3037,
+        "level_ops": 43895,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OXY",
+        "locate": 5943,
+        "level_ops": 43872,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DISH",
+        "locate": 2046,
+        "level_ops": 43747,
+        "overflow_ops": 48,
+        "seeded": true
+      },
+      {
+        "symbol": "VEA",
+        "locate": 8254,
+        "level_ops": 43736,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JBLU",
+        "locate": 4369,
+        "level_ops": 43645,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TEVA",
+        "locate": 7706,
+        "level_ops": 43283,
+        "overflow_ops": 25,
+        "seeded": true
+      },
+      {
+        "symbol": "BBD",
+        "locate": 728,
+        "level_ops": 43227,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MCHP",
+        "locate": 4991,
+        "level_ops": 42992,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "GPS",
+        "locate": 3481,
+        "level_ops": 42963,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DEO",
+        "locate": 1976,
+        "level_ops": 42946,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "MAT",
+        "locate": 4959,
+        "level_ops": 42796,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "EXC",
+        "locate": 2687,
+        "level_ops": 42775,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OILU",
+        "locate": 5820,
+        "level_ops": 42531,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VOD",
+        "locate": 8361,
+        "level_ops": 42360,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TER",
+        "locate": 7701,
+        "level_ops": 42316,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "LEN",
+        "locate": 4754,
+        "level_ops": 42247,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CVX",
+        "locate": 1851,
+        "level_ops": 42242,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "SO",
+        "locate": 7298,
+        "level_ops": 42236,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NOK",
+        "locate": 5594,
+        "level_ops": 42199,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "DISCA",
+        "locate": 2043,
+        "level_ops": 42173,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SOXS",
+        "locate": 7323,
+        "level_ops": 42074,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "PHM",
+        "locate": 6155,
+        "level_ops": 41980,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "MCHI",
+        "locate": 4990,
+        "level_ops": 41829,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "VEU",
+        "locate": 8270,
+        "level_ops": 41567,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NOV",
+        "locate": 5598,
+        "level_ops": 41490,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "SCO",
+        "locate": 7012,
+        "level_ops": 41405,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PM",
+        "locate": 6232,
+        "level_ops": 41343,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "COG",
+        "locate": 1620,
+        "level_ops": 41237,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "IVZ",
+        "locate": 4317,
+        "level_ops": 41140,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "AMTD",
+        "locate": 379,
+        "level_ops": 41090,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UPRO",
+        "locate": 8122,
+        "level_ops": 41088,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WMT",
+        "locate": 8571,
+        "level_ops": 40831,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "KEY",
+        "locate": 4578,
+        "level_ops": 40578,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MAS",
+        "locate": 4957,
+        "level_ops": 40407,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FOXA",
+        "locate": 3038,
+        "level_ops": 40390,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "KBH",
+        "locate": 4547,
+        "level_ops": 40354,
+        "overflow_ops": 24,
+        "seeded": true
+      },
+      {
+        "symbol": "CF",
+        "locate": 1339,
+        "level_ops": 40234,
+        "overflow_ops": 1809,
+        "seeded": true
+      },
+      {
+        "symbol": "XME",
+        "locate": 8699,
+        "level_ops": 40142,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KSS",
+        "locate": 4667,
+        "level_ops": 40092,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "UBER",
+        "locate": 8022,
+        "level_ops": 40017,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "EA",
+        "locate": 2263,
+        "level_ops": 40014,
+        "overflow_ops": 22,
+        "seeded": true
+      },
+      {
+        "symbol": "SLCA",
+        "locate": 7195,
+        "level_ops": 40012,
+        "overflow_ops": 177,
+        "seeded": true
+      },
+      {
+        "symbol": "ETFC",
+        "locate": 2584,
+        "level_ops": 39833,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "MTUM",
+        "locate": 5330,
+        "level_ops": 39577,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "STM",
+        "locate": 7493,
+        "level_ops": 39318,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "Z",
+        "locate": 8784,
+        "level_ops": 39159,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "ENB",
+        "locate": 2453,
+        "level_ops": 39054,
+        "overflow_ops": 16,
+        "seeded": true
+      },
+      {
+        "symbol": "MFC",
+        "locate": 5056,
+        "level_ops": 39043,
+        "overflow_ops": 49,
+        "seeded": true
+      },
+      {
+        "symbol": "CAT",
+        "locate": 1198,
+        "level_ops": 39043,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "RIG",
+        "locate": 6699,
+        "level_ops": 39032,
+        "overflow_ops": 47,
+        "seeded": true
+      },
+      {
+        "symbol": "ALXN",
+        "locate": 320,
+        "level_ops": 39030,
+        "overflow_ops": 22,
+        "seeded": true
+      },
+      {
+        "symbol": "NVS",
+        "locate": 5714,
+        "level_ops": 39024,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CCL",
+        "locate": 1260,
+        "level_ops": 38886,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ROST",
+        "locate": 6789,
+        "level_ops": 38696,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "DHI",
+        "locate": 2025,
+        "level_ops": 38681,
+        "overflow_ops": 25,
+        "seeded": true
+      },
+      {
+        "symbol": "ITUB",
+        "locate": 4291,
+        "level_ops": 38550,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CRZO",
+        "locate": 1735,
+        "level_ops": 38466,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "AG",
+        "locate": 158,
+        "level_ops": 38457,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "KMI",
+        "locate": 4620,
+        "level_ops": 38350,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XLRE",
+        "locate": 8690,
+        "level_ops": 38303,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "QID",
+        "locate": 6512,
+        "level_ops": 38147,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "USLV",
+        "locate": 8171,
+        "level_ops": 38146,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "MPC",
+        "locate": 5241,
+        "level_ops": 38092,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CTRP",
+        "locate": 1797,
+        "level_ops": 38028,
+        "overflow_ops": 69,
+        "seeded": true
+      },
+      {
+        "symbol": "FE",
+        "locate": 2808,
+        "level_ops": 37943,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "APC",
+        "locate": 426,
+        "level_ops": 37924,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PAYX",
+        "locate": 5986,
+        "level_ops": 37899,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "URBN",
+        "locate": 8129,
+        "level_ops": 37879,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "LUV",
+        "locate": 4912,
+        "level_ops": 37614,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CGNX",
+        "locate": 1363,
+        "level_ops": 37448,
+        "overflow_ops": 3156,
+        "seeded": true
+      },
+      {
+        "symbol": "LK",
+        "locate": 4802,
+        "level_ops": 37441,
+        "overflow_ops": 154,
+        "seeded": true
+      },
+      {
+        "symbol": "SU",
+        "locate": 7525,
+        "level_ops": 37440,
+        "overflow_ops": 21,
+        "seeded": true
+      },
+      {
+        "symbol": "THC",
+        "locate": 7731,
+        "level_ops": 37268,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ACB",
+        "locate": 47,
+        "level_ops": 37261,
+        "overflow_ops": 543,
+        "seeded": true
+      },
+      {
+        "symbol": "HOG",
+        "locate": 3771,
+        "level_ops": 37082,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "FLEX",
+        "locate": 2919,
+        "level_ops": 37012,
+        "overflow_ops": 136,
+        "seeded": true
+      },
+      {
+        "symbol": "CUK",
+        "locate": 1821,
+        "level_ops": 36990,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EXPE",
+        "locate": 2698,
+        "level_ops": 36920,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "STLD",
+        "locate": 7492,
+        "level_ops": 36723,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SDOW",
+        "locate": 7037,
+        "level_ops": 36574,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "EXAS",
+        "locate": 2686,
+        "level_ops": 36501,
+        "overflow_ops": 65,
+        "seeded": true
+      },
+      {
+        "symbol": "MOMO",
+        "locate": 5222,
+        "level_ops": 36479,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CTSH",
+        "locate": 1799,
+        "level_ops": 36260,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "EZU",
+        "locate": 2719,
+        "level_ops": 36228,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ADSK",
+        "locate": 111,
+        "level_ops": 36162,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "CNQ",
+        "locate": 1591,
+        "level_ops": 36155,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LBTYK",
+        "locate": 4724,
+        "level_ops": 36094,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SDY",
+        "locate": 7045,
+        "level_ops": 36056,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DAL",
+        "locate": 1901,
+        "level_ops": 36031,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "DGAZ",
+        "locate": 2005,
+        "level_ops": 35969,
+        "overflow_ops": 40,
+        "seeded": true
+      },
+      {
+        "symbol": "LBTYA",
+        "locate": 4722,
+        "level_ops": 35844,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ASML",
+        "locate": 547,
+        "level_ops": 35832,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SYF",
+        "locate": 7571,
+        "level_ops": 35811,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ERY",
+        "locate": 2542,
+        "level_ops": 35733,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "APA",
+        "locate": 424,
+        "level_ops": 35725,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RRC",
+        "locate": 6809,
+        "level_ops": 35713,
+        "overflow_ops": 43,
+        "seeded": true
+      },
+      {
+        "symbol": "LRCX",
+        "locate": 4878,
+        "level_ops": 35656,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "STI",
+        "locate": 7483,
+        "level_ops": 35600,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LQD",
+        "locate": 4872,
+        "level_ops": 35474,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BRFS",
+        "locate": 1018,
+        "level_ops": 35450,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "WMB",
+        "locate": 8566,
+        "level_ops": 35307,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GE",
+        "locate": 3273,
+        "level_ops": 35247,
+        "overflow_ops": 15,
+        "seeded": true
+      },
+      {
+        "symbol": "SRTY",
+        "locate": 7439,
+        "level_ops": 35237,
+        "overflow_ops": 40,
+        "seeded": true
+      },
+      {
+        "symbol": "VT",
+        "locate": 8415,
+        "level_ops": 35170,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CLF",
+        "locate": 1487,
+        "level_ops": 35163,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "ABB",
+        "locate": 21,
+        "level_ops": 35137,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MDR",
+        "locate": 5022,
+        "level_ops": 35122,
+        "overflow_ops": 107,
+        "seeded": true
+      },
+      {
+        "symbol": "EPD",
+        "locate": 2495,
+        "level_ops": 35093,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DISCK",
+        "locate": 2045,
+        "level_ops": 35023,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SQ",
+        "locate": 7403,
+        "level_ops": 34966,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "HBI",
+        "locate": 3628,
+        "level_ops": 34816,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GLL",
+        "locate": 3374,
+        "level_ops": 34711,
+        "overflow_ops": 12,
+        "seeded": true
+      },
+      {
+        "symbol": "PE",
+        "locate": 6066,
+        "level_ops": 34605,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GT",
+        "locate": 3554,
+        "level_ops": 34520,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "SYMC",
+        "locate": 7576,
+        "level_ops": 34433,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "HCA",
+        "locate": 3634,
+        "level_ops": 34396,
+        "overflow_ops": 83,
+        "seeded": true
+      },
+      {
+        "symbol": "JCI",
+        "locate": 4377,
+        "level_ops": 34074,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "BHP",
+        "locate": 855,
+        "level_ops": 34071,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TWM",
+        "locate": 7975,
+        "level_ops": 34057,
+        "overflow_ops": 12,
+        "seeded": true
+      },
+      {
+        "symbol": "AGN",
+        "locate": 182,
+        "level_ops": 33998,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MDT",
+        "locate": 5026,
+        "level_ops": 33846,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EWY",
+        "locate": 2683,
+        "level_ops": 33737,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SYY",
+        "locate": 7586,
+        "level_ops": 33640,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AU",
+        "locate": 606,
+        "level_ops": 33584,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "FCX",
+        "locate": 2782,
+        "level_ops": 33390,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LBRDA",
+        "locate": 4719,
+        "level_ops": 33348,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TRIP",
+        "locate": 7880,
+        "level_ops": 33307,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BBBY",
+        "locate": 724,
+        "level_ops": 33271,
+        "overflow_ops": 97,
+        "seeded": true
+      },
+      {
+        "symbol": "TJX",
+        "locate": 7767,
+        "level_ops": 33245,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BSX",
+        "locate": 1086,
+        "level_ops": 33218,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TECK",
+        "locate": 7688,
+        "level_ops": 33118,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWU",
+        "locate": 2678,
+        "level_ops": 33094,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MUR",
+        "locate": 5347,
+        "level_ops": 33087,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FIHD",
+        "locate": 2873,
+        "level_ops": 33037,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "WPM",
+        "locate": 8586,
+        "level_ops": 32854,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DWT",
+        "locate": 2234,
+        "level_ops": 32782,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "MA",
+        "locate": 4938,
+        "level_ops": 32594,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "GOL",
+        "locate": 3452,
+        "level_ops": 32591,
+        "overflow_ops": 20,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHG",
+        "locate": 6987,
+        "level_ops": 32513,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UAL",
+        "locate": 8014,
+        "level_ops": 32471,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TWLO",
+        "locate": 7974,
+        "level_ops": 32452,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "CRH",
+        "locate": 1705,
+        "level_ops": 32441,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPXS",
+        "locate": 7392,
+        "level_ops": 32309,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "NXPI",
+        "locate": 5736,
+        "level_ops": 32200,
+        "overflow_ops": 12,
+        "seeded": true
+      },
+      {
+        "symbol": "HES",
+        "locate": 3684,
+        "level_ops": 32175,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWG",
+        "locate": 2659,
+        "level_ops": 32007,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CTXS",
+        "locate": 1808,
+        "level_ops": 31949,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ALGN",
+        "locate": 280,
+        "level_ops": 31936,
+        "overflow_ops": 40,
+        "seeded": true
+      },
+      {
+        "symbol": "UGAZ",
+        "locate": 8066,
+        "level_ops": 31926,
+        "overflow_ops": 72,
+        "seeded": true
+      },
+      {
+        "symbol": "GNTX",
+        "locate": 3441,
+        "level_ops": 31916,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TBT",
+        "locate": 7634,
+        "level_ops": 31896,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IEF",
+        "locate": 4015,
+        "level_ops": 31889,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ZG",
+        "locate": 8807,
+        "level_ops": 31874,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "BHGE",
+        "locate": 852,
+        "level_ops": 31815,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "AVGO",
+        "locate": 627,
+        "level_ops": 31793,
+        "overflow_ops": 17,
+        "seeded": true
+      },
+      {
+        "symbol": "CAH",
+        "locate": 1164,
+        "level_ops": 31773,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "LIN",
+        "locate": 4789,
+        "level_ops": 31755,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FEZ",
+        "locate": 2829,
+        "level_ops": 31735,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JWN",
+        "locate": 4531,
+        "level_ops": 31660,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EDZ",
+        "locate": 2330,
+        "level_ops": 31631,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BRK.B",
+        "locate": 1024,
+        "level_ops": 31538,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FCAU",
+        "locate": 2762,
+        "level_ops": 31489,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "ADM",
+        "locate": 97,
+        "level_ops": 31458,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HBAN",
+        "locate": 3623,
+        "level_ops": 31334,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PAAS",
+        "locate": 5952,
+        "level_ops": 31305,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "MNST",
+        "locate": 5207,
+        "level_ops": 31301,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EMR",
+        "locate": 2446,
+        "level_ops": 31255,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "QUAL",
+        "locate": 6549,
+        "level_ops": 31207,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ABT",
+        "locate": 38,
+        "level_ops": 31134,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "UPS",
+        "locate": 8123,
+        "level_ops": 31054,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "A",
+        "locate": 1,
+        "level_ops": 30902,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FL",
+        "locate": 2903,
+        "level_ops": 30649,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CDNS",
+        "locate": 1289,
+        "level_ops": 30590,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ALLY",
+        "locate": 301,
+        "level_ops": 30507,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IBM",
+        "locate": 3947,
+        "level_ops": 30407,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IGV",
+        "locate": 4067,
+        "level_ops": 30357,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHB",
+        "locate": 6982,
+        "level_ops": 30320,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BIDU",
+        "locate": 866,
+        "level_ops": 30296,
+        "overflow_ops": 21,
+        "seeded": true
+      },
+      {
+        "symbol": "SOXX",
+        "locate": 7324,
+        "level_ops": 30061,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KIM",
+        "locate": 4595,
+        "level_ops": 30024,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "TPR",
+        "locate": 7858,
+        "level_ops": 29993,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BA",
+        "locate": 687,
+        "level_ops": 29921,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "OSTK",
+        "locate": 5913,
+        "level_ops": 29864,
+        "overflow_ops": 105,
+        "seeded": true
+      },
+      {
+        "symbol": "WPP",
+        "locate": 8587,
+        "level_ops": 29761,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PRU",
+        "locate": 6346,
+        "level_ops": 29725,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FTNT",
+        "locate": 3130,
+        "level_ops": 29692,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "CHGG",
+        "locate": 1386,
+        "level_ops": 29677,
+        "overflow_ops": 2964,
+        "seeded": true
+      },
+      {
+        "symbol": "NGG",
+        "locate": 5505,
+        "level_ops": 29670,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TAL",
+        "locate": 7600,
+        "level_ops": 29645,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "AXP",
+        "locate": 665,
+        "level_ops": 29588,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SFIX",
+        "locate": 7081,
+        "level_ops": 29482,
+        "overflow_ops": 124,
+        "seeded": true
+      },
+      {
+        "symbol": "STX",
+        "locate": 7521,
+        "level_ops": 29375,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "LBRDK",
+        "locate": 4720,
+        "level_ops": 29324,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FAZ",
+        "locate": 2740,
+        "level_ops": 29260,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DFS",
+        "locate": 2001,
+        "level_ops": 29195,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AAXJ",
+        "locate": 18,
+        "level_ops": 29171,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PCAR",
+        "locate": 6021,
+        "level_ops": 29170,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "GIS",
+        "locate": 3342,
+        "level_ops": 29120,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GHDX",
+        "locate": 3318,
+        "level_ops": 29026,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "PTC",
+        "locate": 6410,
+        "level_ops": 29017,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "CNP",
+        "locate": 1589,
+        "level_ops": 28921,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "BERY",
+        "locate": 809,
+        "level_ops": 28877,
+        "overflow_ops": 338,
+        "seeded": true
+      },
+      {
+        "symbol": "DUK",
+        "locate": 2199,
+        "level_ops": 28785,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "YANG",
+        "locate": 8747,
+        "level_ops": 28661,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AIRR",
+        "locate": 236,
+        "level_ops": 28658,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TGT",
+        "locate": 7728,
+        "level_ops": 28604,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "IP",
+        "locate": 4203,
+        "level_ops": 28527,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "HST",
+        "locate": 3825,
+        "level_ops": 28470,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "D",
+        "locate": 1897,
+        "level_ops": 28420,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XLC",
+        "locate": 8681,
+        "level_ops": 28417,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NTAP",
+        "locate": 5647,
+        "level_ops": 28403,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LVS",
+        "locate": 4920,
+        "level_ops": 28369,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MPLX",
+        "locate": 5242,
+        "level_ops": 28225,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DBX",
+        "locate": 1935,
+        "level_ops": 28216,
+        "overflow_ops": 44,
+        "seeded": true
+      },
+      {
+        "symbol": "RWM",
+        "locate": 6864,
+        "level_ops": 28142,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FMS",
+        "locate": 2991,
+        "level_ops": 28109,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "HYG",
+        "locate": 3882,
+        "level_ops": 27806,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "HPE",
+        "locate": 3789,
+        "level_ops": 27782,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ET",
+        "locate": 2582,
+        "level_ops": 27739,
+        "overflow_ops": 62,
+        "seeded": true
+      },
+      {
+        "symbol": "CTL",
+        "locate": 1786,
+        "level_ops": 27713,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TMF",
+        "locate": 7800,
+        "level_ops": 27531,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "NTNX",
+        "locate": 5664,
+        "level_ops": 27486,
+        "overflow_ops": 17,
+        "seeded": true
+      },
+      {
+        "symbol": "IYF",
+        "locate": 4342,
+        "level_ops": 27468,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "COP",
+        "locate": 1638,
+        "level_ops": 27354,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "UNP",
+        "locate": 8113,
+        "level_ops": 27295,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWW",
+        "locate": 2681,
+        "level_ops": 27289,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MAR",
+        "locate": 4953,
+        "level_ops": 27184,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "LB",
+        "locate": 4714,
+        "level_ops": 27161,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "DGLD",
+        "locate": 2011,
+        "level_ops": 27120,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CVE",
+        "locate": 1834,
+        "level_ops": 27085,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AEO",
+        "locate": 131,
+        "level_ops": 27067,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PDD",
+        "locate": 6053,
+        "level_ops": 26996,
+        "overflow_ops": 61,
+        "seeded": true
+      },
+      {
+        "symbol": "DG",
+        "locate": 2004,
+        "level_ops": 26985,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMGN",
+        "locate": 342,
+        "level_ops": 26886,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "K",
+        "locate": 4534,
+        "level_ops": 26877,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "STT",
+        "locate": 7515,
+        "level_ops": 26593,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HCP",
+        "locate": 3652,
+        "level_ops": 26572,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NUE",
+        "locate": 5680,
+        "level_ops": 26489,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VLO",
+        "locate": 8328,
+        "level_ops": 26464,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "WY",
+        "locate": 8646,
+        "level_ops": 26449,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VIAB",
+        "locate": 8296,
+        "level_ops": 26439,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PBCT",
+        "locate": 5992,
+        "level_ops": 26430,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DDM",
+        "locate": 1955,
+        "level_ops": 26424,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LSXMA",
+        "locate": 4890,
+        "level_ops": 26400,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "AMJ",
+        "locate": 349,
+        "level_ops": 26395,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HD",
+        "locate": 3657,
+        "level_ops": 26359,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CPRI",
+        "locate": 1675,
+        "level_ops": 26327,
+        "overflow_ops": 31,
+        "seeded": true
+      },
+      {
+        "symbol": "CPB",
+        "locate": 1662,
+        "level_ops": 26323,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FAST",
+        "locate": 2735,
+        "level_ops": 26307,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ENTG",
+        "locate": 2476,
+        "level_ops": 26273,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "EOG",
+        "locate": 2486,
+        "level_ops": 26197,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TSCO",
+        "locate": 7923,
+        "level_ops": 25931,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VXUS",
+        "locate": 8448,
+        "level_ops": 25908,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IYW",
+        "locate": 4351,
+        "level_ops": 25819,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CURE",
+        "locate": 1825,
+        "level_ops": 25816,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ECA",
+        "locate": 2290,
+        "level_ops": 25803,
+        "overflow_ops": 46,
+        "seeded": true
+      },
+      {
+        "symbol": "CAG",
+        "locate": 1163,
+        "level_ops": 25669,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ZTS",
+        "locate": 8836,
+        "level_ops": 25520,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BX",
+        "locate": 1129,
+        "level_ops": 25493,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWT",
+        "locate": 2677,
+        "level_ops": 25455,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PUK",
+        "locate": 6434,
+        "level_ops": 25242,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KMB",
+        "locate": 4616,
+        "level_ops": 25206,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMRN",
+        "locate": 368,
+        "level_ops": 25175,
+        "overflow_ops": 29,
+        "seeded": true
+      },
+      {
+        "symbol": "JKI",
+        "locate": 4446,
+        "level_ops": 25156,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "EQNR",
+        "locate": 2522,
+        "level_ops": 25080,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "F",
+        "locate": 2720,
+        "level_ops": 25031,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "HUN",
+        "locate": 3855,
+        "level_ops": 25024,
+        "overflow_ops": 122,
+        "seeded": true
+      },
+      {
+        "symbol": "SM",
+        "locate": 7224,
+        "level_ops": 24813,
+        "overflow_ops": 32,
+        "seeded": true
+      },
+      {
+        "symbol": "QTEC",
+        "locate": 6538,
+        "level_ops": 24810,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SWKS",
+        "locate": 7557,
+        "level_ops": 24719,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "IJS",
+        "locate": 4101,
+        "level_ops": 24611,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WAB",
+        "locate": 8457,
+        "level_ops": 24439,
+        "overflow_ops": 358,
+        "seeded": true
+      },
+      {
+        "symbol": "LLY",
+        "locate": 4813,
+        "level_ops": 24377,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "VDE",
+        "locate": 8253,
+        "level_ops": 24338,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PNC",
+        "locate": 6248,
+        "level_ops": 24317,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CSF",
+        "locate": 1742,
+        "level_ops": 24309,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AFL",
+        "locate": 153,
+        "level_ops": 24291,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DXC",
+        "locate": 2241,
+        "level_ops": 24077,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EDC",
+        "locate": 2311,
+        "level_ops": 24055,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VUG",
+        "locate": 8435,
+        "level_ops": 24034,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "CMA",
+        "locate": 1527,
+        "level_ops": 24009,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MIDZ",
+        "locate": 5115,
+        "level_ops": 24008,
+        "overflow_ops": 32,
+        "seeded": true
+      },
+      {
+        "symbol": "HPQ",
+        "locate": 3794,
+        "level_ops": 23999,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "UNH",
+        "locate": 8108,
+        "level_ops": 23991,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LSXMK",
+        "locate": 4892,
+        "level_ops": 23925,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NBR",
+        "locate": 5422,
+        "level_ops": 23736,
+        "overflow_ops": 20501,
+        "seeded": true
+      },
+      {
+        "symbol": "CMS",
+        "locate": 1556,
+        "level_ops": 23684,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWC",
+        "locate": 2655,
+        "level_ops": 23664,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CNC",
+        "locate": 1573,
+        "level_ops": 23651,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "RCL",
+        "locate": 6596,
+        "level_ops": 23612,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SBS",
+        "locate": 6961,
+        "level_ops": 23572,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TROW",
+        "locate": 7895,
+        "level_ops": 23531,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SLV",
+        "locate": 7217,
+        "level_ops": 23330,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ITOT",
+        "locate": 4285,
+        "level_ops": 23255,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "INTU",
+        "locate": 4189,
+        "level_ops": 23188,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "IHG",
+        "locate": 4076,
+        "level_ops": 23163,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GS",
+        "locate": 3515,
+        "level_ops": 23150,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "USMV",
+        "locate": 8175,
+        "level_ops": 23138,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PAGS",
+        "locate": 5965,
+        "level_ops": 23026,
+        "overflow_ops": 56,
+        "seeded": true
+      },
+      {
+        "symbol": "CC",
+        "locate": 1242,
+        "level_ops": 23000,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FEYE",
+        "locate": 2828,
+        "level_ops": 22966,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "CGC",
+        "locate": 1360,
+        "level_ops": 22966,
+        "overflow_ops": 504,
+        "seeded": true
+      },
+      {
+        "symbol": "RSX",
+        "locate": 6819,
+        "level_ops": 22964,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CERN",
+        "locate": 1327,
+        "level_ops": 22921,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CS",
+        "locate": 1736,
+        "level_ops": 22861,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LYB",
+        "locate": 4930,
+        "level_ops": 22759,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EGO",
+        "locate": 2376,
+        "level_ops": 22720,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "HIG",
+        "locate": 3721,
+        "level_ops": 22639,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "AA",
+        "locate": 2,
+        "level_ops": 22620,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DHR",
+        "locate": 2027,
+        "level_ops": 22593,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ACN",
+        "locate": 68,
+        "level_ops": 22572,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NBIX",
+        "locate": 5417,
+        "level_ops": 22529,
+        "overflow_ops": 78,
+        "seeded": true
+      },
+      {
+        "symbol": "GASX",
+        "locate": 3222,
+        "level_ops": 22519,
+        "overflow_ops": 70,
+        "seeded": true
+      },
+      {
+        "symbol": "SNPS",
+        "locate": 7289,
+        "level_ops": 22452,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DO",
+        "locate": 2109,
+        "level_ops": 22379,
+        "overflow_ops": 72,
+        "seeded": true
+      },
+      {
+        "symbol": "TD",
+        "locate": 7663,
+        "level_ops": 22299,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PAA",
+        "locate": 5947,
+        "level_ops": 22188,
+        "overflow_ops": 53,
+        "seeded": true
+      },
+      {
+        "symbol": "JNK",
+        "locate": 4470,
+        "level_ops": 22123,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GFI",
+        "locate": 3297,
+        "level_ops": 22122,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "GRMN",
+        "locate": 3499,
+        "level_ops": 22118,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "BSBR",
+        "locate": 1050,
+        "level_ops": 22105,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AXTA",
+        "locate": 671,
+        "level_ops": 22092,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "COTY",
+        "locate": 1650,
+        "level_ops": 22079,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "YINN",
+        "locate": 8759,
+        "level_ops": 22066,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "WB",
+        "locate": 8469,
+        "level_ops": 22027,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "ILMN",
+        "locate": 4106,
+        "level_ops": 21987,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "CPE",
+        "locate": 1663,
+        "level_ops": 21980,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "APHA",
+        "locate": 434,
+        "level_ops": 21883,
+        "overflow_ops": 133,
+        "seeded": true
+      },
+      {
+        "symbol": "ABEV",
+        "locate": 28,
+        "level_ops": 21861,
+        "overflow_ops": 27,
+        "seeded": true
+      },
+      {
+        "symbol": "AKAM",
+        "locate": 250,
+        "level_ops": 21837,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VRTX",
+        "locate": 8399,
+        "level_ops": 21769,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CBD",
+        "locate": 1212,
+        "level_ops": 21748,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "PPL",
+        "locate": 6283,
+        "level_ops": 21743,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "IYE",
+        "locate": 4341,
+        "level_ops": 21736,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IAU",
+        "locate": 3916,
+        "level_ops": 21638,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SNN",
+        "locate": 7283,
+        "level_ops": 21540,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PSX",
+        "locate": 6407,
+        "level_ops": 21465,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "PEG",
+        "locate": 6076,
+        "level_ops": 21463,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "HDS",
+        "locate": 3665,
+        "level_ops": 21442,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "OIL",
+        "locate": 5817,
+        "level_ops": 21437,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AEP",
+        "locate": 132,
+        "level_ops": 21436,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ETSY",
+        "locate": 2598,
+        "level_ops": 21399,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ILF",
+        "locate": 4105,
+        "level_ops": 21299,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BHC",
+        "locate": 847,
+        "level_ops": 21294,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "S",
+        "locate": 6899,
+        "level_ops": 21261,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "NTR",
+        "locate": 5666,
+        "level_ops": 21254,
+        "overflow_ops": 75,
+        "seeded": true
+      },
+      {
+        "symbol": "BZQ",
+        "locate": 1146,
+        "level_ops": 21231,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "ANF",
+        "locate": 397,
+        "level_ops": 21222,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VIV",
+        "locate": 8317,
+        "level_ops": 21202,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ENPH",
+        "locate": 2468,
+        "level_ops": 21201,
+        "overflow_ops": 16,
+        "seeded": true
+      },
+      {
+        "symbol": "ALB",
+        "locate": 269,
+        "level_ops": 21130,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HP",
+        "locate": 3788,
+        "level_ops": 21110,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "VFC",
+        "locate": 8271,
+        "level_ops": 21103,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RNG",
+        "locate": 6754,
+        "level_ops": 21054,
+        "overflow_ops": 122,
+        "seeded": true
+      },
+      {
+        "symbol": "CCI",
+        "locate": 1255,
+        "level_ops": 21015,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PRFZ",
+        "locate": 6310,
+        "level_ops": 20974,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WRK",
+        "locate": 8598,
+        "level_ops": 20896,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WEN",
+        "locate": 8508,
+        "level_ops": 20881,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "HTZ",
+        "locate": 3849,
+        "level_ops": 20857,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "KLAC",
+        "locate": 4610,
+        "level_ops": 20831,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "STNE",
+        "locate": 7498,
+        "level_ops": 20803,
+        "overflow_ops": 37,
+        "seeded": true
+      },
+      {
+        "symbol": "IVOO",
+        "locate": 4309,
+        "level_ops": 20727,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MXIM",
+        "locate": 5371,
+        "level_ops": 20695,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "FLR",
+        "locate": 2959,
+        "level_ops": 20668,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "KMX",
+        "locate": 4624,
+        "level_ops": 20668,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WDAY",
+        "locate": 8496,
+        "level_ops": 20631,
+        "overflow_ops": 39,
+        "seeded": true
+      },
+      {
+        "symbol": "NI",
+        "locate": 5528,
+        "level_ops": 20629,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EWQ",
+        "locate": 2673,
+        "level_ops": 20591,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "INVH",
+        "locate": 4193,
+        "level_ops": 20447,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ALKS",
+        "locate": 289,
+        "level_ops": 20425,
+        "overflow_ops": 463,
+        "seeded": true
+      },
+      {
+        "symbol": "MCD",
+        "locate": 4985,
+        "level_ops": 20400,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PFM",
+        "locate": 6120,
+        "level_ops": 20370,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MLCO",
+        "locate": 5144,
+        "level_ops": 20346,
+        "overflow_ops": 14,
+        "seeded": true
+      },
+      {
+        "symbol": "HON",
+        "locate": 3779,
+        "level_ops": 20314,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IXUS",
+        "locate": 4339,
+        "level_ops": 20312,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PLD",
+        "locate": 6212,
+        "level_ops": 20305,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HRL",
+        "locate": 3805,
+        "level_ops": 20294,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "KKR",
+        "locate": 4606,
+        "level_ops": 20278,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ICE",
+        "locate": 3970,
+        "level_ops": 20259,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MPW",
+        "locate": 5246,
+        "level_ops": 20250,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "UGL",
+        "locate": 8070,
+        "level_ops": 20239,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IR",
+        "locate": 4234,
+        "level_ops": 20230,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CRWD",
+        "locate": 1732,
+        "level_ops": 20211,
+        "overflow_ops": 206,
+        "seeded": true
+      },
+      {
+        "symbol": "RY",
+        "locate": 6878,
+        "level_ops": 20180,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CB",
+        "locate": 1206,
+        "level_ops": 20175,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AIG",
+        "locate": 222,
+        "level_ops": 20137,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IQ",
+        "locate": 4225,
+        "level_ops": 20117,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "FTV",
+        "locate": 3140,
+        "level_ops": 20105,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BIIB",
+        "locate": 869,
+        "level_ops": 19980,
+        "overflow_ops": 12,
+        "seeded": true
+      },
+      {
+        "symbol": "CELG",
+        "locate": 1311,
+        "level_ops": 19969,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "GUSH",
+        "locate": 3574,
+        "level_ops": 19863,
+        "overflow_ops": 30,
+        "seeded": true
+      },
+      {
+        "symbol": "CROX",
+        "locate": 1719,
+        "level_ops": 19856,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MTDR",
+        "locate": 5309,
+        "level_ops": 19835,
+        "overflow_ops": 30,
+        "seeded": true
+      },
+      {
+        "symbol": "AR",
+        "locate": 468,
+        "level_ops": 19829,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "ACWX",
+        "locate": 88,
+        "level_ops": 19824,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OAS",
+        "locate": 5763,
+        "level_ops": 19808,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TRGP",
+        "locate": 7875,
+        "level_ops": 19801,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NRG",
+        "locate": 5615,
+        "level_ops": 19772,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "WU",
+        "locate": 8635,
+        "level_ops": 19748,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VXF",
+        "locate": 8446,
+        "level_ops": 19742,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IVE",
+        "locate": 4301,
+        "level_ops": 19728,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DBC",
+        "locate": 1916,
+        "level_ops": 19714,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LKQ",
+        "locate": 4806,
+        "level_ops": 19629,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "COMM",
+        "locate": 1632,
+        "level_ops": 19613,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "SBGI",
+        "locate": 6947,
+        "level_ops": 19572,
+        "overflow_ops": 25,
+        "seeded": true
+      },
+      {
+        "symbol": "TEL",
+        "locate": 7695,
+        "level_ops": 19516,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ADP",
+        "locate": 103,
+        "level_ops": 19513,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HEDJ",
+        "locate": 3673,
+        "level_ops": 19494,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CE",
+        "locate": 1299,
+        "level_ops": 19329,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHH",
+        "locate": 6988,
+        "level_ops": 19327,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "INFO",
+        "locate": 4153,
+        "level_ops": 19314,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NUAN",
+        "locate": 5677,
+        "level_ops": 19271,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ITW",
+        "locate": 4292,
+        "level_ops": 19250,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EQL",
+        "locate": 2520,
+        "level_ops": 19239,
+        "overflow_ops": 19239,
+        "seeded": true
+      },
+      {
+        "symbol": "TSN",
+        "locate": 7932,
+        "level_ops": 19239,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PCG",
+        "locate": 6025,
+        "level_ops": 19229,
+        "overflow_ops": 141,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHD",
+        "locate": 6984,
+        "level_ops": 19211,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BBY",
+        "locate": 755,
+        "level_ops": 19191,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BT",
+        "locate": 1087,
+        "level_ops": 19184,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MDB",
+        "locate": 5007,
+        "level_ops": 19165,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "DD",
+        "locate": 1949,
+        "level_ops": 19152,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IVW",
+        "locate": 4316,
+        "level_ops": 19140,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BNO",
+        "locate": 967,
+        "level_ops": 19108,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CLVS",
+        "locate": 1521,
+        "level_ops": 19089,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "TXRH",
+        "locate": 7992,
+        "level_ops": 19085,
+        "overflow_ops": 17,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHX",
+        "locate": 7000,
+        "level_ops": 19036,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OKTA",
+        "locate": 5825,
+        "level_ops": 19022,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "TEX",
+        "locate": 7707,
+        "level_ops": 18936,
+        "overflow_ops": 4807,
+        "seeded": true
+      },
+      {
+        "symbol": "WW",
+        "locate": 8641,
+        "level_ops": 18919,
+        "overflow_ops": 15,
+        "seeded": true
+      },
+      {
+        "symbol": "TMV",
+        "locate": 7811,
+        "level_ops": 18912,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DE",
+        "locate": 1962,
+        "level_ops": 18889,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NCLH",
+        "locate": 5434,
+        "level_ops": 18851,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPWR",
+        "locate": 7386,
+        "level_ops": 18806,
+        "overflow_ops": 30,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHF",
+        "locate": 6986,
+        "level_ops": 18800,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FDN",
+        "locate": 2796,
+        "level_ops": 18759,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CPRT",
+        "locate": 1676,
+        "level_ops": 18684,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "NYCB",
+        "locate": 5745,
+        "level_ops": 18673,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NKTR",
+        "locate": 5547,
+        "level_ops": 18671,
+        "overflow_ops": 34,
+        "seeded": true
+      },
+      {
+        "symbol": "PGR",
+        "locate": 6139,
+        "level_ops": 18621,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "O",
+        "locate": 5758,
+        "level_ops": 18620,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AES",
+        "locate": 136,
+        "level_ops": 18593,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HEXO",
+        "locate": 3695,
+        "level_ops": 18580,
+        "overflow_ops": 240,
+        "seeded": true
+      },
+      {
+        "symbol": "DXD",
+        "locate": 2243,
+        "level_ops": 18553,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PKI",
+        "locate": 6198,
+        "level_ops": 18528,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VLUE",
+        "locate": 8333,
+        "level_ops": 18487,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SWN",
+        "locate": 7559,
+        "level_ops": 18460,
+        "overflow_ops": 536,
+        "seeded": true
+      },
+      {
+        "symbol": "IT",
+        "locate": 4273,
+        "level_ops": 18453,
+        "overflow_ops": 467,
+        "seeded": true
+      },
+      {
+        "symbol": "XRAY",
+        "locate": 8721,
+        "level_ops": 18450,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "ARGX",
+        "locate": 494,
+        "level_ops": 18434,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CMI",
+        "locate": 1544,
+        "level_ops": 18428,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "IWR",
+        "locate": 4327,
+        "level_ops": 18378,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EWL",
+        "locate": 2667,
+        "level_ops": 18376,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VV",
+        "locate": 8438,
+        "level_ops": 18351,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EXEL",
+        "locate": 2689,
+        "level_ops": 18281,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "AKS",
+        "locate": 260,
+        "level_ops": 18269,
+        "overflow_ops": 315,
+        "seeded": true
+      },
+      {
+        "symbol": "AGQ",
+        "locate": 192,
+        "level_ops": 18256,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HLF",
+        "locate": 3740,
+        "level_ops": 18247,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CRON",
+        "locate": 1717,
+        "level_ops": 18228,
+        "overflow_ops": 64,
+        "seeded": true
+      },
+      {
+        "symbol": "NEE",
+        "locate": 5456,
+        "level_ops": 18201,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TRP",
+        "locate": 7897,
+        "level_ops": 18149,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RYAAY",
+        "locate": 6880,
+        "level_ops": 18114,
+        "overflow_ops": 38,
+        "seeded": true
+      },
+      {
+        "symbol": "IHF",
+        "locate": 4075,
+        "level_ops": 18105,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TSS",
+        "locate": 7935,
+        "level_ops": 18089,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SIRI",
+        "locate": 7163,
+        "level_ops": 18080,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "WM",
+        "locate": 8565,
+        "level_ops": 18054,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "TRV",
+        "locate": 7911,
+        "level_ops": 18031,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TTD",
+        "locate": 7941,
+        "level_ops": 18020,
+        "overflow_ops": 27,
+        "seeded": true
+      },
+      {
+        "symbol": "SKX",
+        "locate": 7188,
+        "level_ops": 18000,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "JNPR",
+        "locate": 4471,
+        "level_ops": 17985,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EIX",
+        "locate": 2395,
+        "level_ops": 17985,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DVA",
+        "locate": 2207,
+        "level_ops": 17976,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "IPG",
+        "locate": 4211,
+        "level_ops": 17969,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MMM",
+        "locate": 5180,
+        "level_ops": 17959,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "COST",
+        "locate": 1648,
+        "level_ops": 17958,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "OHI",
+        "locate": 5810,
+        "level_ops": 17950,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CDE",
+        "locate": 1281,
+        "level_ops": 17933,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "HLT",
+        "locate": 3747,
+        "level_ops": 17917,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NSC",
+        "locate": 5635,
+        "level_ops": 17914,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TMO",
+        "locate": 7805,
+        "level_ops": 17889,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WTIU",
+        "locate": 8624,
+        "level_ops": 17847,
+        "overflow_ops": 22,
+        "seeded": true
+      },
+      {
+        "symbol": "CWB",
+        "locate": 1855,
+        "level_ops": 17829,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ROM",
+        "locate": 6782,
+        "level_ops": 17824,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PFG",
+        "locate": 6110,
+        "level_ops": 17811,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BLMN",
+        "locate": 930,
+        "level_ops": 17749,
+        "overflow_ops": 28,
+        "seeded": true
+      },
+      {
+        "symbol": "MFGP",
+        "locate": 5061,
+        "level_ops": 17720,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SPLK",
+        "locate": 7358,
+        "level_ops": 17664,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PS",
+        "locate": 6349,
+        "level_ops": 17637,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "EMN",
+        "locate": 2442,
+        "level_ops": 17567,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MTG",
+        "locate": 5314,
+        "level_ops": 17546,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RL",
+        "locate": 6722,
+        "level_ops": 17535,
+        "overflow_ops": 41,
+        "seeded": true
+      },
+      {
+        "symbol": "BAX",
+        "locate": 720,
+        "level_ops": 17515,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CLX",
+        "locate": 1524,
+        "level_ops": 17505,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DSLV",
+        "locate": 2167,
+        "level_ops": 17480,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CLR",
+        "locate": 1510,
+        "level_ops": 17425,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DXJ",
+        "locate": 2246,
+        "level_ops": 17415,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MHK",
+        "locate": 5103,
+        "level_ops": 17407,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ENDP",
+        "locate": 2456,
+        "level_ops": 17400,
+        "overflow_ops": 195,
+        "seeded": true
+      },
+      {
+        "symbol": "IWV",
+        "locate": 4329,
+        "level_ops": 17357,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KOLD",
+        "locate": 4641,
+        "level_ops": 17354,
+        "overflow_ops": 14,
+        "seeded": true
+      },
+      {
+        "symbol": "OILX",
+        "locate": 5821,
+        "level_ops": 17321,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TEAM",
+        "locate": 7685,
+        "level_ops": 17271,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "QRTEA",
+        "locate": 6533,
+        "level_ops": 17238,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "HFC",
+        "locate": 3698,
+        "level_ops": 17220,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VONE",
+        "locate": 8363,
+        "level_ops": 17204,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DRE",
+        "locate": 2140,
+        "level_ops": 17201,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "YY",
+        "locate": 8782,
+        "level_ops": 17193,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "LITE",
+        "locate": 4797,
+        "level_ops": 17180,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "ED",
+        "locate": 2309,
+        "level_ops": 17108,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HOLX",
+        "locate": 3774,
+        "level_ops": 17103,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "WEC",
+        "locate": 8505,
+        "level_ops": 17056,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "VIPS",
+        "locate": 8310,
+        "level_ops": 17052,
+        "overflow_ops": 66,
+        "seeded": true
+      },
+      {
+        "symbol": "PSQ",
+        "locate": 6398,
+        "level_ops": 17045,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "QRVO",
+        "locate": 6535,
+        "level_ops": 17039,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AGG",
+        "locate": 169,
+        "level_ops": 16918,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NDAQ",
+        "locate": 5444,
+        "level_ops": 16888,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CME",
+        "locate": 1539,
+        "level_ops": 16866,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "APH",
+        "locate": 433,
+        "level_ops": 16855,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NSP",
+        "locate": 5639,
+        "level_ops": 16807,
+        "overflow_ops": 50,
+        "seeded": true
+      },
+      {
+        "symbol": "MEDP",
+        "locate": 5035,
+        "level_ops": 16753,
+        "overflow_ops": 53,
+        "seeded": true
+      },
+      {
+        "symbol": "FFEU",
+        "locate": 2835,
+        "level_ops": 16733,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LEG",
+        "locate": 4749,
+        "level_ops": 16731,
+        "overflow_ops": 57,
+        "seeded": true
+      },
+      {
+        "symbol": "IPGP",
+        "locate": 4212,
+        "level_ops": 16664,
+        "overflow_ops": 60,
+        "seeded": true
+      },
+      {
+        "symbol": "PINS",
+        "locate": 6178,
+        "level_ops": 16660,
+        "overflow_ops": 63,
+        "seeded": true
+      },
+      {
+        "symbol": "FNSR",
+        "locate": 3018,
+        "level_ops": 16618,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "AMED",
+        "locate": 339,
+        "level_ops": 16597,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AME",
+        "locate": 338,
+        "level_ops": 16556,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EMB",
+        "locate": 2418,
+        "level_ops": 16539,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VFH",
+        "locate": 8273,
+        "level_ops": 16534,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UHS",
+        "locate": 8074,
+        "level_ops": 16502,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HZNP",
+        "locate": 3903,
+        "level_ops": 16485,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NTRS",
+        "locate": 5669,
+        "level_ops": 16471,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SHOP",
+        "locate": 7132,
+        "level_ops": 16457,
+        "overflow_ops": 7,
+        "seeded": true
+      },
+      {
+        "symbol": "JBHT",
+        "locate": 4366,
+        "level_ops": 16453,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CBS",
+        "locate": 1233,
+        "level_ops": 16448,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BNS",
+        "locate": 968,
+        "level_ops": 16440,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ERJ",
+        "locate": 2536,
+        "level_ops": 16437,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "XRX",
+        "locate": 8725,
+        "level_ops": 16406,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FHN",
+        "locate": 2862,
+        "level_ops": 16377,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "CZR",
+        "locate": 1894,
+        "level_ops": 16351,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "WYNN",
+        "locate": 8649,
+        "level_ops": 16339,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "ATUS",
+        "locate": 602,
+        "level_ops": 16326,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IEV",
+        "locate": 4031,
+        "level_ops": 16310,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SRE",
+        "locate": 7418,
+        "level_ops": 16294,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "VONG",
+        "locate": 8364,
+        "level_ops": 16278,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IHE",
+        "locate": 4074,
+        "level_ops": 16270,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ETR",
+        "locate": 2596,
+        "level_ops": 16253,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BCS",
+        "locate": 780,
+        "level_ops": 16222,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NAIL",
+        "locate": 5397,
+        "level_ops": 16212,
+        "overflow_ops": 83,
+        "seeded": true
+      },
+      {
+        "symbol": "XLG",
+        "locate": 8685,
+        "level_ops": 16148,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PCTY",
+        "locate": 6045,
+        "level_ops": 16078,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VGR",
+        "locate": 8288,
+        "level_ops": 16077,
+        "overflow_ops": 106,
+        "seeded": true
+      },
+      {
+        "symbol": "CIEN",
+        "locate": 1443,
+        "level_ops": 16071,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CHTR",
+        "locate": 1428,
+        "level_ops": 16029,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GVA",
+        "locate": 3579,
+        "level_ops": 16023,
+        "overflow_ops": 15961,
+        "seeded": true
+      },
+      {
+        "symbol": "SCHV",
+        "locate": 6996,
+        "level_ops": 16021,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AZUL",
+        "locate": 684,
+        "level_ops": 16013,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ERIC",
+        "locate": 2533,
+        "level_ops": 16011,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "VEEV",
+        "locate": 8258,
+        "level_ops": 16000,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PNW",
+        "locate": 6261,
+        "level_ops": 15951,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PLAY",
+        "locate": 6207,
+        "level_ops": 15849,
+        "overflow_ops": 73,
+        "seeded": true
+      },
+      {
+        "symbol": "VTV",
+        "locate": 8430,
+        "level_ops": 15828,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SNE",
+        "locate": 7273,
+        "level_ops": 15816,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "ANET",
+        "locate": 396,
+        "level_ops": 15812,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "RYT",
+        "locate": 6891,
+        "level_ops": 15805,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OLN",
+        "locate": 5831,
+        "level_ops": 15742,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PRF",
+        "locate": 6308,
+        "level_ops": 15735,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RBS",
+        "locate": 6584,
+        "level_ops": 15713,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IYH",
+        "locate": 4344,
+        "level_ops": 15700,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DB",
+        "locate": 1912,
+        "level_ops": 15623,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EXPD",
+        "locate": 2697,
+        "level_ops": 15618,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MGK",
+        "locate": 5081,
+        "level_ops": 15612,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SWK",
+        "locate": 7556,
+        "level_ops": 15606,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SSRM",
+        "locate": 7455,
+        "level_ops": 15574,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "FINU",
+        "locate": 2877,
+        "level_ops": 15570,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MLM",
+        "locate": 5147,
+        "level_ops": 15564,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "SUZ",
+        "locate": 7541,
+        "level_ops": 15551,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWP",
+        "locate": 2672,
+        "level_ops": 15499,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AGI",
+        "locate": 173,
+        "level_ops": 15492,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LNC",
+        "locate": 4832,
+        "level_ops": 15463,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VICI",
+        "locate": 8298,
+        "level_ops": 15437,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "DJP",
+        "locate": 2057,
+        "level_ops": 15436,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "MIDU",
+        "locate": 5114,
+        "level_ops": 15432,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "QEP",
+        "locate": 6505,
+        "level_ops": 15428,
+        "overflow_ops": 49,
+        "seeded": true
+      },
+      {
+        "symbol": "NOW",
+        "locate": 5602,
+        "level_ops": 15403,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "NG",
+        "locate": 5502,
+        "level_ops": 15362,
+        "overflow_ops": 66,
+        "seeded": true
+      },
+      {
+        "symbol": "DSI",
+        "locate": 2163,
+        "level_ops": 15342,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LNT",
+        "locate": 4838,
+        "level_ops": 15340,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IYT",
+        "locate": 4350,
+        "level_ops": 15325,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PH",
+        "locate": 6144,
+        "level_ops": 15309,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BLL",
+        "locate": 929,
+        "level_ops": 15280,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VTWG",
+        "locate": 8432,
+        "level_ops": 15276,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ISRG",
+        "locate": 4267,
+        "level_ops": 15258,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "CJ",
+        "locate": 1470,
+        "level_ops": 15257,
+        "overflow_ops": 922,
+        "seeded": true
+      },
+      {
+        "symbol": "DBEF",
+        "locate": 1919,
+        "level_ops": 15211,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AGCO",
+        "locate": 163,
+        "level_ops": 15206,
+        "overflow_ops": 33,
+        "seeded": true
+      },
+      {
+        "symbol": "XES",
+        "locate": 8671,
+        "level_ops": 15201,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FLIR",
+        "locate": 2931,
+        "level_ops": 15197,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IUSG",
+        "locate": 4295,
+        "level_ops": 15190,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SABR",
+        "locate": 6903,
+        "level_ops": 15160,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PSTG",
+        "locate": 6401,
+        "level_ops": 15118,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PNR",
+        "locate": 6257,
+        "level_ops": 15095,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "TREX",
+        "locate": 7874,
+        "level_ops": 15086,
+        "overflow_ops": 688,
+        "seeded": true
+      },
+      {
+        "symbol": "RSG",
+        "locate": 6816,
+        "level_ops": 15012,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BRX",
+        "locate": 1043,
+        "level_ops": 14928,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CREE",
+        "locate": 1699,
+        "level_ops": 14923,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "NAVI",
+        "locate": 5411,
+        "level_ops": 14900,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HEWG",
+        "locate": 3687,
+        "level_ops": 14895,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PVH",
+        "locate": 6446,
+        "level_ops": 14870,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LYV",
+        "locate": 4935,
+        "level_ops": 14856,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CUZ",
+        "locate": 1829,
+        "level_ops": 14816,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GPOR",
+        "locate": 3476,
+        "level_ops": 14806,
+        "overflow_ops": 107,
+        "seeded": true
+      },
+      {
+        "symbol": "NICE",
+        "locate": 5531,
+        "level_ops": 14787,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPLV",
+        "locate": 7361,
+        "level_ops": 14780,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DVY",
+        "locate": 2217,
+        "level_ops": 14773,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ARNC",
+        "locate": 508,
+        "level_ops": 14772,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OTEX",
+        "locate": 5917,
+        "level_ops": 14766,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "OLLI",
+        "locate": 5830,
+        "level_ops": 14733,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "INCY",
+        "locate": 4144,
+        "level_ops": 14715,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "FFIV",
+        "locate": 2842,
+        "level_ops": 14709,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "MMC",
+        "locate": 5170,
+        "level_ops": 14701,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HOML",
+        "locate": 3777,
+        "level_ops": 14694,
+        "overflow_ops": 561,
+        "seeded": true
+      },
+      {
+        "symbol": "SEE",
+        "locate": 7055,
+        "level_ops": 14690,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "VHT",
+        "locate": 8294,
+        "level_ops": 14683,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WORK",
+        "locate": 8578,
+        "level_ops": 14649,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "UTX",
+        "locate": 8201,
+        "level_ops": 14636,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "ZBH",
+        "locate": 8791,
+        "level_ops": 14632,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HSIC",
+        "locate": 3819,
+        "level_ops": 14621,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TIF",
+        "locate": 7755,
+        "level_ops": 14615,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CBRE",
+        "locate": 1231,
+        "level_ops": 14610,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EEV",
+        "locate": 2347,
+        "level_ops": 14584,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "QABA",
+        "locate": 6486,
+        "level_ops": 14569,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HAIN",
+        "locate": 3609,
+        "level_ops": 14549,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "GDDY",
+        "locate": 3251,
+        "level_ops": 14541,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SHO",
+        "locate": 7128,
+        "level_ops": 14519,
+        "overflow_ops": 13,
+        "seeded": true
+      },
+      {
+        "symbol": "RELX",
+        "locate": 6637,
+        "level_ops": 14510,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ORLY",
+        "locate": 5895,
+        "level_ops": 14506,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "MNK",
+        "locate": 5197,
+        "level_ops": 14498,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "HSY",
+        "locate": 3827,
+        "level_ops": 14482,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "SPGI",
+        "locate": 7345,
+        "level_ops": 14466,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GPK",
+        "locate": 3471,
+        "level_ops": 14464,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EWI",
+        "locate": 2662,
+        "level_ops": 14455,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GLPG",
+        "locate": 3388,
+        "level_ops": 14418,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BRKR",
+        "locate": 1026,
+        "level_ops": 14396,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "JEC",
+        "locate": 4390,
+        "level_ops": 14391,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ZEN",
+        "locate": 8802,
+        "level_ops": 14375,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SVMK",
+        "locate": 7545,
+        "level_ops": 14362,
+        "overflow_ops": 11,
+        "seeded": true
+      },
+      {
+        "symbol": "USCI",
+        "locate": 8153,
+        "level_ops": 14339,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VMC",
+        "locate": 8338,
+        "level_ops": 14325,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PWR",
+        "locate": 6458,
+        "level_ops": 14322,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EL",
+        "locate": 2399,
+        "level_ops": 14302,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ALLE",
+        "locate": 297,
+        "level_ops": 14280,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "ETN",
+        "locate": 2590,
+        "level_ops": 14278,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPOT",
+        "locate": 7369,
+        "level_ops": 14256,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "REGN",
+        "locate": 6631,
+        "level_ops": 14251,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SIG",
+        "locate": 7148,
+        "level_ops": 14237,
+        "overflow_ops": 54,
+        "seeded": true
+      },
+      {
+        "symbol": "HAS",
+        "locate": 3617,
+        "level_ops": 14220,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "EFX",
+        "locate": 2367,
+        "level_ops": 14181,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FTCS",
+        "locate": 3117,
+        "level_ops": 14169,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CAR",
+        "locate": 1183,
+        "level_ops": 14169,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "BCD",
+        "locate": 762,
+        "level_ops": 14136,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DAN",
+        "locate": 1904,
+        "level_ops": 14121,
+        "overflow_ops": 17,
+        "seeded": true
+      },
+      {
+        "symbol": "TSU",
+        "locate": 7937,
+        "level_ops": 14084,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OMF",
+        "locate": 5838,
+        "level_ops": 14075,
+        "overflow_ops": 77,
+        "seeded": true
+      },
+      {
+        "symbol": "NRZ",
+        "locate": 5627,
+        "level_ops": 14071,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "EWD",
+        "locate": 2657,
+        "level_ops": 14070,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RH",
+        "locate": 6689,
+        "level_ops": 14031,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "ZM",
+        "locate": 8822,
+        "level_ops": 14028,
+        "overflow_ops": 25,
+        "seeded": true
+      },
+      {
+        "symbol": "UBS",
+        "locate": 8034,
+        "level_ops": 13951,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ACGL",
+        "locate": 53,
+        "level_ops": 13920,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "RLGY",
+        "locate": 6724,
+        "level_ops": 13915,
+        "overflow_ops": 95,
+        "seeded": true
+      },
+      {
+        "symbol": "OMC",
+        "locate": 5834,
+        "level_ops": 13870,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DIG",
+        "locate": 2037,
+        "level_ops": 13850,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GPN",
+        "locate": 3475,
+        "level_ops": 13820,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PDCO",
+        "locate": 6052,
+        "level_ops": 13770,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "GD",
+        "locate": 3249,
+        "level_ops": 13748,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PXD",
+        "locate": 6462,
+        "level_ops": 13713,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "WTID",
+        "locate": 8623,
+        "level_ops": 13708,
+        "overflow_ops": 64,
+        "seeded": true
+      },
+      {
+        "symbol": "SFM",
+        "locate": 7084,
+        "level_ops": 13706,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "KGC",
+        "locate": 4589,
+        "level_ops": 13684,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DPZ",
+        "locate": 2135,
+        "level_ops": 13665,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IUSV",
+        "locate": 4297,
+        "level_ops": 13642,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CTVA",
+        "locate": 1804,
+        "level_ops": 13611,
+        "overflow_ops": 6,
+        "seeded": true
+      },
+      {
+        "symbol": "CTAS",
+        "locate": 1774,
+        "level_ops": 13611,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "NTES",
+        "locate": 5652,
+        "level_ops": 13610,
+        "overflow_ops": 78,
+        "seeded": true
+      },
+      {
+        "symbol": "KBWB",
+        "locate": 4554,
+        "level_ops": 13608,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DGRO",
+        "locate": 2015,
+        "level_ops": 13588,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DGX",
+        "locate": 2021,
+        "level_ops": 13561,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "BMRN",
+        "locate": 952,
+        "level_ops": 13522,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "JCP",
+        "locate": 4380,
+        "level_ops": 13506,
+        "overflow_ops": 144,
+        "seeded": true
+      },
+      {
+        "symbol": "FDX",
+        "locate": 2807,
+        "level_ops": 13479,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "RPG",
+        "locate": 6798,
+        "level_ops": 13463,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "IGM",
+        "locate": 4060,
+        "level_ops": 13459,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SAND",
+        "locate": 6926,
+        "level_ops": 13416,
+        "overflow_ops": 44,
+        "seeded": true
+      },
+      {
+        "symbol": "KNX",
+        "locate": 4634,
+        "level_ops": 13409,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMP",
+        "locate": 359,
+        "level_ops": 13403,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AGNC",
+        "locate": 183,
+        "level_ops": 13385,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "CHK",
+        "locate": 1402,
+        "level_ops": 13384,
+        "overflow_ops": 38,
+        "seeded": true
+      },
+      {
+        "symbol": "DELL",
+        "locate": 1972,
+        "level_ops": 13369,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PWC",
+        "locate": 6456,
+        "level_ops": 13337,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "QD",
+        "locate": 6496,
+        "level_ops": 13333,
+        "overflow_ops": 3,
+        "seeded": true
+      },
+      {
+        "symbol": "LULU",
+        "locate": 4910,
+        "level_ops": 13310,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "NWSA",
+        "locate": 5728,
+        "level_ops": 13298,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMKR",
+        "locate": 352,
+        "level_ops": 13284,
+        "overflow_ops": 4626,
+        "seeded": true
+      },
+      {
+        "symbol": "VRNS",
+        "locate": 8388,
+        "level_ops": 13276,
+        "overflow_ops": 60,
+        "seeded": true
+      },
+      {
+        "symbol": "XPO",
+        "locate": 8719,
+        "level_ops": 13261,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CHKP",
+        "locate": 1404,
+        "level_ops": 13240,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "LNG",
+        "locate": 4835,
+        "level_ops": 13240,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SAFM",
+        "locate": 6908,
+        "level_ops": 13238,
+        "overflow_ops": 82,
+        "seeded": true
+      },
+      {
+        "symbol": "RZV",
+        "locate": 6898,
+        "level_ops": 13209,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VIAV",
+        "locate": 8297,
+        "level_ops": 13167,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SLY",
+        "locate": 7221,
+        "level_ops": 13154,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ZNGA",
+        "locate": 8825,
+        "level_ops": 13148,
+        "overflow_ops": 10,
+        "seeded": true
+      },
+      {
+        "symbol": "RJF",
+        "locate": 6717,
+        "level_ops": 13144,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "LPX",
+        "locate": 4871,
+        "level_ops": 13140,
+        "overflow_ops": 18,
+        "seeded": true
+      },
+      {
+        "symbol": "VPL",
+        "locate": 8376,
+        "level_ops": 13137,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SPYG",
+        "locate": 7400,
+        "level_ops": 13091,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ABC",
+        "locate": 23,
+        "level_ops": 13089,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RHI",
+        "locate": 6692,
+        "level_ops": 13073,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VIG",
+        "locate": 8303,
+        "level_ops": 13072,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CDEV",
+        "locate": 1282,
+        "level_ops": 13035,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "VOOG",
+        "locate": 8367,
+        "level_ops": 13022,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "PRGO",
+        "locate": 6311,
+        "level_ops": 13016,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DUG",
+        "locate": 2198,
+        "level_ops": 13007,
+        "overflow_ops": 8,
+        "seeded": true
+      },
+      {
+        "symbol": "VLY",
+        "locate": 8334,
+        "level_ops": 13001,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "SBH",
+        "locate": 6949,
+        "level_ops": 13000,
+        "overflow_ops": 27,
+        "seeded": true
+      },
+      {
+        "symbol": "FBHS",
+        "locate": 2744,
+        "level_ops": 12926,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "CY",
+        "locate": 1876,
+        "level_ops": 12926,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ING",
+        "locate": 4157,
+        "level_ops": 12917,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EFOI",
+        "locate": 2361,
+        "level_ops": 12911,
+        "overflow_ops": 12731,
+        "seeded": true
+      },
+      {
+        "symbol": "NE",
+        "locate": 5450,
+        "level_ops": 12908,
+        "overflow_ops": 119,
+        "seeded": true
+      },
+      {
+        "symbol": "INDA",
+        "locate": 4145,
+        "level_ops": 12908,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "TCF",
+        "locate": 7643,
+        "level_ops": 12893,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RACE",
+        "locate": 6563,
+        "level_ops": 12879,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "GLUU",
+        "locate": 3398,
+        "level_ops": 12877,
+        "overflow_ops": 44,
+        "seeded": true
+      },
+      {
+        "symbol": "EPP",
+        "locate": 2501,
+        "level_ops": 12869,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ROK",
+        "locate": 6777,
+        "level_ops": 12859,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "LFEQ",
+        "locate": 4765,
+        "level_ops": 12855,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "ADNT",
+        "locate": 101,
+        "level_ops": 12851,
+        "overflow_ops": 68,
+        "seeded": true
+      },
+      {
+        "symbol": "LMT",
+        "locate": 4830,
+        "level_ops": 12848,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "HMY",
+        "locate": 3762,
+        "level_ops": 12837,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "IBN",
+        "locate": 3958,
+        "level_ops": 12836,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OLED",
+        "locate": 5828,
+        "level_ops": 12833,
+        "overflow_ops": 5,
+        "seeded": true
+      },
+      {
+        "symbol": "EWA",
+        "locate": 2653,
+        "level_ops": 12833,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "PPG",
+        "locate": 6279,
+        "level_ops": 12787,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "KWEB",
+        "locate": 4684,
+        "level_ops": 12776,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CDW",
+        "locate": 1295,
+        "level_ops": 12746,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CSM",
+        "locate": 1750,
+        "level_ops": 12739,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VYM",
+        "locate": 8452,
+        "level_ops": 12711,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "VRSN",
+        "locate": 8394,
+        "level_ops": 12697,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RUN",
+        "locate": 6834,
+        "level_ops": 12666,
+        "overflow_ops": 9,
+        "seeded": true
+      },
+      {
+        "symbol": "LL",
+        "locate": 4808,
+        "level_ops": 12617,
+        "overflow_ops": 263,
+        "seeded": true
+      },
+      {
+        "symbol": "BBH",
+        "locate": 734,
+        "level_ops": 12598,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "VO",
+        "locate": 8359,
+        "level_ops": 12571,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "CI",
+        "locate": 1434,
+        "level_ops": 12567,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WELL",
+        "locate": 8507,
+        "level_ops": 12561,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "BEN",
+        "locate": 807,
+        "level_ops": 12560,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "UMPQ",
+        "locate": 8100,
+        "level_ops": 12557,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "COUP",
+        "locate": 1651,
+        "level_ops": 12555,
+        "overflow_ops": 1,
+        "seeded": true
+      },
+      {
+        "symbol": "RWR",
+        "locate": 6866,
+        "level_ops": 12531,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "FTEC",
+        "locate": 3119,
+        "level_ops": 12474,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "RYH",
+        "locate": 6886,
+        "level_ops": 12464,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "WIX",
+        "locate": 8554,
+        "level_ops": 12396,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "AWK",
+        "locate": 646,
+        "level_ops": 12393,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "EQIX",
+        "locate": 2519,
+        "level_ops": 12388,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "YUM",
+        "locate": 8777,
+        "level_ops": 12370,
+        "overflow_ops": 2,
+        "seeded": true
+      },
+      {
+        "symbol": "PDCE",
+        "locate": 6051,
+        "level_ops": 12334,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "OKE",
+        "locate": 5824,
+        "level_ops": 12316,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AMX",
+        "locate": 384,
+        "level_ops": 12293,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "DOCU",
+        "locate": 2111,
+        "level_ops": 12277,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "USFD",
+        "locate": 8161,
+        "level_ops": 12275,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "SLM",
+        "locate": 7205,
+        "level_ops": 12256,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "BLUE",
+        "locate": 936,
+        "level_ops": 12232,
+        "overflow_ops": 4,
+        "seeded": true
+      },
+      {
+        "symbol": "ECL",
+        "locate": 2300,
+        "level_ops": 12229,
+        "overflow_ops": 14,
+        "seeded": true
+      },
+      {
+        "symbol": "PBF",
+        "locate": 5998,
+        "level_ops": 12220,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AEM",
+        "locate": 129,
+        "level_ops": 12191,
+        "overflow_ops": 0,
+        "seeded": true
+      },
+      {
+        "symbol": "AJG",
+        "locate": 246,
+        "level_ops": 12187,
+        "overflow_ops": 0,
+        "seeded": true
+      }
+    ]
+  },
+  "memory": {
+    "peak_rss_bytes": 4283240448,
+    "order_slots": 1814541,
+    "orders_live_at_end": 1814071,
+    "index_capacity_before_slice": 4194304,
+    "index_capacity_after_slice": 4194304,
+    "index_slot_bytes": 16,
+    "index_capacity_bytes": 67108864,
+    "rehash_in_slice": false,
+    "map_nodes": 368502,
+    "map_node_bytes_estimate": 23584128,
+    "map_node_bytes_each_estimate": 64,
+    "map_nodes_are": "overflow levels outside the price window",
+    "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+    "window_slots": 15095146,
+    "window_bytes": 364389296
+  },
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline.",
+    "Nasdaq TotalView-ITCH 5.0 sample data.",
+    "The timed slice covers itch::decode plus book.apply plus one best-bid/offer read of the message's own symbol after every A F E C X D U per message, from an in-RAM copy of the slice: no file or gzip work is inside it. The prefix is replayed untimed first, in this same process.",
+    "One configuration per process (PREREG.md timing hygiene). analysis/bench.py runs the rounds and interleaves the configurations.",
+    "POST-HOC (follow-up pass): the timed region also reads best(locate,'B') and best(locate,'S') of the message's own symbol after every A F E C X D U, folded into a checksum written only under data/processed/. The registered E-P1..E-P4 numbers (r114-r120) were measured WITHOUT this read.",
+    "m3: best() bumps the window arms' own best_queries_/best_scan_words_ counters, so with --bbo those increments are inside C-fast's and winstd's timed loop and bias AGAINST them. They stay because the locked test_book_fast pins them, which makes the measured speedup conservative.",
+    "Written to <out>.tmp and renamed, so this file is whole or absent (rule 5.4)."
+  ],
+  "round": 6,
+  "arm": "throughput:bbo:fast",
+  "arm_kind": "bbo",
+  "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+  "binary_sha256": "ab3f12e28a62023c9efaeaa8e9b2c3fd72940a4dacf39a8f4be8ed795fc24c30",
+  "run_json": "results/bench_wsl2_bbo_runs/r06_throughput_bbo_fast.json"
+}

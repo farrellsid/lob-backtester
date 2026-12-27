@@ -1,0 +1,92 @@
+{
+  "app": "lob_bench",
+  "complete": true,
+  "config": "swap",
+  "mode": "throughput",
+  "bbo_read": true,
+  "bbo_reads": 46900194,
+  "bbo_sink_path": "data/processed/bench_bbo_sink/r04_throughput_bbo_swap.txt",
+  "bbo_sink_nonzero": true,
+  "perf_ctl": false,
+  "rehash_in_slice": false,
+  "files": {
+    "prefix": "data/processed/split/prefix.itch",
+    "slice": "data/processed/split/slice.itch",
+    "seeds": "data/processed/split/window_seeds.csv"
+  },
+  "limit": null,
+  "messages": {
+    "prefix": 44012462,
+    "slice": 47132338
+  },
+  "bytes_in_ram": {
+    "prefix": 1376791109,
+    "slice": 1434456947
+  },
+  "load_seconds": 99.800490492,
+  "prefix_replay_seconds": 21.997281712,
+  "seeds_loaded": 0,
+  "slice_timing": {
+    "total_ns": 31380091527,
+    "ns_per_msg": 665.786864361,
+    "msg_per_s": 1501982.17107,
+    "instrumented": false
+  },
+  "decode_only": {
+    "total_ns": 1329247097,
+    "ns_per_msg": 28.2024434476,
+    "share_of_timed_slice": 0.0423595672389,
+    "checksum_nonzero": true,
+    "note": "separate pass AFTER the timed slice; the timed slice itself carries no instrumentation"
+  },
+  "timer": {
+    "name": "rdtscp",
+    "tsc_hz": 2803199785.93,
+    "calibration_ms": 200,
+    "overhead_cycles_median": 69,
+    "overhead_ns_median": 24.6147279071,
+    "overhead_subtracted": false
+  },
+  "overflow": {
+    "applicable": false,
+    "note": "C-base and C-swap have no price window: every level is a std::map entry, so there is no overflow to report (C-fast and winstd share one window, so their overflow figures are the same measurement taken twice)"
+  },
+  "per_symbol_overflow": {
+    "applicable": false,
+    "scope": "timed slice only",
+    "top_symbols": 1000,
+    "rows_written": 0,
+    "rows": []
+  },
+  "memory": {
+    "peak_rss_bytes": 4283207680,
+    "order_slots": 1814541,
+    "orders_live_at_end": 1814071,
+    "index_capacity_before_slice": 4194304,
+    "index_capacity_after_slice": 4194304,
+    "index_slot_bytes": 16,
+    "index_capacity_bytes": 67108864,
+    "rehash_in_slice": false,
+    "map_nodes": 764882,
+    "map_node_bytes_estimate": 48952448,
+    "map_node_bytes_each_estimate": 64,
+    "map_nodes_are": "every price level (std::map, both sides, all symbols)",
+    "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+    "window_bytes": 0
+  },
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline.",
+    "Nasdaq TotalView-ITCH 5.0 sample data.",
+    "The timed slice covers itch::decode plus book.apply plus one best-bid/offer read of the message's own symbol after every A F E C X D U per message, from an in-RAM copy of the slice: no file or gzip work is inside it. The prefix is replayed untimed first, in this same process.",
+    "One configuration per process (PREREG.md timing hygiene). analysis/bench.py runs the rounds and interleaves the configurations.",
+    "POST-HOC (follow-up pass): the timed region also reads best(locate,'B') and best(locate,'S') of the message's own symbol after every A F E C X D U, folded into a checksum written only under data/processed/. The registered E-P1..E-P4 numbers (r114-r120) were measured WITHOUT this read.",
+    "m3: best() bumps the window arms' own best_queries_/best_scan_words_ counters, so with --bbo those increments are inside C-fast's and winstd's timed loop and bias AGAINST them. They stay because the locked test_book_fast pins them, which makes the measured speedup conservative.",
+    "Written to <out>.tmp and renamed, so this file is whole or absent (rule 5.4)."
+  ],
+  "round": 4,
+  "arm": "throughput:bbo:swap",
+  "arm_kind": "bbo",
+  "session_id": "a37552ec-985a-4319-b7b8-1d22d5d0263c",
+  "binary_sha256": "ab3f12e28a62023c9efaeaa8e9b2c3fd72940a4dacf39a8f4be8ed795fc24c30",
+  "run_json": "results/bench_wsl2_bbo_runs/r04_throughput_bbo_swap.json"
+}

@@ -1,0 +1,89 @@
+{
+  "source": "data/processed/counts",
+  "symbols": [
+    {
+      "symbol": "AAPL",
+      "window": "15:50:00-17:30:00 ET",
+      "buckets": 6000,
+      "messages_total": 138549,
+      "messages_per_type": {
+        "A": 46545,
+        "F": 141,
+        "E": 13771,
+        "C": 54,
+        "X": 164,
+        "D": 66157,
+        "U": 3086,
+        "P": 8630,
+        "Q": 1,
+        "H": 0
+      },
+      "exec_shares_ECP_total": 2584443,
+      "peak_msgs_per_s": 29023,
+      "peak_at": "16:00:01",
+      "peak_second_by_type": {
+        "A": 4,
+        "D": 29019
+      },
+      "peak_dominant_type": "D",
+      "peak_minute_msgs_per_s": 655.7,
+      "mean_msgs_per_s_1550_1555": 70.41666666666667,
+      "mean_msgs_per_s_1630_1635": 53.63,
+      "rate_ratio_1630_vs_1550": 0.7616094674556213,
+      "post_close_step_at": "16:29:52",
+      "post_close_step_second": 59392,
+      "post_close_step_ratio": 31.5390625,
+      "post_close_step_mean_before": 1.7066666666666668,
+      "post_close_step_mean_after": 53.82666666666667,
+      "messages_before_close": 55389,
+      "messages_after_close": 83160,
+      "exec_shares_after_close": 2040654
+    },
+    {
+      "symbol": "AMD",
+      "window": "15:50:00-17:30:00 ET",
+      "buckets": 6000,
+      "messages_total": 93647,
+      "messages_per_type": {
+        "A": 35016,
+        "F": 117,
+        "E": 10184,
+        "C": 42,
+        "X": 352,
+        "D": 39574,
+        "U": 1295,
+        "P": 7066,
+        "Q": 1,
+        "H": 0
+      },
+      "exec_shares_ECP_total": 4434157,
+      "peak_msgs_per_s": 10641,
+      "peak_at": "16:00:01",
+      "peak_second_by_type": {
+        "D": 10641
+      },
+      "peak_dominant_type": "D",
+      "peak_minute_msgs_per_s": 302.51666666666665,
+      "mean_msgs_per_s_1550_1555": 63.056666666666665,
+      "mean_msgs_per_s_1630_1635": 11.556666666666667,
+      "rate_ratio_1630_vs_1550": 0.18327430353650156,
+      "post_close_step_at": "16:20:04",
+      "post_close_step_second": 58804,
+      "post_close_step_ratio": 36.75091575091575,
+      "post_close_step_mean_before": 0.91,
+      "post_close_step_mean_after": 33.443333333333335,
+      "messages_before_close": 44549,
+      "messages_after_close": 49098,
+      "exec_shares_after_close": 3195522
+    }
+  ],
+  "earnings_timing_citation": null,
+  "earnings_timing_note": "No source in this repo states when any company's results were released, so the readout says 'after the close' and claims nothing further.",
+  "metrics": {
+    "strip_aapl_peak_msgs_per_s": 29023,
+    "strip_amd_peak_msgs_per_s": 10641,
+    "strip_aapl_rate_ratio_1630_1550": 0.7616094674556213,
+    "strip_amd_rate_ratio_1630_1550": 0.18327430353650156
+  },
+  "attribution": "Nasdaq TotalView-ITCH 5.0 sample data"
+}

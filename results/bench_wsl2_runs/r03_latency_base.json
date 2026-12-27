@@ -1,0 +1,119 @@
+{
+  "app": "lob_bench",
+  "config": "base",
+  "mode": "latency",
+  "files": {"prefix": "data/processed/split/prefix.itch", "slice": "data/processed/split/slice.itch", "seeds": "data/processed/split/window_seeds.csv"},
+  "limit": null,
+  "messages": {"prefix": 44012462, "slice": 47132338},
+  "bytes_in_ram": {"prefix": 1376791109, "slice": 1434456947},
+  "load_seconds": 47.365095786,
+  "prefix_replay_seconds": 27.332343154,
+  "seeds_loaded": 0,
+  "slice_timing": {
+    "total_ns": 34648688417,
+    "ns_per_msg": 735.136211936,
+    "msg_per_s": 1360292.12514,
+    "instrumented": true
+  },
+  "latency": {
+    "stride": 256,
+    "sample_seed": 7813572040323329635,
+    "sample_plan": "stratified: one uniformly-chosen index per block of 256",
+    "samples": 184110,
+    "samples_not_book_mutating": 890,
+    "cycles": {
+      "p50": 2048,
+      "p90": 4962,
+      "p99": 7462.91,
+      "p999": 36941.451,
+      "min": 244,
+      "max": 2571855
+    },
+    "ns": {
+      "p50": 730.593968631,
+      "p90": 1770.12073845,
+      "p99": 2662.28370822,
+      "p999": 13178.3209439
+    },
+    "histogram_ns": {
+      "buckets_per_octave": 4,
+      "rows": [
+        {"lo_ns": 76.1092553602, "count": 4},
+        {"lo_ns": 90.5096679919, "count": 183},
+        {"lo_ns": 107.634741152, "count": 1089},
+        {"lo_ns": 128, "count": 2868},
+        {"lo_ns": 152.21851072, "count": 7420},
+        {"lo_ns": 181.019335984, "count": 10272},
+        {"lo_ns": 215.269482305, "count": 10074},
+        {"lo_ns": 256, "count": 8875},
+        {"lo_ns": 304.437021441, "count": 7510},
+        {"lo_ns": 362.038671968, "count": 7672},
+        {"lo_ns": 430.53896461, "count": 9538},
+        {"lo_ns": 512, "count": 12455},
+        {"lo_ns": 608.874042881, "count": 13311},
+        {"lo_ns": 724.077343935, "count": 14708},
+        {"lo_ns": 861.07792922, "count": 15565},
+        {"lo_ns": 1024, "count": 15235},
+        {"lo_ns": 1217.74808576, "count": 13678},
+        {"lo_ns": 1448.15468787, "count": 13261},
+        {"lo_ns": 1722.15585844, "count": 11354},
+        {"lo_ns": 2048, "count": 5995},
+        {"lo_ns": 2435.49617153, "count": 1821},
+        {"lo_ns": 2896.30937574, "count": 528},
+        {"lo_ns": 3444.31171688, "count": 210},
+        {"lo_ns": 4096, "count": 133},
+        {"lo_ns": 4870.99234305, "count": 104},
+        {"lo_ns": 5792.61875148, "count": 33},
+        {"lo_ns": 6888.62343376, "count": 7},
+        {"lo_ns": 8192, "count": 4},
+        {"lo_ns": 9741.9846861, "count": 9},
+        {"lo_ns": 11585.237503, "count": 27},
+        {"lo_ns": 13777.2468675, "count": 40},
+        {"lo_ns": 16384, "count": 48},
+        {"lo_ns": 19483.9693722, "count": 30},
+        {"lo_ns": 23170.4750059, "count": 13},
+        {"lo_ns": 27554.493735, "count": 8},
+        {"lo_ns": 32768, "count": 6},
+        {"lo_ns": 38967.9387444, "count": 6},
+        {"lo_ns": 46340.9500118, "count": 8},
+        {"lo_ns": 55108.9874701, "count": 3},
+        {"lo_ns": 65536, "count": 1},
+        {"lo_ns": 77935.8774888, "count": 1},
+        {"lo_ns": 110217.97494, "count": 1},
+        {"lo_ns": 262144, "count": 1},
+        {"lo_ns": 881743.799521, "count": 1}
+      ]
+    }
+  },
+  "timer": {
+    "name": "rdtscp",
+    "tsc_hz": 2803198613.64,
+    "calibration_ms": 200,
+    "overhead_cycles_median": 71,
+    "overhead_ns_median": 25.3282088734,
+    "overhead_subtracted": false
+  },
+  "overflow": {
+    "applicable": false,
+    "note": "C-base and C-swap have no price window: every level is a std::map entry, so there is no overflow to report"
+  },
+  "per_symbol_overflow": {
+    "applicable": false,
+    "scope": "timed slice only",
+    "top_symbols": 1000,
+    "rows_written": 0,
+    "rows": []
+  },
+  "memory": {
+    "peak_rss_bytes": 4282527744,
+    "order_slots": 1814541,
+    "orders_live_at_end": 1814071,
+    "window_bytes": 0
+  },
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline.",
+    "Nasdaq TotalView-ITCH 5.0 sample data.",
+    "The timed slice covers itch::decode plus book.apply per message, from an in-RAM copy of the slice: no file or gzip work is inside it. The prefix is replayed untimed first, in this same process.",
+    "One configuration per process (PREREG.md timing hygiene). analysis/bench.py runs the rounds and interleaves the configurations."
+  ]
+}

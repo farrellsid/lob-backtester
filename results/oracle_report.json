@@ -1,0 +1,1231 @@
+{
+  "source": "results/oracle.json",
+  "messages": 282229684,
+  "coverage": {
+    "continuous_messages": 268386585,
+    "checked_exec": 7633563,
+    "checked_cross": 264290135,
+    "level_audits": 563815,
+    "o4_q_messages": 17700,
+    "o4_checked": 0,
+    "o4_ts_checked": 1829
+  },
+  "checks": {
+    "o1": 18,
+    "o2": 115371,
+    "o3": 1,
+    "o3_crossed": 1,
+    "o3_locked": 0,
+    "o3_messages_while_crossed": 19,
+    "o3_crossed_ns_total": 67822,
+    "o3_crossed_ns_max": 67822,
+    "o4_price_mismatch": 0,
+    "o4_shares_exceed": 0,
+    "o4_symbol_mismatch": 0,
+    "o4_q_without_c": 17700,
+    "o4_c_without_q": 135558,
+    "o4_q_duplicate_match": 0,
+    "o4_ts_price_mismatch": 0,
+    "o4_ts_shares_exceed": 0,
+    "o4_ts_q_without_c": 15871,
+    "o5_unknown_ref": 0,
+    "o5_unknown_ref_after_prefix": 0,
+    "o5_ref_reuse": 0,
+    "o5_over_cancel": 0,
+    "o5_over_cancel_shares": 0,
+    "o5_level_mismatch": 0,
+    "o6_disagreements": 0
+  },
+  "classes": {
+    "o1": {
+      "e1": 17,
+      "e2": 0,
+      "e3": 0,
+      "e4": 1,
+      "unclassified": 0
+    },
+    "o2": {
+      "e1": 110163,
+      "e2": 0,
+      "e3": 3416,
+      "e4": 0,
+      "unclassified": 1792
+    },
+    "o3": {
+      "e1": 1,
+      "e2": 0,
+      "e3": 0,
+      "e4": 0,
+      "unclassified": 0
+    }
+  },
+  "post_hoc": {
+    "comment": "not a frozen class: unclassified O1/O2/O3 violations within 1 s of the symbol's FIRST H 'T' of the day (the open, not a halt resume)",
+    "open_second": {
+      "o1": 0,
+      "o2": 0,
+      "o3": 0
+    }
+  },
+  "unexplained": {
+    "unclassified": 1792,
+    "violations": 115390,
+    "share_of_violations": 0.015529941936042985
+  },
+  "o4": {
+    "q_messages": 17700,
+    "match_join": {
+      "checked": 0,
+      "q_without_c": 17700,
+      "c_without_q": 135558,
+      "price_mismatch": 0,
+      "shares_exceed": 0,
+      "coverage": 0.0
+    },
+    "sym_ts_join": {
+      "checked": 1829,
+      "q_without_c": 15871,
+      "price_mismatch": 0,
+      "shares_exceed": 0,
+      "coverage": 0.10333333333333333
+    }
+  },
+  "o6": {
+    "enabled": true,
+    "hash_every": 1,
+    "reference": "base",
+    "comparisons": 553579578,
+    "fast_disagreements": 0,
+    "swap_disagreements": 0,
+    "fast_first_indices": [],
+    "swap_first_indices": []
+  },
+  "profile_check": {
+    "path": "data/raw/profile_07302019.json",
+    "compared": true,
+    "skip_reason": "",
+    "mismatched_types": []
+  },
+  "unclassified_diagnosis": {
+    "total": 1792,
+    "by_check": {
+      "o1": 0,
+      "o2": 1792,
+      "o3": 0
+    },
+    "by_type": {
+      "E": 1791,
+      "C": 1,
+      "other": 0
+    },
+    "c_price_equals_resting": 1,
+    "queue_position": {
+      "not_found": 0,
+      "1": 0,
+      "2": 953,
+      "3": 231,
+      "4": 126,
+      "5": 105,
+      "6-10": 234,
+      "11+": 143
+    },
+    "next_match_gap_ns": {
+      "same_ns": 947,
+      "lt_1us": 13,
+      "lt_1ms": 475,
+      "ge_1ms": 357,
+      "none": 0
+    },
+    "same_ns_match": 947,
+    "same_ns_share": 0.5284598214285714,
+    "residue": 845,
+    "skipped_front_order": {
+      "ranked_elsewhere_c": 0,
+      "same_price_c": 0,
+      "executed_e": 705,
+      "deleted": 43,
+      "replaced": 0,
+      "still_resting": 0
+    },
+    "skipped_front_watched": 748,
+    "skipped_front_priced_later": 0,
+    "trace": {
+      "rows": 1792,
+      "by_gap": {
+        "same_ns": 947,
+        "lt_1us": 13,
+        "lt_1ms": 475,
+        "ge_1ms": 357,
+        "none": 0
+      },
+      "gap_by_queue_position": {
+        "same_ns": {
+          "pos_2": 495,
+          "pos_3_5": 270,
+          "pos_6_plus": 182
+        },
+        "lt_1us": {
+          "pos_2": 6,
+          "pos_3_5": 4,
+          "pos_6_plus": 3
+        },
+        "lt_1ms": {
+          "pos_2": 269,
+          "pos_3_5": 104,
+          "pos_6_plus": 102
+        },
+        "ge_1ms": {
+          "pos_2": 183,
+          "pos_3_5": 84,
+          "pos_6_plus": 90
+        },
+        "none": {
+          "pos_2": 0,
+          "pos_3_5": 0,
+          "pos_6_plus": 0
+        }
+      },
+      "skipped_exactly_one": 953,
+      "executed_order_at_queue_tail": 198,
+      "mean_queue_position": 4.996651785714286,
+      "mean_level_order_count": 20.991071428571427,
+      "distinct_symbols": 309,
+      "top1_symbol_share": 0.04743303571428571,
+      "top10_symbol_share": 0.29854910714285715
+    }
+  },
+  "reproduced_by_base_only_pass": {
+    "agree": [
+      "messages",
+      "checked_exec",
+      "checked_cross",
+      "continuous_messages",
+      "level_audits",
+      "o1",
+      "o2",
+      "o3",
+      "o5_unknown_ref",
+      "o5_ref_reuse",
+      "o5_over_cancel",
+      "o5_level_mismatch",
+      "classes.o1",
+      "classes.o2",
+      "classes.o3"
+    ],
+    "differ": []
+  },
+  "verdict": {
+    "kind": "explained-mechanism",
+    "sentence": "1,792 of 115,390 O1/O2/O3 violations fell outside the four pre-registered exception classes. Most of them (947, 52.85 %) sit inside a multi-message match event, which is class e3's own mechanism seen from the first message of the event -- the one message the detector cannot classify, by design. The remaining 845 are reported as found."
+  },
+  "fixpass": {
+    "comment": "POST-HOC (follow-up pass, rules 5.1 and 5.2). Nothing here replaces a registered count; every figure sits beside the registered table.",
+    "messages": 282229684,
+    "sources": {
+      "market": "market",
+      "symcross": "symbol_cross",
+      "traced_violations": 1792
+    },
+    "repro": {
+      "ok": true,
+      "differ": [],
+      "checked": [
+        "checks.o1",
+        "checks.o2",
+        "checks.o3",
+        "checks.o5_level_mismatch",
+        "checks.o5_over_cancel",
+        "checks.o5_ref_reuse",
+        "checks.o5_unknown_ref",
+        "checks.o5_unknown_ref_after_prefix",
+        "classes.o1.e1",
+        "classes.o1.e4",
+        "classes.o2.e1",
+        "classes.o2.e3",
+        "classes.o2.unclassified",
+        "coverage.checked_exec"
+      ],
+      "label": "a C-base-only re-run of the same file against the registered counts: a determinism check, not a second implementation"
+    },
+    "c1": {
+      "u5_market": 905,
+      "u5_symcross": 905,
+      "g": 1.0,
+      "gate_branch": "not_the_gate",
+      "gate_branch_text": "not the gate: narrowing the gate to each symbol's own opening cross leaves the open concentration where it was, so it stays unexplained",
+      "open_rate_ratio": 74.03422639688999,
+      "windows_market": {
+        "open5": {
+          "gated_exec": 166099,
+          "unclassified": 905,
+          "e3": 1702,
+          "bins": "09:30-09:35"
+        },
+        "mid": {
+          "gated_exec": 605596,
+          "unclassified": 382,
+          "e3": 619,
+          "bins": "09:35-10:00"
+        },
+        "after_10": {
+          "gated_exec": 6861868,
+          "unclassified": 505,
+          "e3": 1095,
+          "bins": "after 10:00"
+        },
+        "before_10": {
+          "gated_exec": 771695,
+          "unclassified": 1287,
+          "e3": 2321
+        },
+        "total": {
+          "gated_exec": 7633563,
+          "unclassified": 1792,
+          "e3": 3416
+        },
+        "share_unclassified_before_10": 0.7181919642857143,
+        "outside_gated_exec": 0
+      },
+      "windows_symcross": {
+        "open5": {
+          "gated_exec": 164157,
+          "unclassified": 905,
+          "e3": 1702,
+          "bins": "09:30-09:35"
+        },
+        "mid": {
+          "gated_exec": 605596,
+          "unclassified": 382,
+          "e3": 619,
+          "bins": "09:35-10:00"
+        },
+        "after_10": {
+          "gated_exec": 6861868,
+          "unclassified": 505,
+          "e3": 1095,
+          "bins": "after 10:00"
+        },
+        "before_10": {
+          "gated_exec": 769753,
+          "unclassified": 1287,
+          "e3": 2321
+        },
+        "total": {
+          "gated_exec": 7631621,
+          "unclassified": 1792,
+          "e3": 3416
+        },
+        "share_unclassified_before_10": 0.7181919642857143,
+        "outside_gated_exec": 0
+      },
+      "share_unclassified_before_10": 0.7181919642857143,
+      "post_ten_unclassified_market": 505,
+      "post_ten_unclassified_symcross": 505,
+      "post_ten_relative_difference": 0.0,
+      "open_second_o2": 0,
+      "open_second_label": "anchored to a pre-market event, so 0 by construction",
+      "open_cross_o2": 52,
+      "open_cross_label": "re-anchored to the locate's own opening cross (a 'Q' with cross type 'O'), within 1 s after it",
+      "symbol_cross_fallback_locates": 0,
+      "split": {
+        "rows": 1792,
+        "same_ns": {
+          "open5": 437,
+          "mid": 205,
+          "after_10": 305,
+          "before_10": 642,
+          "total": 947,
+          "unbinned": 0
+        },
+        "residue": {
+          "open5": 468,
+          "mid": 177,
+          "after_10": 200,
+          "before_10": 645,
+          "total": 845,
+          "unbinned": 0
+        },
+        "by_minute": {
+          "0": {
+            "same_ns": 206,
+            "residue": 199
+          },
+          "1": {
+            "same_ns": 69,
+            "residue": 59
+          },
+          "2": {
+            "same_ns": 74,
+            "residue": 124
+          },
+          "3": {
+            "same_ns": 49,
+            "residue": 46
+          },
+          "4": {
+            "same_ns": 39,
+            "residue": 40
+          },
+          "5": {
+            "same_ns": 31,
+            "residue": 35
+          },
+          "6": {
+            "same_ns": 16,
+            "residue": 10
+          },
+          "7": {
+            "same_ns": 19,
+            "residue": 17
+          },
+          "8": {
+            "same_ns": 14,
+            "residue": 3
+          },
+          "9": {
+            "same_ns": 20,
+            "residue": 18
+          },
+          "10": {
+            "same_ns": 5,
+            "residue": 3
+          },
+          "11": {
+            "same_ns": 7,
+            "residue": 2
+          },
+          "12": {
+            "same_ns": 2,
+            "residue": 4
+          },
+          "13": {
+            "same_ns": 7,
+            "residue": 1
+          },
+          "14": {
+            "same_ns": 7,
+            "residue": 1
+          },
+          "15": {
+            "same_ns": 4,
+            "residue": 3
+          },
+          "16": {
+            "same_ns": 6,
+            "residue": 3
+          },
+          "17": {
+            "same_ns": 10,
+            "residue": 7
+          },
+          "18": {
+            "same_ns": 10,
+            "residue": 7
+          },
+          "19": {
+            "same_ns": 4,
+            "residue": 1
+          },
+          "20": {
+            "same_ns": 4,
+            "residue": 1
+          },
+          "21": {
+            "same_ns": 9,
+            "residue": 13
+          },
+          "22": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "23": {
+            "same_ns": 3,
+            "residue": 1
+          },
+          "24": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "25": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "26": {
+            "same_ns": 4,
+            "residue": 35
+          },
+          "27": {
+            "same_ns": 5,
+            "residue": 5
+          },
+          "28": {
+            "same_ns": 8,
+            "residue": 2
+          },
+          "29": {
+            "same_ns": 4,
+            "residue": 4
+          },
+          "30": {
+            "same_ns": 9,
+            "residue": 0
+          },
+          "31": {
+            "same_ns": 5,
+            "residue": 1
+          },
+          "32": {
+            "same_ns": 3,
+            "residue": 2
+          },
+          "33": {
+            "same_ns": 9,
+            "residue": 6
+          },
+          "34": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "35": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "37": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "38": {
+            "same_ns": 5,
+            "residue": 1
+          },
+          "39": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "40": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "41": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "42": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "43": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "44": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "45": {
+            "same_ns": 4,
+            "residue": 1
+          },
+          "46": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "47": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "48": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "49": {
+            "same_ns": 0,
+            "residue": 3
+          },
+          "51": {
+            "same_ns": 4,
+            "residue": 5
+          },
+          "53": {
+            "same_ns": 3,
+            "residue": 2
+          },
+          "54": {
+            "same_ns": 4,
+            "residue": 0
+          },
+          "55": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "56": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "57": {
+            "same_ns": 1,
+            "residue": 2
+          },
+          "60": {
+            "same_ns": 1,
+            "residue": 3
+          },
+          "62": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "63": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "64": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "67": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "69": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "70": {
+            "same_ns": 4,
+            "residue": 1
+          },
+          "71": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "72": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "74": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "77": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "78": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "82": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "85": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "88": {
+            "same_ns": 2,
+            "residue": 2
+          },
+          "89": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "90": {
+            "same_ns": 1,
+            "residue": 4
+          },
+          "91": {
+            "same_ns": 9,
+            "residue": 4
+          },
+          "92": {
+            "same_ns": 4,
+            "residue": 0
+          },
+          "93": {
+            "same_ns": 7,
+            "residue": 3
+          },
+          "95": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "96": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "100": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "101": {
+            "same_ns": 4,
+            "residue": 0
+          },
+          "102": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "103": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "107": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "108": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "109": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "110": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "111": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "115": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "116": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "114": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "117": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "122": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "120": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "131": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "129": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "135": {
+            "same_ns": 0,
+            "residue": 3
+          },
+          "132": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "136": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "138": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "139": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "140": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "141": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "142": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "143": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "144": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "145": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "146": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "147": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "148": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "150": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "152": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "154": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "149": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "155": {
+            "same_ns": 1,
+            "residue": 2
+          },
+          "157": {
+            "same_ns": 9,
+            "residue": 5
+          },
+          "159": {
+            "same_ns": 2,
+            "residue": 2
+          },
+          "160": {
+            "same_ns": 12,
+            "residue": 6
+          },
+          "162": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "165": {
+            "same_ns": 2,
+            "residue": 8
+          },
+          "167": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "169": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "172": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "178": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "180": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "183": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "187": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "189": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "190": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "196": {
+            "same_ns": 2,
+            "residue": 2
+          },
+          "197": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "198": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "200": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "202": {
+            "same_ns": 3,
+            "residue": 0
+          },
+          "206": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "208": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "209": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "213": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "214": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "215": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "217": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "221": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "227": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "228": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "229": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "230": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "237": {
+            "same_ns": 2,
+            "residue": 3
+          },
+          "238": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "241": {
+            "same_ns": 0,
+            "residue": 4
+          },
+          "242": {
+            "same_ns": 1,
+            "residue": 3
+          },
+          "246": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "247": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "250": {
+            "same_ns": 1,
+            "residue": 3
+          },
+          "258": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "259": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "260": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "264": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "265": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "269": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "270": {
+            "same_ns": 5,
+            "residue": 10
+          },
+          "271": {
+            "same_ns": 4,
+            "residue": 5
+          },
+          "272": {
+            "same_ns": 4,
+            "residue": 2
+          },
+          "274": {
+            "same_ns": 4,
+            "residue": 12
+          },
+          "277": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "276": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "280": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "282": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "286": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "287": {
+            "same_ns": 1,
+            "residue": 3
+          },
+          "279": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "288": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "289": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "292": {
+            "same_ns": 1,
+            "residue": 3
+          },
+          "294": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "302": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "303": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "304": {
+            "same_ns": 3,
+            "residue": 7
+          },
+          "306": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "307": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "308": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "312": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "315": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "318": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "319": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "321": {
+            "same_ns": 5,
+            "residue": 4
+          },
+          "330": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "331": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "332": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "333": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "334": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "336": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "339": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "340": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "341": {
+            "same_ns": 1,
+            "residue": 2
+          },
+          "342": {
+            "same_ns": 2,
+            "residue": 5
+          },
+          "343": {
+            "same_ns": 2,
+            "residue": 5
+          },
+          "344": {
+            "same_ns": 0,
+            "residue": 2
+          },
+          "345": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "347": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "350": {
+            "same_ns": 3,
+            "residue": 1
+          },
+          "351": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "357": {
+            "same_ns": 3,
+            "residue": 1
+          },
+          "358": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "359": {
+            "same_ns": 0,
+            "residue": 1
+          },
+          "360": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "365": {
+            "same_ns": 2,
+            "residue": 1
+          },
+          "374": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "375": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "376": {
+            "same_ns": 3,
+            "residue": 1
+          },
+          "378": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "382": {
+            "same_ns": 1,
+            "residue": 1
+          },
+          "384": {
+            "same_ns": 2,
+            "residue": 0
+          },
+          "385": {
+            "same_ns": 1,
+            "residue": 0
+          },
+          "389": {
+            "same_ns": 1,
+            "residue": 4
+          }
+        }
+      },
+      "histogram_reconciles_market": true
+    },
+    "m2": {
+      "checked": 7501295,
+      "violations": 5207,
+      "rate": 0.000694147,
+      "e1": 0,
+      "e3": 3416,
+      "unclassified": 1791,
+      "e1_note": "e1's detector is a 'C' whose execution price differs from the resting order's display price, and an 'E' carries no price, so the 0 is by construction: the O2 test is not defined for a price-to-comply 'C'."
+    },
+    "m5": {
+      "b": 0.0559021,
+      "v": 0.000558036,
+      "k": 0.009982379910593699,
+      "uborn_branch": "consistent",
+      "uborn_branch_text": "consistent with the engine's reading, in which a replace loses time priority",
+      "checked_exec": 426732,
+      "checked_exec_denom": 7633563,
+      "unclassified_exec": 1,
+      "unclassified_exec_denom": 1792,
+      "skipped_front": 1,
+      "skipped_front_denom": 1792,
+      "skipped_front_share": 0.000558036
+    },
+    "pass_seconds": 608.001,
+    "pass_minutes": 10.13335,
+    "pass_seconds_source": "results run JSON",
+    "machine_label": "WSL2 laptop, shared with other jobs: development numbers, not the headline"
+  },
+  "attribution": "Nasdaq TotalView-ITCH 5.0 sample data",
+  "machine_label": "WSL2 laptop, shared with other jobs: development numbers, not the headline"
+}

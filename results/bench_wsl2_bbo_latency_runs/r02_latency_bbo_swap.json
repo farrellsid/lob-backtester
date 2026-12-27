@@ -1,0 +1,336 @@
+{
+  "app": "lob_bench",
+  "complete": true,
+  "config": "swap",
+  "mode": "latency",
+  "bbo_read": true,
+  "bbo_reads": 46900194,
+  "bbo_sink_path": "data/processed/bench_bbo_sink/r02_latency_bbo_swap.txt",
+  "bbo_sink_nonzero": true,
+  "perf_ctl": false,
+  "rehash_in_slice": false,
+  "files": {
+    "prefix": "data/processed/split/prefix.itch",
+    "slice": "data/processed/split/slice.itch",
+    "seeds": "data/processed/split/window_seeds.csv"
+  },
+  "limit": null,
+  "messages": {
+    "prefix": 44012462,
+    "slice": 47132338
+  },
+  "bytes_in_ram": {
+    "prefix": 1376791109,
+    "slice": 1434456947
+  },
+  "load_seconds": 116.888293165,
+  "prefix_replay_seconds": 17.66234524,
+  "seeds_loaded": 0,
+  "slice_timing": {
+    "total_ns": 24792487423,
+    "ns_per_msg": 526.018620655,
+    "msg_per_s": 1901073.38549,
+    "instrumented": true
+  },
+  "latency": {
+    "stride": 256,
+    "sample_seed": 7813572040323329635,
+    "sample_plan": "stratified: one uniformly-chosen index per block of 256",
+    "samples": 184110,
+    "samples_not_book_mutating": 890,
+    "cycles": {
+      "p50": 1332,
+      "p90": 3283,
+      "p99": 5410,
+      "p999": 33466.186,
+      "min": 182,
+      "max": 466464
+    },
+    "ns": {
+      "p50": 475.171276138,
+      "p90": 1171.16163631,
+      "p99": 1929.93739032,
+      "p999": 11938.5662981
+    },
+    "histogram_ns": {
+      "buckets_per_octave": 4,
+      "rows": [
+        {
+          "lo_ns": 64,
+          "count": 22
+        },
+        {
+          "lo_ns": 76.1092553602,
+          "count": 28
+        },
+        {
+          "lo_ns": 90.5096679919,
+          "count": 173
+        },
+        {
+          "lo_ns": 107.634741152,
+          "count": 648
+        },
+        {
+          "lo_ns": 128,
+          "count": 984
+        },
+        {
+          "lo_ns": 152.21851072,
+          "count": 3316
+        },
+        {
+          "lo_ns": 181.019335984,
+          "count": 6853
+        },
+        {
+          "lo_ns": 215.269482305,
+          "count": 14059
+        },
+        {
+          "lo_ns": 256,
+          "count": 19212
+        },
+        {
+          "lo_ns": 304.437021441,
+          "count": 21222
+        },
+        {
+          "lo_ns": 362.038671968,
+          "count": 16628
+        },
+        {
+          "lo_ns": 430.53896461,
+          "count": 15829
+        },
+        {
+          "lo_ns": 512,
+          "count": 15594
+        },
+        {
+          "lo_ns": 608.874042881,
+          "count": 14945
+        },
+        {
+          "lo_ns": 724.077343935,
+          "count": 14267
+        },
+        {
+          "lo_ns": 861.07792922,
+          "count": 13174
+        },
+        {
+          "lo_ns": 1024,
+          "count": 11055
+        },
+        {
+          "lo_ns": 1217.74808576,
+          "count": 8087
+        },
+        {
+          "lo_ns": 1448.15468787,
+          "count": 4701
+        },
+        {
+          "lo_ns": 1722.15585844,
+          "count": 1866
+        },
+        {
+          "lo_ns": 2048,
+          "count": 638
+        },
+        {
+          "lo_ns": 2435.49617153,
+          "count": 233
+        },
+        {
+          "lo_ns": 2896.30937574,
+          "count": 114
+        },
+        {
+          "lo_ns": 3444.31171688,
+          "count": 79
+        },
+        {
+          "lo_ns": 4096,
+          "count": 80
+        },
+        {
+          "lo_ns": 4870.99234305,
+          "count": 38
+        },
+        {
+          "lo_ns": 5792.61875148,
+          "count": 11
+        },
+        {
+          "lo_ns": 6888.62343376,
+          "count": 3
+        },
+        {
+          "lo_ns": 8192,
+          "count": 8
+        },
+        {
+          "lo_ns": 9741.9846861,
+          "count": 51
+        },
+        {
+          "lo_ns": 11585.237503,
+          "count": 60
+        },
+        {
+          "lo_ns": 13777.2468675,
+          "count": 61
+        },
+        {
+          "lo_ns": 16384,
+          "count": 37
+        },
+        {
+          "lo_ns": 19483.9693722,
+          "count": 15
+        },
+        {
+          "lo_ns": 23170.4750059,
+          "count": 10
+        },
+        {
+          "lo_ns": 27554.493735,
+          "count": 4
+        },
+        {
+          "lo_ns": 32768,
+          "count": 1
+        },
+        {
+          "lo_ns": 46340.9500118,
+          "count": 1
+        },
+        {
+          "lo_ns": 65536,
+          "count": 1
+        },
+        {
+          "lo_ns": 110217.97494,
+          "count": 1
+        },
+        {
+          "lo_ns": 155871.754978,
+          "count": 1
+        }
+      ]
+    },
+    "per_type": {
+      "note": "raw ns per sampled message of that type; the rdtscp overhead above is NOT subtracted. n is a sample count, not a message count: the stride is 256.",
+      "rows": [
+        {
+          "type": "A",
+          "n": 82127,
+          "p50": 356.378457104,
+          "p90": 812.286032858,
+          "p99": 1472.68135554,
+          "p999": 10768.7010375
+        },
+        {
+          "type": "F",
+          "n": 288,
+          "p50": 356.200089508,
+          "p90": 804.580552705,
+          "p99": 1224.24026557,
+          "p999": 2115.96016696
+        },
+        {
+          "type": "E",
+          "n": 4562,
+          "p50": 411.850779506,
+          "p90": 1216.71672036,
+          "p99": 1975.02515128,
+          "p999": 11193.7888331
+        },
+        {
+          "type": "C",
+          "n": 76,
+          "p50": 278.788552779,
+          "p90": 988.15648266,
+          "p99": 1380.56519419,
+          "p999": 1564.53353285
+        },
+        {
+          "type": "X",
+          "n": 1632,
+          "p50": 488.54884585,
+          "p90": 1081.79947064,
+          "p99": 1774.34376885,
+          "p999": 7590.22079664
+        },
+        {
+          "type": "D",
+          "n": 79355,
+          "p50": 611.087384403,
+          "p90": 1260.70216957,
+          "p99": 1958.8329409,
+          "p999": 12161.8611244
+        },
+        {
+          "type": "U",
+          "n": 15180,
+          "p50": 951.234390258,
+          "p90": 1609.94592283,
+          "p99": 2447.0072148,
+          "p999": 15863.6290841
+        }
+      ]
+    }
+  },
+  "timer": {
+    "name": "rdtscp",
+    "tsc_hz": 2803199744.78,
+    "calibration_ms": 200,
+    "overhead_cycles_median": 69,
+    "overhead_ns_median": 24.6147282684,
+    "overhead_subtracted": false
+  },
+  "overflow": {
+    "applicable": false,
+    "note": "C-base and C-swap have no price window: every level is a std::map entry, so there is no overflow to report (C-fast and winstd share one window, so their overflow figures are the same measurement taken twice)"
+  },
+  "per_symbol_overflow": {
+    "applicable": false,
+    "scope": "timed slice only",
+    "top_symbols": 1000,
+    "rows_written": 0,
+    "rows": []
+  },
+  "memory": {
+    "peak_rss_bytes": 4283060224,
+    "order_slots": 1814541,
+    "orders_live_at_end": 1814071,
+    "index_capacity_before_slice": 4194304,
+    "index_capacity_after_slice": 4194304,
+    "index_slot_bytes": 16,
+    "index_capacity_bytes": 67108864,
+    "rehash_in_slice": false,
+    "map_nodes": 764882,
+    "map_node_bytes_estimate": 48952448,
+    "map_node_bytes_each_estimate": 64,
+    "map_nodes_are": "every price level (std::map, both sides, all symbols)",
+    "index_note": "capacity is array slots for OpenIndex and buckets for std::unordered_map; the std index also holds one node per live order (orders_live_at_end), which index_capacity_bytes does not include",
+    "window_bytes": 0
+  },
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline.",
+    "Nasdaq TotalView-ITCH 5.0 sample data.",
+    "The timed slice covers itch::decode plus book.apply plus one best-bid/offer read of the message's own symbol after every A F E C X D U per message, from an in-RAM copy of the slice: no file or gzip work is inside it. The prefix is replayed untimed first, in this same process.",
+    "One configuration per process (PREREG.md timing hygiene). analysis/bench.py runs the rounds and interleaves the configurations.",
+    "POST-HOC (follow-up pass): the timed region also reads best(locate,'B') and best(locate,'S') of the message's own symbol after every A F E C X D U, folded into a checksum written only under data/processed/. The registered E-P1..E-P4 numbers (r114-r120) were measured WITHOUT this read.",
+    "m3: best() bumps the window arms' own best_queries_/best_scan_words_ counters, so with --bbo those increments are inside C-fast's and winstd's timed loop and bias AGAINST them. They stay because the locked test_book_fast pins them, which makes the measured speedup conservative.",
+    "Written to <out>.tmp and renamed, so this file is whole or absent (rule 5.4)."
+  ],
+  "round": 2,
+  "arm": "latency:bbo:swap",
+  "arm_kind": "bbo",
+  "session_id": "94f93048-50ac-4635-b8d6-38bcd97b13d9",
+  "binary_sha256": "ab3f12e28a62023c9efaeaa8e9b2c3fd72940a4dacf39a8f4be8ed795fc24c30",
+  "run_json": "results/bench_wsl2_bbo_latency_runs/r02_latency_bbo_swap.json"
+}

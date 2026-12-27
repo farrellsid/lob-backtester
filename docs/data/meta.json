@@ -1,0 +1,52 @@
+{
+  "title": "A C++ order book, checked against the SEC",
+  "day": "2019-07-30",
+  "messages": 282229684,
+  "attribution": "Nasdaq TotalView-ITCH 5.0 sample data",
+  "sec_citation": "U.S. Securities and Exchange Commission, Market Structure: Metrics by Individual Security and Exchange, 2019 Q3 (`individual_security_exchange_2019_q3.zip`, `jul19.csv`), https://www.sec.gov/data-research/sec-markets-data/market-structure-data-security-exchange",
+  "nasdaq_status": "pending",
+  "nasdaq_line": "A replay of individual orders is built but kept private until Nasdaq approves publishing it (asked 2026-07-03; reply pending). Everything here is counts only.",
+  "machine_label": "WSL2 laptop, shared with other jobs: development numbers, not the headline",
+  "timing_source": "wsl2",
+  "histogram_source": "wsl2",
+  "wsl2_numbers_shown": true,
+  "sources": [
+    {
+      "name": "midas",
+      "path": "results/midas_reconcile.json"
+    },
+    {
+      "name": "oracle",
+      "path": "results/oracle_report.json"
+    },
+    {
+      "name": "strip",
+      "path": "results/strip/strip_summary.json"
+    },
+    {
+      "name": "bench",
+      "path": "results/bench_wsl2_bbo.json"
+    },
+    {
+      "name": "bench (registered)",
+      "path": "results/bench_wsl2.json"
+    },
+    {
+      "name": "bench (latency)",
+      "path": "results/bench_wsl2_bbo_latency.json"
+    },
+    {
+      "name": "histograms",
+      "path": "results/bench_wsl2_bbo_latency_runs"
+    }
+  ],
+  "generated_files": [
+    "docs/data/hero.json",
+    "docs/data/midas.json",
+    "docs/data/oracle.json",
+    "docs/data/strip.json",
+    "docs/data/latency.json",
+    "docs/data/meta.json",
+    "docs/data/page-data.js"
+  ]
+}

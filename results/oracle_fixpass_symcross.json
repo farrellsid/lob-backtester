@@ -1,0 +1,167 @@
+{
+  "app": "lob_oracle",
+  "file": "data/raw/07302019.NASDAQ_ITCH50.gz",
+  "configs": "base",
+  "gate": "symbol_cross",
+  "symbol_cross_fallback_locates": 0,
+  "limit": null,
+  "audit_every": 1000,
+  "messages": 282229684,
+  "seconds": 754.563,
+  "mmsg_per_s": 0.374031,
+  "coverage": {
+    "continuous_messages": 268229997,
+    "checked_exec": 7631621,
+    "checked_cross": 264139320,
+    "level_audits": 563815,
+    "o4_q_messages": 17700,
+    "o4_checked": 0,
+    "o4_ts_checked": 1829
+  },
+  "checks": {
+    "o1": 18,
+    "o2": 115363,
+    "o3": 1,
+    "o3_crossed": 1,
+    "o3_locked": 0,
+    "o3_messages_while_crossed": 19,
+    "o3_crossed_ns_total": 67822,
+    "o3_crossed_ns_max": 67822,
+    "o4_price_mismatch": 0,
+    "o4_shares_exceed": 0,
+    "o4_symbol_mismatch": 0,
+    "o4_q_without_c": 17700,
+    "o4_c_without_q": 135558,
+    "o4_q_duplicate_match": 0,
+    "o4_ts_price_mismatch": 0,
+    "o4_ts_shares_exceed": 0,
+    "o4_ts_q_without_c": 15871,
+    "o5_unknown_ref": 0,
+    "o5_unknown_ref_after_prefix": 0,
+    "o5_ref_reuse": 0,
+    "o5_over_cancel": 0,
+    "o5_over_cancel_shares": 0,
+    "o5_level_mismatch": 0,
+    "o6_disagreements": 0
+  },
+  "o6": {
+    "enabled": false,
+    "hash_every": 1,
+    "reference": "base",
+    "comparisons": 0,
+    "fast_disagreements": 0,
+    "swap_disagreements": 0,
+    "fast_first_indices": [],
+    "swap_first_indices": []
+  },
+  "fast_window": {
+    "enabled": false,
+    "seeds_path": "",
+    "seeds_loaded": 0,
+    "seeded_symbols": 0,
+    "window_slots": 0,
+    "window_bytes": 0,
+    "overflow_levels_at_end": 0,
+    "level_ops": 0,
+    "overflow_ops": 0,
+    "unseeded_ops": 0,
+    "overflow_share": 0,
+    "overflow_share_seeded_only": 0,
+    "best_disagreements": 0,
+    "best_queries": 0,
+    "best_window_queries": 0,
+    "best_scan_words": 0,
+    "best_scan_words_max": 0,
+    "best_scan_words_mean": 0
+  },
+  "o5_unknown_by_type": {"E": 0, "C": 0, "X": 0, "D": 0, "U": 0, "other": 0},
+  "classes": {
+    "o1": {"e1": 17, "e2": 0, "e3": 0, "e4": 1, "unclassified": 0},
+    "o2": {"e1": 110155, "e2": 0, "e3": 3416, "e4": 0, "unclassified": 1792},
+    "o3": {"e1": 1, "e2": 0, "e3": 0, "e4": 0, "unclassified": 0}
+  },
+  "unclassified_diagnosis": {
+    "comment": "Facts measured for every O1/O2/O3 violation that no frozen class explains. next_match_gap_ns is the gap to the symbol's NEXT match-carrying message (E/C/P/Q) -- the lookahead the e3 detector deliberately does not take -- so 'same_ns' means the violating message sits inside a multi-message match event and is e3's mechanism seen from its first message.",
+    "total": 1792,
+    "by_check": {"o1": 0, "o2": 1792, "o3": 0},
+    "by_type": {"E": 1791, "C": 1, "other": 0},
+    "c_price_equals_resting": 1,
+    "queue_position": {"not_found": 0, "1": 0, "2": 953, "3": 231, "4": 126, "5": 105, "6-10": 234, "11+": 143},
+    "queue_pos_sum": 8954,
+    "level_count_sum": 37616,
+    "next_match_gap_ns": {"same_ns": 947, "lt_1us": 13, "lt_1ms": 475, "ge_1ms": 357, "none": 0},
+    "skipped_front_order": {"ranked_elsewhere_c": 0, "same_price_c": 0, "executed_e": 705, "deleted": 43, "replaced": 0, "still_resting": 0},
+    "skipped_front_watched": 748,
+    "skipped_front_violations": 1792,
+    "trace_path": "data/processed/oracle_diag/trace_fixpass_symcross.csv"
+  },
+  "post_hoc": {
+    "comment": "not a frozen class: unclassified O1/O2/O3 violations within 1 s of the symbol's FIRST H 'T' of the day (the open, not a halt resume)",
+    "open_second": {"o1": 0, "o2": 0, "o3": 0},
+    "open_second_comment": "anchored to a pre-market event, so 0 by construction: every symbol's H messages arrive hours before S 'Q', so this window cannot overlap the continuous gate. Kept as measured; open_cross below is the re-anchored counter.",
+    "open_cross": {"o1": 0, "o2": 52, "o3": 0},
+    "open_cross_comment": "POST-HOC (follow-up pass): unclassified O1/O2/O3 violations within 1 s AFTER the locate's own opening cross (a 'Q' with cross type 'O', zero-share or not). Reported beside open_second, never instead of it."
+  },
+  "by_minute": {
+    "comment": "POST-HOC (follow-up pass): bin k = floor((ts - 09:30:00 ET) / 60 s), k in 0..389. gated_exec counts E/C with a live ref inside the gate this run used; o2_unclassified and o2_e3 are O2 violations by class. outside_gated_exec holds gated executions outside the 390 bins, so the three arrays plus it reconcile against coverage.checked_exec.",
+    "bins": 390,
+    "bin_0_starts_et": "09:30:00",
+    "outside_gated_exec": 0,
+    "gated_exec": [38800, 31045, 34314, 30397, 29601, 35826, 35323, 29693, 28116, 28604, 27781, 25211, 24010, 21629, 21653, 25162, 24467, 23230, 20914, 24219, 27031, 23495, 20541, 20154, 20341, 20798, 21119, 18079, 18342, 19858, 36158, 29795, 26981, 22471, 20902, 22591, 22549, 19637, 21650, 18898, 19822, 21346, 21267, 22449, 21724, 20536, 17383, 17860, 21283, 16903, 16013, 19412, 17081, 18369, 16379, 21950, 17104, 18007, 14731, 16708, 20090, 21743, 23352, 18391, 20566, 19592, 21865, 16946, 16435, 19626, 15973, 17723, 21047, 19584, 17815, 17155, 20869, 14795, 15283, 17045, 20837, 17447, 15363, 17517, 14620, 17972, 12077, 16360, 15634, 15499, 20017, 19175, 19807, 20375, 16163, 17621, 17719, 13649, 15696, 14487, 14770, 14888, 15730, 16087, 16011, 18166, 17449, 13473, 16469, 14971, 16472, 15646, 18557, 17050, 19168, 18769, 16893, 17002, 15087, 15282, 15392, 19579, 22054, 16702, 17558, 17784, 15512, 13210, 16224, 17273, 15942, 13989, 13872, 13544, 13482, 16617, 16965, 19930, 14176, 11986, 16954, 17612, 14803, 17029, 19239, 16258, 17547, 16902, 14228, 12015, 17409, 17412, 17538, 20006, 13992, 12421, 16836, 14275, 16488, 14970, 13318, 12656, 19031, 15410, 13536, 14540, 13620, 14285, 13115, 12668, 17778, 13400, 18491, 13228, 17450, 14008, 11137, 12799, 11659, 11427, 16926, 12797, 15916, 15539, 14341, 14689, 13814, 14378, 12515, 13358, 11238, 12330, 17122, 14465, 11922, 16639, 14589, 14421, 13184, 13946, 17457, 16290, 17228, 11430, 13215, 13315, 15282, 13930, 15288, 12090, 13467, 13161, 12165, 14542, 13634, 15363, 11753, 13820, 16254, 12162, 13283, 14174, 13959, 14204, 13556, 15044, 13942, 11838, 14402, 11457, 12938, 10811, 12138, 11658, 14451, 12928, 11601, 15385, 14773, 14575, 16805, 14656, 12937, 14871, 15954, 14714, 13760, 15682, 14201, 13523, 14169, 14331, 12706, 14965, 15906, 14339, 12346, 12419, 15442, 13176, 14008, 15447, 15456, 14449, 15412, 12712, 13892, 12327, 13427, 14766, 21259, 18040, 19656, 24465, 21179, 23091, 15889, 16493, 15283, 14792, 13414, 14267, 16545, 15522, 16333, 15604, 14446, 18731, 16858, 15887, 17277, 14439, 14815, 15683, 15709, 18510, 16773, 16190, 16356, 14057, 14181, 13131, 14803, 15211, 14004, 17063, 15255, 12932, 17318, 13182, 13353, 12589, 16324, 15389, 13995, 17413, 14007, 12473, 13435, 16484, 15930, 14131, 17457, 12470, 14666, 18309, 15988, 15116, 15505, 14175, 25031, 14734, 15707, 18441, 18775, 14716, 20658, 22399, 18314, 19378, 14894, 17635, 19065, 19672, 17149, 22106, 18924, 29825, 16006, 17225, 19516, 23430, 29764, 18931, 19591, 22419, 17769, 22571, 19565, 24661, 26638, 24006, 30093, 25058, 29261, 34997, 35843, 31834, 37224, 28404, 36344, 28576, 37035, 30704, 31864, 42074, 34540, 31920, 42467, 39125, 48049, 46198, 49944, 44956, 62584, 96241, 71203, 80166, 102931, 197866],
+    "o2_unclassified": [405, 128, 198, 95, 79, 66, 26, 36, 17, 38, 8, 9, 6, 8, 8, 7, 9, 17, 17, 5, 5, 22, 3, 4, 3, 1, 39, 10, 10, 8, 9, 6, 5, 15, 1, 1, 0, 3, 6, 1, 2, 2, 2, 3, 1, 5, 1, 2, 1, 3, 0, 9, 0, 5, 4, 3, 1, 3, 0, 0, 4, 0, 2, 1, 1, 0, 0, 1, 0, 1, 5, 2, 2, 0, 1, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 3, 0, 0, 4, 2, 5, 13, 4, 10, 0, 1, 2, 0, 0, 0, 2, 4, 3, 1, 0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 2, 1, 2, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 3, 1, 0, 1, 1, 1, 3, 2, 2, 1, 2, 1, 2, 1, 1, 1, 0, 3, 0, 2, 3, 0, 14, 0, 4, 18, 0, 2, 0, 0, 10, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 3, 0, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 4, 1, 2, 0, 1, 0, 3, 0, 0, 0, 1, 0, 2, 2, 0, 0, 0, 3, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 4, 4, 0, 0, 0, 1, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 1, 2, 0, 0, 0, 2, 15, 9, 6, 0, 16, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 4, 2, 1, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 10, 0, 1, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 2, 3, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 2, 2, 0, 1, 0, 0, 2, 1, 3, 7, 7, 2, 1, 0, 2, 0, 0, 4, 1, 0, 0, 0, 0, 0, 4, 1, 1, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4, 0, 1, 0, 0, 0, 2, 0, 2, 1, 0, 0, 0, 5],
+    "o2_e3": [928, 193, 257, 239, 85, 66, 56, 91, 36, 59, 57, 25, 4, 7, 15, 4, 11, 21, 13, 9, 76, 23, 0, 9, 1, 0, 4, 3, 22, 7, 12, 47, 14, 33, 1, 0, 2, 64, 40, 0, 18, 0, 1, 3, 3, 12, 0, 0, 9, 0, 0, 10, 0, 4, 6, 0, 2, 2, 0, 1, 1, 0, 1, 0, 2, 0, 0, 0, 0, 1, 9, 0, 0, 0, 5, 7, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 32, 9, 47, 1, 0, 4, 0, 0, 0, 1, 5, 48, 2, 0, 8, 0, 2, 0, 7, 0, 5, 3, 0, 4, 0, 18, 0, 0, 0, 0, 0, 11, 0, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 16, 0, 0, 0, 0, 1, 0, 6, 12, 0, 0, 1, 0, 1, 0, 4, 0, 0, 31, 0, 4, 72, 0, 22, 0, 1, 1, 0, 0, 0, 4, 0, 0, 1, 0, 0, 5, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 4, 0, 21, 1, 0, 0, 0, 0, 3, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 25, 16, 6, 0, 0, 10, 1, 15, 14, 0, 1, 0, 1, 0, 0, 0, 1, 119, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2, 1, 18, 0, 0, 4, 0, 2, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 11, 1, 2, 3, 5, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 13, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+  },
+  "post_hoc_fixpass": {
+    "comment": "POST-HOC (follow-up pass). o2_e_only re-counts O2 over 'E' executions alone, because the e1 detector needs an execution price and only a 'C' carries one, so e1 explains most registered O2 violations by definition (finding M2). uborn reports where the orders involved came from: bit 0 of the order record says the order was created by a 'U' replace (finding M5). Nothing here changes a registered count.",
+    "o2_e_only": {
+      "checked": 7500247,
+      "violations": 5207,
+      "rate": 0.000694244,
+      "classes": {"e1": 0, "e2": 0, "e3": 3416, "e4": 0, "unclassified": 1791},
+      "e1_note": "e1 cannot fire on an 'E': its detector is a 'C' whose execution price differs from the resting order's display price, and an 'E' carries no price. The 0 above is by construction, and the O2 test is not defined for a price-to-comply 'C'."
+    },
+    "uborn": {
+      "checked_exec": 426666,
+      "checked_exec_denom": 7631621,
+      "unclassified_exec": 1,
+      "unclassified_exec_denom": 1792,
+      "skipped_front": 1,
+      "skipped_front_denom": 1792,
+      "base_rate": 0.0559077,
+      "unclassified_rate": 0.000558036,
+      "skipped_front_rate": 0.000558036,
+      "denominator_note": "checked_exec_denom is every gated execution with a live ref; unclassified_exec_denom is the unclassified O2 count from classes.o2 above; skipped_front_denom counts the unclassified O2 violations that had a front order to look at."
+    }
+  },
+  "profile_check": {
+    "path": "data/raw/profile_07302019.json",
+    "compared": true,
+    "skip_reason": "",
+    "mismatched_types": []
+  },
+  "counts_per_type": {"A": 124164371, "C": 135573, "D": 119999061, "E": 7582422, "F": 1296379, "H": 8869, "I": 3723793, "J": 2, "L": 210706, "P": 1461010, "Q": 17700, "R": 8849, "S": 6, "U": 21253951, "V": 1, "X": 2358032, "Y": 8959},
+  "o4_by_cross_type": {
+    "C": {"q": 8849, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 8849, "symbol_mismatch": 0, "ts_checked": 1233, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 7616},
+    "H": {"q": 2, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 2, "symbol_mismatch": 0, "ts_checked": 0, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 2},
+    "O": {"q": 8849, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 8849, "symbol_mismatch": 0, "ts_checked": 596, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 8253}
+  },
+  "violation_index_sample": {
+    "o1/e1": [99582244, 99582245, 99582246, 99582247, 99582248, 99582249, 99582250, 99582251, 99582252, 99582253, 99582254, 99582255, 99582256, 99582257, 99582258, 99582259, 99582260],
+    "o1/e4": [99582262],
+    "o2/e1": [10636394, 10636395, 10683482, 10726092, 10732969, 10732970, 10733057, 10742128, 10749423, 10749808, 10763123, 10839065, 10839066, 10839614, 10840054, 10840246, 10894305, 10978603, 11032367, 11033068, 11047206, 11084576, 11089838, 11102754, 11121327, 11144166, 11214378, 11217205, 11217316, 11219645, 11219659, 11219674, 11255126, 11274765, 11323243, 11335677, 11345268, 11355886, 11362678, 11370359, 11370360, 11370398, 11381630, 11404964, 11404988, 11411379, 11425275, 11425276, 11425277, 11429148],
+    "o2/e3": [10457492, 10457493, 10458209, 10458210, 10582743, 10582744, 10582745, 10582746, 10587754, 10587755, 10587756, 10724451, 10724452, 10725552, 10725553, 10725554, 10743977, 10743978, 10743979, 10743980, 10743981, 10743982, 10743983, 10743984, 10750199, 10974364, 10974365, 10974366, 10976742, 10977869, 10977870, 10977871, 10977872, 10994126, 10994127, 11011595, 11011596, 11011597, 11011598, 11011599, 11011600, 11011601, 11011664, 11011665, 11011666, 11011667, 11011668, 11011670, 11011671, 11011672],
+    "o2/unclassified": [10458208, 10526524, 10582742, 10615307, 10615364, 10618245, 10675098, 10694773, 10698955, 10711071, 10712913, 10713826, 10715306, 10716548, 10721666, 10723274, 10723659, 10724450, 10725551, 10742805, 10743976, 10803225, 10874020, 10917929, 10918354, 10920425, 10923713, 10961468, 10973596, 10974363, 10974817, 10975006, 10975094, 10975245, 10975663, 10975713, 10976051, 10976293, 10976411, 10976603, 10977868, 10978129, 10994125, 10998637, 11004494, 11011104, 11011594, 11011663, 11011742, 11035667],
+    "o3/e1": [99582244]
+  },
+  "notes": [
+    "O1/O2/O3 are gated to continuous trading (after S 'Q', before S 'M', locate state 'T'); O4 and O5 are not.",
+    "O3 counts episodes: one per transition into a crossed or locked displayed book, with the messages and event-time nanoseconds spent crossed reported alongside.",
+    "O4 is weak by construction: the feed carries no cross tag on an execution. The primary join is 'a C whose match number is a Q's match number'; measured on the first 40M messages of this day it joins nothing at all, so a second, weaker join on (symbol, timestamp) is reported under the o4_ts_* keys. Neither is merged into the other.",
+    "O6 compares the TOUCHED locate's state hash after every message that can change the displayed book, against C-base as the reference. All configurations are driven through the same Oracle, so they see an identical call sequence; only the level container and the order index differ.",
+    "fast_window reports PREREG.md's 'overflow rate and memory per configuration': level_ops counts every touch of a level aggregate (add/execute/cancel/delete = 1, replace = 2) and overflow_ops is the subset with no window slot.",
+    "Violation samples are message indices, never contents (PREREG.md publishing).",
+    "POST-HOC (follow-up pass): --gate symbol_cross narrows the gate to messages at or after each locate's own opening cross ('Q', cross type 'O'); a locate with no such cross by 10:00:00 ET falls back to the registered market gate and is counted in symbol_cross_fallback_locates. It never opens a symbol the registered gate keeps shut, it is reported as its own run, and the registered verdicts stay as measured under --gate market.",
+    "POST-HOC (follow-up pass): post_hoc_fixpass holds O2 counted over 'E' executions alone (finding M2) and the 'born from a U replace' share of the orders involved (finding M5). Both sit beside the registered O2 count and its class split, never in place of them.",
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline."
+  ]
+}

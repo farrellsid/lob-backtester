@@ -1,0 +1,114 @@
+{
+  "app": "lob_oracle",
+  "file": "data/raw/07302019.NASDAQ_ITCH50.gz",
+  "configs": "base,fast,swap",
+  "limit": null,
+  "audit_every": 1000,
+  "messages": 282229684,
+  "seconds": 15723.6,
+  "mmsg_per_s": 0.0179494,
+  "coverage": {
+    "continuous_messages": 268386585,
+    "checked_exec": 7633563,
+    "checked_cross": 264290135,
+    "level_audits": 563815,
+    "o4_q_messages": 17700,
+    "o4_checked": 0,
+    "o4_ts_checked": 1829
+  },
+  "checks": {
+    "o1": 18,
+    "o2": 115371,
+    "o3": 1,
+    "o3_crossed": 1,
+    "o3_locked": 0,
+    "o3_messages_while_crossed": 19,
+    "o3_crossed_ns_total": 67822,
+    "o3_crossed_ns_max": 67822,
+    "o4_price_mismatch": 0,
+    "o4_shares_exceed": 0,
+    "o4_symbol_mismatch": 0,
+    "o4_q_without_c": 17700,
+    "o4_c_without_q": 135558,
+    "o4_q_duplicate_match": 0,
+    "o4_ts_price_mismatch": 0,
+    "o4_ts_shares_exceed": 0,
+    "o4_ts_q_without_c": 15871,
+    "o5_unknown_ref": 0,
+    "o5_unknown_ref_after_prefix": 0,
+    "o5_ref_reuse": 0,
+    "o5_over_cancel": 0,
+    "o5_over_cancel_shares": 0,
+    "o5_level_mismatch": 0,
+    "o6_disagreements": 0
+  },
+  "o6": {
+    "enabled": true,
+    "hash_every": 1,
+    "reference": "base",
+    "comparisons": 553579578,
+    "fast_disagreements": 0,
+    "swap_disagreements": 0,
+    "fast_first_indices": [],
+    "swap_first_indices": []
+  },
+  "fast_window": {
+    "enabled": true,
+    "seeds_path": "data/processed/split/window_seeds.csv",
+    "seeds_loaded": 8831,
+    "seeded_symbols": 8831,
+    "window_slots": 15095146,
+    "window_bytes": 364389296,
+    "overflow_levels_at_end": 0,
+    "level_ops": 298043740,
+    "overflow_ops": 7765980,
+    "unseeded_ops": 40,
+    "overflow_share": 0.0260565,
+    "overflow_share_seeded_only": 0.0260564,
+    "best_disagreements": 0,
+    "best_queries": 553579578,
+    "best_window_queries": 553579498,
+    "best_scan_words": 1122197288,
+    "best_scan_words_max": 4,
+    "best_scan_words_mean": 2.02717
+  },
+  "o5_unknown_by_type": {"E": 0, "C": 0, "X": 0, "D": 0, "U": 0, "other": 0},
+  "classes": {
+    "o1": {"e1": 17, "e2": 0, "e3": 0, "e4": 1, "unclassified": 0},
+    "o2": {"e1": 110163, "e2": 0, "e3": 3416, "e4": 0, "unclassified": 1792},
+    "o3": {"e1": 1, "e2": 0, "e3": 0, "e4": 0, "unclassified": 0}
+  },
+  "post_hoc": {
+    "comment": "not a frozen class: unclassified O1/O2/O3 violations within 1 s of the symbol's FIRST H 'T' of the day (the open, not a halt resume)",
+    "open_second": {"o1": 0, "o2": 0, "o3": 0}
+  },
+  "profile_check": {
+    "path": "data/raw/profile_07302019.json",
+    "compared": true,
+    "skip_reason": "",
+    "mismatched_types": []
+  },
+  "counts_per_type": {"A": 124164371, "C": 135573, "D": 119999061, "E": 7582422, "F": 1296379, "H": 8869, "I": 3723793, "J": 2, "L": 210706, "P": 1461010, "Q": 17700, "R": 8849, "S": 6, "U": 21253951, "V": 1, "X": 2358032, "Y": 8959},
+  "o4_by_cross_type": {
+    "C": {"q": 8849, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 8849, "symbol_mismatch": 0, "ts_checked": 1233, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 7616},
+    "H": {"q": 2, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 2, "symbol_mismatch": 0, "ts_checked": 0, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 2},
+    "O": {"q": 8849, "checked": 0, "price_mismatch": 0, "shares_exceed": 0, "q_without_c": 8849, "symbol_mismatch": 0, "ts_checked": 596, "ts_price_mismatch": 0, "ts_shares_exceed": 0, "ts_q_without_c": 8253}
+  },
+  "violation_index_sample": {
+    "o1/e1": [99582244, 99582245, 99582246, 99582247, 99582248, 99582249, 99582250, 99582251, 99582252, 99582253, 99582254, 99582255, 99582256, 99582257, 99582258, 99582259, 99582260],
+    "o1/e4": [99582262],
+    "o2/e1": [10413339, 10434742, 10463464, 10488248, 10503516, 10562235, 10636394, 10636395, 10683482, 10726092, 10732969, 10732970, 10733057, 10742128, 10749423, 10749808, 10763123, 10819110, 10839065, 10839066, 10839614, 10840054, 10840246, 10851006, 10894305, 10978603, 11032367, 11033068, 11047206, 11084576, 11089838, 11102754, 11121327, 11144166, 11214378, 11217205, 11217316, 11219645, 11219659, 11219674, 11255126, 11274765, 11323243, 11335677, 11345268, 11355886, 11362678, 11370359, 11370360, 11370398],
+    "o2/e3": [10457492, 10457493, 10458209, 10458210, 10582743, 10582744, 10582745, 10582746, 10587754, 10587755, 10587756, 10724451, 10724452, 10725552, 10725553, 10725554, 10743977, 10743978, 10743979, 10743980, 10743981, 10743982, 10743983, 10743984, 10750199, 10974364, 10974365, 10974366, 10976742, 10977869, 10977870, 10977871, 10977872, 10994126, 10994127, 11011595, 11011596, 11011597, 11011598, 11011599, 11011600, 11011601, 11011664, 11011665, 11011666, 11011667, 11011668, 11011670, 11011671, 11011672],
+    "o2/unclassified": [10458208, 10526524, 10582742, 10615307, 10615364, 10618245, 10675098, 10694773, 10698955, 10711071, 10712913, 10713826, 10715306, 10716548, 10721666, 10723274, 10723659, 10724450, 10725551, 10742805, 10743976, 10803225, 10874020, 10917929, 10918354, 10920425, 10923713, 10961468, 10973596, 10974363, 10974817, 10975006, 10975094, 10975245, 10975663, 10975713, 10976051, 10976293, 10976411, 10976603, 10977868, 10978129, 10994125, 10998637, 11004494, 11011104, 11011594, 11011663, 11011742, 11035667],
+    "o3/e1": [99582244]
+  },
+  "notes": [
+    "O1/O2/O3 are gated to continuous trading (after S 'Q', before S 'M', locate state 'T'); O4 and O5 are not.",
+    "O3 counts episodes: one per transition into a crossed or locked displayed book, with the messages and event-time nanoseconds spent crossed reported alongside.",
+    "O4 is weak by construction: the feed carries no cross tag on an execution. The primary join is 'a C whose match number is a Q's match number'; measured on the first 40M messages of this day it joins nothing at all, so a second, weaker join on (symbol, timestamp) is reported under the o4_ts_* keys. Neither is merged into the other.",
+    "O6 compares the TOUCHED locate's state hash after every message that can change the displayed book, against C-base as the reference. All configurations are driven through the same Oracle, so they see an identical call sequence; only the level container and the order index differ.",
+    "fast_window reports PREREG.md's 'overflow rate and memory per configuration': level_ops counts every touch of a level aggregate (add/execute/cancel/delete = 1, replace = 2) and overflow_ops is the subset with no window slot.",
+    "Violation samples are message indices, never contents (PREREG.md publishing).",
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline."
+  ]
+}

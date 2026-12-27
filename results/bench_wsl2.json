@@ -1,0 +1,905 @@
+{
+  "app": "analysis.bench",
+  "rounds": 10,
+  "limit": null,
+  "seed": 20260723,
+  "bootstrap_reps": 10000,
+  "configs": [
+    "base",
+    "fast",
+    "swap"
+  ],
+  "modes": [
+    "throughput",
+    "latency"
+  ],
+  "inputs": {
+    "prefix": "data/processed/split/prefix.itch",
+    "slice": "data/processed/split/slice.itch",
+    "seeds": "data/processed/split/window_seeds.csv",
+    "profile": "data/raw/profile_07302019.json"
+  },
+  "thick_names": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "URTY",
+    "TQQQ",
+    "AAPL",
+    "MSFT",
+    "MU",
+    "QLD",
+    "AMD",
+    "EWZ",
+    "TZA",
+    "DIA",
+    "PFE",
+    "SQQQ"
+  ],
+  "context": {
+    "timer": {
+      "name": "rdtscp",
+      "tsc_hz": {
+        "min": 2803195031.59,
+        "max": 2803199875.61
+      },
+      "overhead_cycles_median": {
+        "min": 69.0,
+        "max": 146.0,
+        "per_run": [
+          71.0,
+          75.0,
+          69.0,
+          69.0,
+          69.0,
+          73.0,
+          69.0,
+          71.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          85.0,
+          69.0,
+          71.0,
+          69.0,
+          69.0,
+          69.0,
+          85.0,
+          69.0,
+          71.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          77.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          75.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          73.0,
+          73.0,
+          69.0,
+          69.0,
+          71.0,
+          69.0,
+          112.0,
+          69.0,
+          113.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          146.0,
+          69.0,
+          69.0,
+          69.0,
+          69.0,
+          71.0
+        ]
+      },
+      "overhead_ns_median": {
+        "min": 24.614727119658212,
+        "max": 52.083425646337325
+      },
+      "overhead_subtracted": false
+    },
+    "peak_rss_bytes": {
+      "base": 4282535936,
+      "fast": 4282658816,
+      "swap": 4282490880
+    },
+    "window_bytes": {
+      "base": 0,
+      "fast": 364389296,
+      "swap": 0
+    },
+    "overflow_slice_share": {
+      "fast": 0.00815766250475
+    },
+    "decode_only_share_of_timed_slice": {
+      "base": 0.0376941635962,
+      "fast": 0.0971099650782,
+      "swap": 0.0465657043854
+    },
+    "messages": {
+      "prefix": 44012462,
+      "slice": 47132338
+    }
+  },
+  "summary": {
+    "rounds": 10,
+    "throughput_ns_per_msg": {
+      "base": {
+        "n": 10,
+        "mean": 727.4819519987,
+        "lo": 714.3839380797599,
+        "hi": 742.7189141427726,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "fast": {
+        "n": 10,
+        "mean": 281.319102931,
+        "lo": 270.88550882746256,
+        "hi": 294.2371933708775,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "swap": {
+        "n": 10,
+        "mean": 584.047421543,
+        "lo": 578.0384397265175,
+        "hi": 590.0659415580751,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "latency_p50_ns": {
+      "swap": {
+        "n": 10,
+        "mean": 517.7298622811,
+        "lo": 509.1682190328826,
+        "hi": 527.1833580289974,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "base": {
+        "n": 10,
+        "mean": 731.1288839882,
+        "lo": 724.3865790131149,
+        "hi": 738.6916644042874,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "fast": {
+        "n": 10,
+        "mean": 336.3299978062,
+        "lo": 329.9444545509875,
+        "hi": 342.39449727858,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "latency_p99_ns": {
+      "swap": {
+        "n": 10,
+        "mean": 2196.279784437,
+        "lo": 2117.68706261625,
+        "hi": 2292.573633046925,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "base": {
+        "n": 10,
+        "mean": 2702.198486775,
+        "lo": 2618.861598942975,
+        "hi": 2807.5954967739003,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "fast": {
+        "n": 10,
+        "mean": 1191.265654516,
+        "lo": 1148.392370809525,
+        "hi": 1244.4258513777254,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "paired_ratio_per_round": {
+      "base_over_fast": {
+        "per_round": [
+          2.1723731419244183,
+          2.5013860126033425,
+          2.8465705818268496,
+          2.7796342310291897,
+          2.7444361263062165,
+          2.452385682990169,
+          2.753843022295069,
+          2.7025782833323904,
+          2.4797987783117015,
+          2.547421509320235
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 2.598042736993958,
+          "lo": 2.472834958780211,
+          "hi": 2.713026428892179,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "base_over_swap": {
+        "per_round": [
+          1.26859714132999,
+          1.2360725109957382,
+          1.2922556024919625,
+          1.2572630826554136,
+          1.2509168038557221,
+          1.167422539344743,
+          1.260852490486235,
+          1.2989337523152358,
+          1.2015395706410765,
+          1.2235256310184406
+        ],
+        "ci": {
+          "n": 10,
+          "mean": 1.2457379125134558,
+          "lo": 1.2210552058440431,
+          "hi": 1.2685109838595368,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      }
+    },
+    "ep2": {
+      "share_definition": "(base - swap) / (base - fast), ns per message, per round",
+      "per_round": [
+        0.39232521549023985,
+        0.3181924148883668,
+        0.34863458374751194,
+        0.3196010566048068,
+        0.31557266380396964,
+        0.24215456669681473,
+        0.3248472301990997,
+        0.36530796772203655,
+        0.2810839371972683,
+        0.3007505568760928
+      ],
+      "rounds_usable": 10,
+      "rounds_total": 10,
+      "index_share": {
+        "n": 10,
+        "mean": 0.3208470193226207,
+        "lo": 0.2959460010579509,
+        "hi": 0.3454851531092678,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "level_container_share": 0.6791529806773793,
+      "index_floor": 0.5,
+      "level_ceiling": 0.15
+    },
+    "ep3": {
+      "configs": [
+        "base",
+        "fast",
+        "swap"
+      ],
+      "throughput_ranking": [
+        "fast",
+        "swap",
+        "base"
+      ],
+      "latency_ranking": [
+        "fast",
+        "swap",
+        "base"
+      ],
+      "agree": true,
+      "kendall_tau": 1.0
+    },
+    "ep4": {
+      "threshold": 0.01,
+      "names": [
+        {
+          "symbol": "SPY",
+          "level_ops": 426296,
+          "overflow_ops": 3,
+          "overflow_share": 7.037363709722822e-06,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "QQQ",
+          "level_ops": 351213,
+          "overflow_ops": 7,
+          "overflow_share": 1.9930925108125268e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "IWM",
+          "level_ops": 321147,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "URTY",
+          "level_ops": 294738,
+          "overflow_ops": 6,
+          "overflow_share": 2.0357062882967244e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "TQQQ",
+          "level_ops": 274430,
+          "overflow_ops": 17,
+          "overflow_share": 6.194658018438218e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "AAPL",
+          "level_ops": 248610,
+          "overflow_ops": 188,
+          "overflow_share": 0.0007562044970033386,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "MSFT",
+          "level_ops": 236536,
+          "overflow_ops": 91,
+          "overflow_share": 0.00038471945073899956,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "MU",
+          "level_ops": 226115,
+          "overflow_ops": 44,
+          "overflow_share": 0.0001945912478163766,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "QLD",
+          "level_ops": 120981,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "AMD",
+          "level_ops": 167216,
+          "overflow_ops": 130,
+          "overflow_share": 0.0007774375657831786,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "EWZ",
+          "level_ops": 177981,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "TZA",
+          "level_ops": 180024,
+          "overflow_ops": 50,
+          "overflow_share": 0.000277740745678354,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "DIA",
+          "level_ops": 180197,
+          "overflow_ops": 0,
+          "overflow_share": 0.0,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "PFE",
+          "level_ops": 193924,
+          "overflow_ops": 11,
+          "overflow_share": 5.6723252408159897e-05,
+          "seeded": true,
+          "under_threshold": true
+        },
+        {
+          "symbol": "SQQQ",
+          "level_ops": 162346,
+          "overflow_ops": 42,
+          "overflow_share": 0.0002587067128232294,
+          "seeded": true,
+          "under_threshold": true
+        }
+      ],
+      "missing": [],
+      "names_checked": 15,
+      "names_under_threshold": 15,
+      "worst_overflow_share": 0.0007774375657831786,
+      "per_symbol_rows_agree_across_runs": true
+    },
+    "predictions": {
+      "E-P1": {
+        "outcome": "held",
+        "note": "C-fast is faster than C-base on the mean; the paired-ratio interval excludes 1.0"
+      },
+      "E-P2": {
+        "outcome": "failed",
+        "note": "index share >= 50% and level-container share < 15%; the level share is the residual 1 - index share, so it carries any interaction between the two changes"
+      },
+      "E-P3": {
+        "outcome": "held",
+        "note": "both rankings are reported whatever the outcome (PREREG.md E-P3)"
+      },
+      "E-P4": {
+        "outcome": "held",
+        "note": "overflow share is over the timed slice only, not the prefix that built the book"
+      }
+    }
+  },
+  "runs": [
+    {
+      "round": 0,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 718.488550557,
+      "json": "results/bench_wsl2_runs/r00_throughput_base.json"
+    },
+    {
+      "round": 0,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 330.739013796,
+      "json": "results/bench_wsl2_runs/r00_throughput_fast.json"
+    },
+    {
+      "round": 0,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 566.364629991,
+      "json": "results/bench_wsl2_runs/r00_throughput_swap.json"
+    },
+    {
+      "round": 0,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 549.569395794,
+      "json": "results/bench_wsl2_runs/r00_latency_swap.json"
+    },
+    {
+      "round": 0,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 811.718551072,
+      "json": "results/bench_wsl2_runs/r00_latency_base.json"
+    },
+    {
+      "round": 0,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 292.121918904,
+      "json": "results/bench_wsl2_runs/r00_latency_fast.json"
+    },
+    {
+      "round": 1,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 284.702559016,
+      "json": "results/bench_wsl2_runs/r01_throughput_fast.json"
+    },
+    {
+      "round": 1,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 712.150998875,
+      "json": "results/bench_wsl2_runs/r01_throughput_base.json"
+    },
+    {
+      "round": 1,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 576.140147556,
+      "json": "results/bench_wsl2_runs/r01_throughput_swap.json"
+    },
+    {
+      "round": 1,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 619.379712927,
+      "json": "results/bench_wsl2_runs/r01_latency_swap.json"
+    },
+    {
+      "round": 1,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 737.95722979,
+      "json": "results/bench_wsl2_runs/r01_latency_base.json"
+    },
+    {
+      "round": 1,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 292.273018941,
+      "json": "results/bench_wsl2_runs/r01_latency_fast.json"
+    },
+    {
+      "round": 2,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 577.509348953,
+      "json": "results/bench_wsl2_runs/r02_throughput_swap.json"
+    },
+    {
+      "round": 2,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 262.17150435,
+      "json": "results/bench_wsl2_runs/r02_throughput_fast.json"
+    },
+    {
+      "round": 2,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 746.289691676,
+      "json": "results/bench_wsl2_runs/r02_throughput_base.json"
+    },
+    {
+      "round": 2,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 294.652841601,
+      "json": "results/bench_wsl2_runs/r02_latency_fast.json"
+    },
+    {
+      "round": 2,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 725.176925108,
+      "json": "results/bench_wsl2_runs/r02_latency_base.json"
+    },
+    {
+      "round": 2,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 557.474427791,
+      "json": "results/bench_wsl2_runs/r02_latency_swap.json"
+    },
+    {
+      "round": 3,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 584.1606584,
+      "json": "results/bench_wsl2_runs/r03_throughput_swap.json"
+    },
+    {
+      "round": 3,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 264.223120419,
+      "json": "results/bench_wsl2_runs/r03_throughput_fast.json"
+    },
+    {
+      "round": 3,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 734.443630146,
+      "json": "results/bench_wsl2_runs/r03_throughput_base.json"
+    },
+    {
+      "round": 3,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 735.136211936,
+      "json": "results/bench_wsl2_runs/r03_latency_base.json"
+    },
+    {
+      "round": 3,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 267.642916101,
+      "json": "results/bench_wsl2_runs/r03_latency_fast.json"
+    },
+    {
+      "round": 3,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 547.339035229,
+      "json": "results/bench_wsl2_runs/r03_latency_swap.json"
+    },
+    {
+      "round": 4,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 733.566340545,
+      "json": "results/bench_wsl2_runs/r04_throughput_base.json"
+    },
+    {
+      "round": 4,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 586.422964568,
+      "json": "results/bench_wsl2_runs/r04_throughput_swap.json"
+    },
+    {
+      "round": 4,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 267.292189282,
+      "json": "results/bench_wsl2_runs/r04_throughput_fast.json"
+    },
+    {
+      "round": 4,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 731.376240852,
+      "json": "results/bench_wsl2_runs/r04_latency_base.json"
+    },
+    {
+      "round": 4,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 276.856454373,
+      "json": "results/bench_wsl2_runs/r04_latency_fast.json"
+    },
+    {
+      "round": 4,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 571.072569496,
+      "json": "results/bench_wsl2_runs/r04_latency_swap.json"
+    },
+    {
+      "round": 5,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 592.130506872,
+      "json": "results/bench_wsl2_runs/r05_throughput_swap.json"
+    },
+    {
+      "round": 5,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 281.875116443,
+      "json": "results/bench_wsl2_runs/r05_throughput_fast.json"
+    },
+    {
+      "round": 5,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 691.266499956,
+      "json": "results/bench_wsl2_runs/r05_throughput_base.json"
+    },
+    {
+      "round": 5,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 568.142299264,
+      "json": "results/bench_wsl2_runs/r05_latency_swap.json"
+    },
+    {
+      "round": 5,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 724.33216502,
+      "json": "results/bench_wsl2_runs/r05_latency_base.json"
+    },
+    {
+      "round": 5,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 287.926824508,
+      "json": "results/bench_wsl2_runs/r05_latency_fast.json"
+    },
+    {
+      "round": 6,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 264.110563983,
+      "json": "results/bench_wsl2_runs/r06_throughput_fast.json"
+    },
+    {
+      "round": 6,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 727.319033739,
+      "json": "results/bench_wsl2_runs/r06_throughput_base.json"
+    },
+    {
+      "round": 6,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 576.847045334,
+      "json": "results/bench_wsl2_runs/r06_throughput_swap.json"
+    },
+    {
+      "round": 6,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 736.272234575,
+      "json": "results/bench_wsl2_runs/r06_latency_base.json"
+    },
+    {
+      "round": 6,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 302.228269729,
+      "json": "results/bench_wsl2_runs/r06_latency_fast.json"
+    },
+    {
+      "round": 6,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 592.093636984,
+      "json": "results/bench_wsl2_runs/r06_latency_swap.json"
+    },
+    {
+      "round": 7,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 289.264480684,
+      "json": "results/bench_wsl2_runs/r07_throughput_fast.json"
+    },
+    {
+      "round": 7,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 781.759903636,
+      "json": "results/bench_wsl2_runs/r07_throughput_base.json"
+    },
+    {
+      "round": 7,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 601.847401565,
+      "json": "results/bench_wsl2_runs/r07_throughput_swap.json"
+    },
+    {
+      "round": 7,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 722.779966612,
+      "json": "results/bench_wsl2_runs/r07_latency_base.json"
+    },
+    {
+      "round": 7,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 290.197616571,
+      "json": "results/bench_wsl2_runs/r07_latency_fast.json"
+    },
+    {
+      "round": 7,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 578.277757704,
+      "json": "results/bench_wsl2_runs/r07_latency_swap.json"
+    },
+    {
+      "round": 8,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 594.234454718,
+      "json": "results/bench_wsl2_runs/r08_throughput_swap.json"
+    },
+    {
+      "round": 8,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 287.925059818,
+      "json": "results/bench_wsl2_runs/r08_throughput_fast.json"
+    },
+    {
+      "round": 8,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 713.996211582,
+      "json": "results/bench_wsl2_runs/r08_throughput_base.json"
+    },
+    {
+      "round": 8,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 780.182707041,
+      "json": "results/bench_wsl2_runs/r08_latency_base.json"
+    },
+    {
+      "round": 8,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 288.03920529,
+      "json": "results/bench_wsl2_runs/r08_latency_fast.json"
+    },
+    {
+      "round": 8,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 558.022762058,
+      "json": "results/bench_wsl2_runs/r08_latency_swap.json"
+    },
+    {
+      "round": 9,
+      "config": "swap",
+      "mode": "throughput",
+      "ns_per_msg": 584.817057473,
+      "json": "results/bench_wsl2_runs/r09_throughput_swap.json"
+    },
+    {
+      "round": 9,
+      "config": "fast",
+      "mode": "throughput",
+      "ns_per_msg": 280.887421519,
+      "json": "results/bench_wsl2_runs/r09_throughput_fast.json"
+    },
+    {
+      "round": 9,
+      "config": "base",
+      "mode": "throughput",
+      "ns_per_msg": 715.538659275,
+      "json": "results/bench_wsl2_runs/r09_throughput_base.json"
+    },
+    {
+      "round": 9,
+      "config": "swap",
+      "mode": "latency",
+      "ns_per_msg": 630.311996086,
+      "json": "results/bench_wsl2_runs/r09_latency_swap.json"
+    },
+    {
+      "round": 9,
+      "config": "fast",
+      "mode": "latency",
+      "ns_per_msg": 315.4577084,
+      "json": "results/bench_wsl2_runs/r09_latency_fast.json"
+    },
+    {
+      "round": 9,
+      "config": "base",
+      "mode": "latency",
+      "ns_per_msg": 754.51286675,
+      "json": "results/bench_wsl2_runs/r09_latency_base.json"
+    }
+  ],
+  "notes": [
+    "WSL2 laptop, shared with other jobs: development numbers, not the headline",
+    "Nasdaq TotalView-ITCH 5.0 sample data",
+    "One configuration per process; configurations interleaved in a seeded random order per round (PREREG.md timing hygiene).",
+    "The timed slice covers itch::decode plus book.apply per message from an in-RAM copy of the 10:00-11:00 ET slice, after an untimed replay of the prefix in the same process. Decode is a constant shared by all three arms and cancels out of E-P2's ratio of differences; its measured share is in context.decode_only_share_of_timed_slice.",
+    "Latency percentiles are raw: the measured rdtscp overhead is published beside them and never subtracted.",
+    "perf stat cycles/msg is not available in WSL2; the headline run is Narval's."
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "app": "analysis.bench",
+  "note": "POST-HOC (follow-up pass); progress file, not a result",
+  "session_id": "94f93048-50ac-4635-b8d6-38bcd97b13d9",
+  "rounds_complete": 3,
+  "rounds_planned": 3,
+  "rounds_reused": 0,
+  "arms": [
+    "latency:bbo:base",
+    "latency:bbo:fast",
+    "latency:bbo:swap"
+  ],
+  "fixpass": {
+    "note": "POST-HOC (follow-up pass)",
+    "rounds": 3,
+    "rounds_reused": 0,
+    "sessions": 1,
+    "arms": [
+      "latency:bbo:base",
+      "latency:bbo:fast",
+      "latency:bbo:swap"
+    ],
+    "ns_per_msg": {
+      "latency:bbo:base": {
+        "n": 3,
+        "mean": 649.5262496633333,
+        "lo": 639.453988979,
+        "hi": 654.963032473,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "latency:bbo:fast": {
+        "n": 3,
+        "mean": 318.60836392933334,
+        "lo": 295.932502203,
+        "hi": 333.262058844,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      },
+      "latency:bbo:swap": {
+        "n": 3,
+        "mean": 534.0371453246667,
+        "lo": 526.018620655,
+        "hi": 539.837224879,
+        "reps": 10000,
+        "alpha": 0.05,
+        "seed": 20260723
+      }
+    },
+    "latency_ns": {
+      "latency:bbo:base": {
+        "p50": {
+          "n": 3,
+          "mean": 632.016150305,
+          "lo": 624.286909879,
+          "hi": 636.772606257,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p90": {
+          "n": 3,
+          "mean": 1444.9090203033331,
+          "lo": 1418.05879741,
+          "hi": 1464.75536207,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p99": {
+          "n": 3,
+          "mean": 2230.1691698600002,
+          "lo": 2218.53731002,
+          "hi": 2236.69856118,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p999": {
+          "n": 3,
+          "mean": 12567.714771033332,
+          "lo": 11319.118236300003,
+          "hi": 13337.401764200002,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "latency:bbo:fast": {
+        "p50": {
+          "n": 3,
+          "mean": 350.0763672926667,
+          "lo": 334.261138942,
+          "hi": 358.16230441199997,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p90": {
+          "n": 3,
+          "mean": 619.173789934,
+          "lo": 570.776758066,
+          "hi": 656.749803209,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p99": {
+          "n": 3,
+          "mean": 1089.2214715036666,
+          "lo": 953.521815251,
+          "hi": 1198.63111928,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p999": {
+          "n": 3,
+          "mean": 8643.181307353332,
+          "lo": 4936.13544501,
+          "hi": 12663.0265733,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      },
+      "latency:bbo:swap": {
+        "p50": {
+          "n": 3,
+          "mean": 481.59264743066666,
+          "lo": 475.171276138,
+          "hi": 486.943741436,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p90": {
+          "n": 3,
+          "mean": 1187.3339715599998,
+          "lo": 1171.16163631,
+          "hi": 1200.05768952,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p99": {
+          "n": 3,
+          "mean": 1905.7881454466667,
+          "lo": 1875.0009560400001,
+          "hi": 1929.93739032,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        },
+        "p999": {
+          "n": 3,
+          "mean": 12634.9602498,
+          "lo": 11938.5662981,
+          "hi": 12999.8264772,
+          "reps": 10000,
+          "alpha": 0.05,
+          "seed": 20260723
+        }
+      }
+    },
+    "ratios": {
+      "r_bbo": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "r_upd": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "d": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "definition": "r_bbo = base_bbo / fast_bbo, r_upd = base_upd / fast_upd, D = r_bbo / r_upd, all per round then bootstrapped"
+    },
+    "bbo_cost_ns": {},
+    "twobytwo": {
+      "definition": {
+        "index_share_swap_order": "(base - swap) / (base - fast), BBO arms",
+        "index_share_window_order": "(winstd - fast) / (base - fast), BBO arms",
+        "interaction_share": "(base - swap - winstd + fast) / (base - fast), BBO arms"
+      },
+      "rounds_usable": 0,
+      "rounds_total": 0,
+      "level_container_means": "layout, pointer chasing and allocator churn together (M4)",
+      "index_share_swap_order": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "index_share_window_order": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "interaction_share": {
+        "per_round": [],
+        "ci": {
+          "n": 0,
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "reps": 0,
+          "note": "no runs"
+        }
+      },
+      "index_share_spread": null
+    },
+    "headline_case": null,
+    "headline_case_label": "undetermined: rule 5.3 needs an interval for R_bbo and a D from the same session",
+    "reproduced": null,
+    "reproduced_against": [
+      2.473,
+      2.713
+    ],
+    "sink": {
+      "per_round": {
+        "0": {
+          "bbo_arms": [
+            "latency:bbo:base",
+            "latency:bbo:fast",
+            "latency:bbo:swap"
+          ],
+          "arms_compared": 3,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "1": {
+          "bbo_arms": [
+            "latency:bbo:swap",
+            "latency:bbo:base",
+            "latency:bbo:fast"
+          ],
+          "arms_compared": 3,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        },
+        "2": {
+          "bbo_arms": [
+            "latency:bbo:fast",
+            "latency:bbo:base",
+            "latency:bbo:swap"
+          ],
+          "arms_compared": 3,
+          "sinks_missing": 0,
+          "agree": true,
+          "reads_agree": true,
+          "note": "the fold itself stays under data/processed/ (data rule); only agreement is here"
+        }
+      },
+      "rounds_compared": 3,
+      "agree": true
+    },
+    "rehash_in_slice": {
+      "latency:bbo:base": {
+        "rounds": 3,
+        "rehashed": 0,
+        "any": false
+      },
+      "latency:bbo:fast": {
+        "rounds": 3,
+        "rehashed": 0,
+        "any": false
+      },
+      "latency:bbo:swap": {
+        "rounds": 3,
+        "rehashed": 0,
+        "any": false
+      }
+    },
+    "memory": {},
+    "thresholds": {
+      "d_lo": 0.9,
+      "d_hi": 1.1,
+      "t12_upd_ratio_ci": [
+        2.473,
+        2.713
+      ]
+    }
+  }
+}
